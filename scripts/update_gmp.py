@@ -8,7 +8,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_FILE = ROOT / "data.json"
-SNAPSHOT_DIR = ROOT / "snapshots"
 IST = timezone(timedelta(hours=5, minutes=30))
 
 # Sites in priority order. {slug} is the IPO name in lowercase with hyphens.
@@ -24,8 +23,7 @@ SOURCES = [
     ("theipolist.in", ["https://theipolist.in/ipo-details/{slug}"]),
 ]
 
-# Pages saved for the next step (the real layout of Alphave's GMP history table)
-IPO_LIST_PAGE = "https://www.alphave.in/ipo"
+# Alphave keeps a full, timestamped GMP history for every issue
 ALPHAVE_GMP_PAGE = "https://www.alphave.in/ipo/{slug}/gmp"
 
 HEADERS = {
@@ -39,6 +37,9 @@ QIB_RE = re.compile(r"QIB[^0-9]{0,40}?" + NUM + r"\s*(?:x|×|times)", re.I)
 NII_RE = re.compile(r"(?:sHNI|NII|HNI)[^0-9]{0,40}?" + NUM + r"\s*(?:x|×|times)", re.I)
 RETAIL_RE = re.compile(r"(?:Retail|RII)[^0-9]{0,40}?" + NUM + r"\s*(?:x|×|times)", re.I)
 IND_RE = re.compile(r"\bIND\b[^0-9]{0,40}?" + NUM + r"\s*(?:x|×|times)", re.I)
+HISTORY_ROW_RE = re.compile(
+    r'<time dateTime="([^"]+)".*?</time></td><td class="r">₹(?:<!-- -->)?(-?[\d.]+)</td>', re.S
+)
 
 
 def slugify(name):
@@ -57,33 +58,6 @@ def fetch(url):
     except Exception as e:
         print(f"  fetch failed {url}: {e}")
         return None
-
-
-def save_snapshot(name, content):
-    SNAPSHOT_DIR.mkdir(exist_ok=True)
-    (SNAPSHOT_DIR / name).write_text(content, encoding="utf-8")
-
-
-def save_snapshots(data, now):
-    # IPO list page
-    page = fetch(IPO_LIST_PAGE)
-    if page:
-        save_snapshot("alphave-ipo-latest.html", page)
-        print(f"IPO list page: saved ({len(page)} characters)")
-    else:
-        print("IPO list page: could not fetch")
-
-    # GMP history page for each open or upcoming IPO
-    for ipo in data["ipos"]:
-        if ipo.get("status") not in ("live", "upcoming"):
-            continue
-        slug = ipo.get("slug") or slugify(ipo["name"])
-        page = fetch(ALPHAVE_GMP_PAGE.format(slug=slug))
-        if page:
-            save_snapshot(f"alphave-gmp-{slug}.html", page)
-            print(f"{ipo['name']}: GMP page saved ({len(page)} characters)")
-        else:
-            print(f"{ipo['name']}: GMP page could not be fetched")
 
 
 def page_text(page):
@@ -108,6 +82,31 @@ def extract_subs(text):
     return out
 
 
+def parse_history(page):
+    """Read Alphave's GMP history table: every change with its exact time."""
+    i = page.find('class="id-gmph-t"')
+    if i < 0:
+        return []
+    end = page.find("</table>", i)
+    segment = page[i:end] if end > i else page[i:]
+    return [{"t": t, "gmp": float(g)} for t, g in HISTORY_ROW_RE.findall(segment)]
+
+
+def to_utc_iso(t):
+    return datetime.fromisoformat(t.replace("Z", "+00:00")).astimezone(timezone.utc).isoformat(timespec="seconds")
+
+
+def merge_history(existing, new_points, now_iso, current_gmp):
+    """Combine stored history with new points, keep one entry per time, add the current reading if it changed."""
+    by_time = {}
+    for p in list(existing) + list(new_points):
+        by_time.setdefault(to_utc_iso(p["t"]), p["gmp"])
+    hist = [{"t": t, "gmp": g} for t, g in sorted(by_time.items())]
+    if current_gmp is not None and (not hist or hist[-1]["gmp"] != current_gmp):
+        hist.append({"t": now_iso, "gmp": current_gmp})
+    return hist
+
+
 def most_common(values):
     # Most frequent value; ties go to the value seen first (higher-priority site)
     counts = Counter(values)
@@ -118,8 +117,7 @@ def most_common(values):
 def main():
     data = json.loads(DATA_FILE.read_text(encoding="utf-8"))
     now = datetime.now(IST).isoformat(timespec="seconds")
-
-    save_snapshots(data, now)
+    now_utc = to_utc_iso(now)
 
     for ipo in data["ipos"]:
         if ipo.get("status") == "listed":
@@ -164,6 +162,17 @@ def main():
             print(f"{ipo['name']}: subscription {subs}")
         else:
             print(f"{ipo['name']}: no subscription found, keeping previous value")
+
+        # GMP history: Alphave's timestamped table, plus this run's reading
+        alphave_page = fetch(ALPHAVE_GMP_PAGE.format(slug=slug))
+        new_points = parse_history(alphave_page) if alphave_page else []
+        ipo["gmpHistory"] = merge_history(
+            ipo.get("gmpHistory", []),
+            new_points,
+            now_utc,
+            ipo.get("gmp") if gmp_values else None,
+        )
+        print(f"{ipo['name']}: GMP history {len(ipo['gmpHistory'])} points, {len(new_points)} read from Alphave")
 
     data["updated"] = now
     DATA_FILE.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
