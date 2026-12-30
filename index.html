@@ -116,10 +116,14 @@ const statusPill = st => ({
 
 function row(i) {
   const hi = i.priceHigh, lot = i.lot;
-  const retailMin = lot ? inr(hi * lot) : "TBA";
-  const shniMin = lot ? inr(hi * lot * 14) : "TBA";
-  const lotsNote = lot ? `1 lot · ${lot} shares` : "";
-  const shniNote = lot ? `14 lots · ${(lot * 14).toLocaleString("en-IN")} shares` : "";
+  const isSme = i.segment === "SME";
+  // SME: retail 2 lots, sHNI 3 lots. Mainboard: retail 1 lot, sHNI 14 lots.
+  const retailLots = isSme ? 2 : 1;
+  const shniLots = isSme ? 3 : 14;
+  const retailMin = lot ? inr(hi * lot * retailLots) : "TBA";
+  const shniMin = lot ? inr(hi * lot * shniLots) : "TBA";
+  const retailNote = lot ? `${retailLots} lot${retailLots > 1 ? "s" : ""} · ${(lot * retailLots).toLocaleString("en-IN")} shares` : "";
+  const shniNote = lot ? `${shniLots} lots · ${(lot * shniLots).toLocaleString("en-IN")} shares` : "";
 
   const gmpPct = i.gmp != null && hi ? (i.gmp / hi * 100) : null;
   const gmpCell = i.status === "listed" ? `<span class="na">—</span>`
@@ -129,7 +133,7 @@ function row(i) {
   const s = i.subs || {};
   const cell = (label, v) => v == null ? "" : `<div><span class="hd">${label}</span> <b>${fx(v)}</b></div>`;
   const subsCell = s.total != null
-    ? `<div class="breakup">${cell("Total", s.total)}${cell("QIB", s.qib)}${cell("sHNI", s.nii)}${cell(i.segment === "SME" ? "IND" : "Retail", i.segment === "SME" ? (s.ind ?? s.retail) : s.retail)}</div>`
+    ? `<div class="breakup">${cell("Total", s.total)}${cell("QIB", s.qib)}${cell("sHNI", s.nii)}${cell(isSme ? "IND" : "Retail", isSme ? (s.ind ?? s.retail) : s.retail)}</div>`
     : `<span class="na">Not open yet</span>`;
 
   const opens = i.status === "upcoming" && !i.bidOpen ? "TBA" : dateShort(i.bidOpen);
@@ -138,10 +142,10 @@ function row(i) {
   const staleClass = i.status !== "listed" && isStale(i.gmpUpdated) ? "stale" : "";
 
   return `<tr>
-    <td><div class="co">${i.name}</div><div class="sub">${i.segment === "SME" ? "SME" : "Mainboard"} · NSE/BSE</div></td>
+    <td><div class="co">${i.name}</div><div class="sub">${isSme ? "SME" : "Mainboard"} · NSE/BSE</div></td>
     <td>${statusPill(i.status)}</td>
     <td class="r">${opens}<div class="sub">${i.status === "upcoming" && !i.bidOpen ? "TBA" : closes}</div></td>
-    <td class="r">${i.status === "upcoming" && !lot ? "TBA" : retailMin}${lotsNote ? `<div class="sub">${lotsNote}</div>` : ""}</td>
+    <td class="r">${i.status === "upcoming" && !lot ? "TBA" : retailMin}${retailNote ? `<div class="sub">${retailNote}</div>` : ""}</td>
     <td class="r">${i.status === "upcoming" && !lot ? "TBA" : shniMin}${shniNote ? `<div class="sub">${shniNote}</div>` : ""}</td>
     <td class="r">${gmpCell}</td>
     <td>${subsCell}</td>
