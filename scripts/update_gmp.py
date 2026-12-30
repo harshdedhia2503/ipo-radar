@@ -24,8 +24,9 @@ SOURCES = [
     ("theipolist.in", ["https://theipolist.in/ipo-details/{slug}"]),
 ]
 
-# Saved copy of the IPO list page, kept for the next step.
+# Pages saved for the next step (the real layout of Alphave's GMP history table)
 IPO_LIST_PAGE = "https://www.alphave.in/ipo"
+ALPHAVE_GMP_PAGE = "https://www.alphave.in/ipo/{slug}/gmp"
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36",
@@ -58,16 +59,31 @@ def fetch(url):
         return None
 
 
-def save_ipo_list_snapshot(now):
-    page = fetch(IPO_LIST_PAGE)
-    if not page:
-        print("IPO list page: could not fetch, no snapshot saved")
-        return
+def save_snapshot(name, content):
     SNAPSHOT_DIR.mkdir(exist_ok=True)
-    stamp = datetime.fromisoformat(now).strftime("%Y%m%d-%H%M")
-    (SNAPSHOT_DIR / "alphave-ipo-latest.html").write_text(page, encoding="utf-8")
-    (SNAPSHOT_DIR / f"alphave-ipo-{stamp}.html").write_text(page, encoding="utf-8")
-    print(f"IPO list page: saved snapshot ({len(page)} characters)")
+    (SNAPSHOT_DIR / name).write_text(content, encoding="utf-8")
+
+
+def save_snapshots(data, now):
+    # IPO list page
+    page = fetch(IPO_LIST_PAGE)
+    if page:
+        save_snapshot("alphave-ipo-latest.html", page)
+        print(f"IPO list page: saved ({len(page)} characters)")
+    else:
+        print("IPO list page: could not fetch")
+
+    # GMP history page for each open or upcoming IPO
+    for ipo in data["ipos"]:
+        if ipo.get("status") not in ("live", "upcoming"):
+            continue
+        slug = ipo.get("slug") or slugify(ipo["name"])
+        page = fetch(ALPHAVE_GMP_PAGE.format(slug=slug))
+        if page:
+            save_snapshot(f"alphave-gmp-{slug}.html", page)
+            print(f"{ipo['name']}: GMP page saved ({len(page)} characters)")
+        else:
+            print(f"{ipo['name']}: GMP page could not be fetched")
 
 
 def page_text(page):
@@ -103,7 +119,7 @@ def main():
     data = json.loads(DATA_FILE.read_text(encoding="utf-8"))
     now = datetime.now(IST).isoformat(timespec="seconds")
 
-    save_ipo_list_snapshot(now)
+    save_snapshots(data, now)
 
     for ipo in data["ipos"]:
         if ipo.get("status") == "listed":
