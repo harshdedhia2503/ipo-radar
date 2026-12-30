@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T15:56:35+05:30",
+  "updated": "2026-12-30T16:02:10+05:30",
   "source_note": "Seeded from public IPO trackers on 30 Dec 2026. Sources disagree on some subscription and listing figures; verify before use. GMP is unofficial.",
   "ipos": [
     {
@@ -15,13 +15,13 @@
       "listing": "2027-01-04",
       "subs": {
         "qib": 239.273,
-        "nii": 1472.348,
-        "retail": 1040.48,
-        "total": 945.88
+        "nii": 1474.62,
+        "retail": 1048.672,
+        "total": 950.31
       },
       "gmp": 45.0,
       "gmpUpdated": "2026-12-29T10:25:06+00:00",
-      "subsUpdated": "2026-12-30T15:56:35+05:30",
+      "subsUpdated": "2026-12-30T16:02:10+05:30",
       "gmpHistory": [
         {
           "t": "2026-12-21T13:36:40+00:00",
@@ -78,13 +78,13 @@
       "listing": "2027-01-04",
       "subs": {
         "qib": 23.032,
-        "nii": 24.534,
-        "retail": 6.55,
-        "total": 11.918
+        "nii": 24.552,
+        "retail": 6.57,
+        "total": 11.937
       },
       "gmp": 0.0,
       "gmpUpdated": "2026-12-28T10:25:05+00:00",
-      "subsUpdated": "2026-12-30T15:56:35+05:30",
+      "subsUpdated": "2026-12-30T16:02:10+05:30",
       "gmpHistory": [
         {
           "t": "2026-12-22T13:36:51+00:00",
@@ -132,14 +132,14 @@
       "bidClose": "2026-12-30",
       "listing": "2027-01-04",
       "subs": {
-        "qib": 1.602,
-        "nii": 36.063,
-        "retail": 6.841,
-        "total": 11.606
+        "qib": 1.611,
+        "nii": 36.125,
+        "retail": 6.9,
+        "total": 11.651
       },
       "gmp": 2.75,
       "gmpUpdated": "2026-12-29T14:10:05+00:00",
-      "subsUpdated": "2026-12-30T15:56:35+05:30",
+      "subsUpdated": "2026-12-30T16:02:10+05:30",
       "gmpHistory": [
         {
           "t": "2026-12-15T13:37:09+00:00",
@@ -231,14 +231,14 @@
       "bidClose": "2026-12-30",
       "listing": "2027-01-04",
       "subs": {
-        "qib": 1.435,
-        "nii": 13.636,
-        "retail": 4.352,
-        "total": 5.539
+        "qib": 1.436,
+        "nii": 13.769,
+        "retail": 4.419,
+        "total": 5.602
       },
       "gmp": 2.0,
       "gmpUpdated": "2026-12-29T08:45:07+00:00",
-      "subsUpdated": "2026-12-30T15:56:35+05:30",
+      "subsUpdated": "2026-12-30T16:02:10+05:30",
       "gmpHistory": [
         {
           "t": "2026-12-22T13:36:56+00:00",
