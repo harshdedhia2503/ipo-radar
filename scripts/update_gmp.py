@@ -194,6 +194,8 @@ def status_for(today_iso, bid_open, bid_close, listing):
         return "closed"
     if bid_open and today_iso >= bid_open:
         return "live"
+    if not bid_open and not bid_close and listing:
+        return "closed"  # bidding has finished, listing is still ahead
     return "upcoming"
 
 
@@ -270,7 +272,7 @@ def update_statuses(data, today_iso):
     for ipo in data["ipos"]:
         if ipo.get("status") == "listed" and ipo.get("listing"):
             continue
-        if not ipo.get("bidOpen") and not ipo.get("bidClose"):
+        if not ipo.get("bidOpen") and not ipo.get("bidClose") and not ipo.get("listing"):
             continue
         new_status = status_for(today_iso, ipo.get("bidOpen"), ipo.get("bidClose"), ipo.get("listing"))
         if new_status != ipo.get("status"):
