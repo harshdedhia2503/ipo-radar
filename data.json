@@ -1,0 +1,360 @@
+{
+  "updated": "2026-12-30T10:00:00+05:30",
+  "source_note": "Seeded from public IPO trackers on 30 Dec 2026. Sources disagree on some subscription and listing figures; verify before use. GMP is unofficial.",
+  "ipos": [
+    {
+      "name": "Conceptia Technologies",
+      "segment": "SME",
+      "status": "live",
+      "priceLow": 77,
+      "priceHigh": 81,
+      "lot": 1600,
+      "minInvest": 129600,
+      "bidOpen": "2026-12-28",
+      "bidClose": "2026-12-30",
+      "listing": null,
+      "subs": {
+        "total": 194.49,
+        "qib": 0.01,
+        "nii": 323.44,
+        "retail": 249.34
+      },
+      "gmp": 50,
+      "gmpUpdated": "2026-12-28T10:00:00+05:30"
+    },
+    {
+      "name": "Shriram Food Industry",
+      "segment": "MAINBOARD",
+      "status": "live",
+      "priceLow": 52,
+      "priceHigh": 57,
+      "lot": 260,
+      "minInvest": 14820,
+      "bidOpen": "2026-12-28",
+      "bidClose": "2026-12-30",
+      "listing": null,
+      "subs": {
+        "total": 5.72,
+        "qib": 15.81,
+        "nii": 13.84,
+        "retail": 2.23
+      },
+      "gmp": null,
+      "gmpUpdated": null
+    },
+    {
+      "name": "Transline Technologies",
+      "segment": "MAINBOARD",
+      "status": "live",
+      "priceLow": 252,
+      "priceHigh": 265,
+      "lot": 56,
+      "minInvest": 14840,
+      "bidOpen": "2026-12-28",
+      "bidClose": "2026-12-30",
+      "listing": null,
+      "subs": {
+        "total": 3.3,
+        "qib": 0.79,
+        "nii": 9.12,
+        "retail": 2.24
+      },
+      "gmp": null,
+      "gmpUpdated": null
+    },
+    {
+      "name": "Oswal Cables",
+      "segment": "MAINBOARD",
+      "status": "live",
+      "priceLow": 100,
+      "priceHigh": 106,
+      "lot": 141,
+      "minInvest": 14946,
+      "bidOpen": "2026-12-28",
+      "bidClose": "2026-12-30",
+      "listing": null,
+      "subs": {
+        "total": 1.4,
+        "qib": 0.46,
+        "nii": 1.83,
+        "retail": 1.75
+      },
+      "gmp": null,
+      "gmpUpdated": null
+    },
+    {
+      "name": "Supreet Chemicals",
+      "segment": "MAINBOARD",
+      "status": "closed",
+      "priceLow": 134,
+      "priceHigh": 142,
+      "lot": 105,
+      "minInvest": 14910,
+      "bidOpen": "2026-12-22",
+      "bidClose": "2026-12-24",
+      "listing": "2026-12-30",
+      "subs": {
+        "total": 45.24,
+        "qib": null,
+        "nii": null,
+        "retail": null
+      },
+      "gmp": 6,
+      "gmpUpdated": "2026-12-29T10:00:00+05:30"
+    },
+    {
+      "name": "Krishna Buildspace",
+      "segment": "MAINBOARD",
+      "status": "closed",
+      "priceLow": 129,
+      "priceHigh": 136,
+      "lot": 110,
+      "minInvest": 14960,
+      "bidOpen": "2026-12-22",
+      "bidClose": "2026-12-24",
+      "listing": "2026-12-30",
+      "subs": {
+        "total": 6.52,
+        "qib": null,
+        "nii": null,
+        "retail": null
+      },
+      "gmp": 3,
+      "gmpUpdated": "2026-12-29T10:00:00+05:30"
+    },
+    {
+      "name": "Sagar Defence Engineering",
+      "segment": "MAINBOARD",
+      "status": "closed",
+      "priceLow": 93,
+      "priceHigh": 98,
+      "lot": 152,
+      "minInvest": 14894,
+      "bidOpen": "2026-12-22",
+      "bidClose": "2026-12-24",
+      "listing": "2026-12-30",
+      "subs": {
+        "total": 1.84,
+        "qib": null,
+        "nii": null,
+        "retail": null
+      },
+      "gmp": 1,
+      "gmpUpdated": "2026-12-29T10:00:00+05:30"
+    },
+    {
+      "name": "NDR InvIT Trust",
+      "segment": "MAINBOARD",
+      "status": "closed",
+      "priceLow": 144,
+      "priceHigh": 145,
+      "lot": 103,
+      "minInvest": 14935,
+      "bidOpen": "2026-12-18",
+      "bidClose": "2026-12-22",
+      "listing": "2026-12-31",
+      "subs": {
+        "total": 1.28,
+        "qib": null,
+        "nii": null,
+        "retail": null
+      },
+      "gmp": null,
+      "gmpUpdated": null
+    },
+    {
+      "name": "Maharaja Polyfab",
+      "segment": "SME",
+      "status": "closed",
+      "priceLow": 84,
+      "priceHigh": 84,
+      "lot": 1600,
+      "minInvest": 268800,
+      "bidOpen": "2026-12-22",
+      "bidClose": "2026-12-24",
+      "listing": "2026-12-30",
+      "subs": {
+        "total": 1.32,
+        "qib": null,
+        "nii": null,
+        "retail": null
+      },
+      "gmp": 0,
+      "gmpUpdated": "2026-12-29T10:00:00+05:30"
+    },
+    {
+      "name": "Ecofuel Systems India",
+      "segment": "SME",
+      "status": "closed",
+      "priceLow": 102,
+      "priceHigh": 108,
+      "lot": 1200,
+      "minInvest": 259200,
+      "bidOpen": "2026-12-21",
+      "bidClose": "2026-12-23",
+      "listing": "2026-12-29",
+      "subs": {
+        "total": 3.89,
+        "qib": null,
+        "nii": null,
+        "retail": null
+      },
+      "gmp": 6,
+      "gmpUpdated": "2026-12-29T10:00:00+05:30"
+    },
+    {
+      "name": "Neptune Holidays",
+      "segment": "SME",
+      "status": "closed",
+      "priceLow": 68,
+      "priceHigh": 72,
+      "lot": 3200,
+      "minInvest": 230400,
+      "bidOpen": "2026-12-21",
+      "bidClose": "2026-12-23",
+      "listing": "2026-12-29",
+      "subs": {
+        "total": 1.12,
+        "qib": null,
+        "nii": null,
+        "retail": null
+      },
+      "gmp": 0,
+      "gmpUpdated": "2026-12-29T10:00:00+05:30"
+    },
+    {
+      "name": "Carlsberg India",
+      "segment": "MAINBOARD",
+      "status": "listed",
+      "priceLow": 404,
+      "priceHigh": 425,
+      "lot": 35,
+      "minInvest": 14875,
+      "bidOpen": "2026-12-17",
+      "bidClose": "2026-12-21",
+      "listing": "2026-12-24",
+      "subs": {
+        "total": 64.75,
+        "qib": null,
+        "nii": null,
+        "retail": null
+      },
+      "listPrice": 509,
+      "gmp": null,
+      "gmpUpdated": null
+    },
+    {
+      "name": "Ujin Pharma",
+      "segment": "MAINBOARD",
+      "status": "listed",
+      "priceLow": 145,
+      "priceHigh": 153,
+      "lot": 90,
+      "minInvest": 13770,
+      "bidOpen": "2026-12-17",
+      "bidClose": "2026-12-21",
+      "listing": "2026-12-24",
+      "subs": {
+        "total": 9.69,
+        "qib": null,
+        "nii": null,
+        "retail": null
+      },
+      "listPrice": 166,
+      "gmp": null,
+      "gmpUpdated": null
+    },
+    {
+      "name": "Anjali Labtech",
+      "segment": "MAINBOARD",
+      "status": "listed",
+      "priceLow": 512,
+      "priceHigh": 539,
+      "lot": 27,
+      "minInvest": 14553,
+      "bidOpen": "2026-12-18",
+      "bidClose": "2026-12-22",
+      "listing": "2026-12-28",
+      "subs": {
+        "total": 108.72,
+        "qib": null,
+        "nii": null,
+        "retail": null
+      },
+      "listPrice": null,
+      "gmp": 303,
+      "gmpUpdated": "2026-12-28T10:00:00+05:30"
+    },
+    {
+      "name": "Utazzo Services",
+      "segment": "SME",
+      "status": "upcoming",
+      "priceLow": 63,
+      "priceHigh": 63,
+      "lot": 2000,
+      "minInvest": 126000,
+      "bidOpen": null,
+      "bidClose": null,
+      "listing": null,
+      "subs": {
+        "total": null
+      },
+      "gmp": null,
+      "gmpUpdated": null
+    },
+    {
+      "name": "Apar Advertisers",
+      "segment": "SME",
+      "status": "listed",
+      "priceLow": 71,
+      "priceHigh": 75,
+      "lot": null,
+      "minInvest": null,
+      "bidOpen": "2026-12-18",
+      "bidClose": "2026-12-22",
+      "listing": "2026-12-28",
+      "subs": {
+        "total": 9.44
+      },
+      "gmp": null,
+      "gmpUpdated": null,
+      "listPrice": null
+    },
+    {
+      "name": "Paptech Corp",
+      "segment": "SME",
+      "status": "listed",
+      "priceLow": 95,
+      "priceHigh": 100,
+      "lot": null,
+      "minInvest": null,
+      "bidOpen": "2026-12-15",
+      "bidClose": "2026-12-17",
+      "listing": "2026-12-22",
+      "subs": {
+        "total": null
+      },
+      "gmp": null,
+      "gmpUpdated": null,
+      "listPrice": null
+    },
+    {
+      "name": "Meta Tech Ventures",
+      "segment": "SME",
+      "status": "listed",
+      "priceLow": 77,
+      "priceHigh": 77,
+      "lot": null,
+      "minInvest": null,
+      "bidOpen": "2026-12-15",
+      "bidClose": "2026-12-17",
+      "listing": "2026-12-22",
+      "subs": {
+        "total": null
+      },
+      "gmp": null,
+      "gmpUpdated": null,
+      "listPrice": null
+    }
+  ]
+}
