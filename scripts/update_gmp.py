@@ -29,10 +29,11 @@ HEADERS = {
 }
 
 NUM = r"(\d+(?:\.\d+)?)"
-SUB_TOTAL_RE = re.compile(r"(?:subscribed|subscription)[^0-9]{0,15}?" + NUM + r"\s*(?:x|×|times)\b", re.I)
-QIB_RE = re.compile(r"QIB[^0-9]{0,12}?" + NUM + r"\s*(?:x|×|times)?", re.I)
-NII_RE = re.compile(r"NII[^0-9]{0,12}?" + NUM + r"\s*(?:x|×|times)?", re.I)
-RETAIL_RE = re.compile(r"Retail[^0-9]{0,12}?" + NUM + r"\s*(?:x|×|times)?", re.I)
+SUB_TOTAL_RE = re.compile(r"(?:subscribed|subscription|total)[^0-9]{0,30}?" + NUM + r"\s*(?:x|×|times)\b", re.I)
+QIB_RE = re.compile(r"QIB[^0-9]{0,40}?" + NUM + r"\s*(?:x|×|times)", re.I)
+NII_RE = re.compile(r"(?:sHNI|NII|HNI)[^0-9]{0,40}?" + NUM + r"\s*(?:x|×|times)", re.I)
+RETAIL_RE = re.compile(r"(?:Retail|RII)[^0-9]{0,40}?" + NUM + r"\s*(?:x|×|times)", re.I)
+IND_RE = re.compile(r"\bIND\b[^0-9]{0,40}?" + NUM + r"\s*(?:x|×|times)", re.I)
 
 
 def slugify(name):
@@ -68,9 +69,9 @@ def extract_gmp(page, text):
 
 def extract_subs(text):
     out = {}
-    for key, rx in (("total", SUB_TOTAL_RE), ("qib", QIB_RE), ("nii", NII_RE), ("retail", RETAIL_RE)):
+    for key, rx in (("total", SUB_TOTAL_RE), ("qib", QIB_RE), ("nii", NII_RE), ("retail", RETAIL_RE), ("ind", IND_RE)):
         m = rx.search(text)
-        if m and float(m.group(1)) > 0:
+        if m and 0 < float(m.group(1)) < 2000:
             out[key] = float(m.group(1))
     return out
 
@@ -109,9 +110,6 @@ def main():
                     sub_results.append(subs)
                 if gmp is not None or subs:
                     print(f"{ipo['name']}: {source_name} -> gmp={gmp} subs={subs}")
-                    m = SUB_TOTAL_RE.search(text)
-                    if m:
-                        print("    subscription text: " + text[max(0, m.start()-40):m.end()+10])
                     break  # one working page per site is enough
 
         if gmp_values:
@@ -123,7 +121,7 @@ def main():
 
         if sub_results:
             subs = dict(ipo.get("subs") or {})
-            for key in ("total", "qib", "nii", "retail"):
+            for key in ("total", "qib", "nii", "retail", "ind"):
                 vals = [r[key] for r in sub_results if key in r]
                 if vals:
                     subs[key] = most_common(vals)
