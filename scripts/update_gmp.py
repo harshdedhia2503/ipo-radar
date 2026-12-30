@@ -12,6 +12,7 @@ IST = timezone(timedelta(hours=5, minutes=30))
 
 # Sites in priority order. {slug} is the IPO name in lowercase with hyphens.
 SOURCES = [
+    ("gmpwala.in", ["https://gmpwala.in/ipo/{slug}"]),
     ("alphave.in", ["https://www.alphave.in/ipo/{slug}/gmp"]),
     ("ipomaster.net", ["https://ipomaster.net/ipo/{slug}-ipo/gmp", "https://ipomaster.net/ipo/{slug}/gmp"]),
     ("ipo4u.in", ["https://www.ipo4u.in/ipo-grey-market/{slug}-gmp"]),
@@ -28,10 +29,10 @@ HEADERS = {
 }
 
 NUM = r"(\d+(?:\.\d+)?)"
-SUB_TOTAL_RE = re.compile(r"(?:subscri\w*|subs\.?)[^0-9]{0,40}?" + NUM + r"\s*(?:x|×|times)\b", re.I)
-QIB_RE = re.compile(r"QIB[^0-9]{0,30}?" + NUM + r"\s*(?:x|×|times)?", re.I)
-NII_RE = re.compile(r"NII[^0-9]{0,30}?" + NUM + r"\s*(?:x|×|times)?", re.I)
-RETAIL_RE = re.compile(r"Retail[^0-9]{0,30}?" + NUM + r"\s*(?:x|×|times)?", re.I)
+SUB_TOTAL_RE = re.compile(r"(?:subscribed|subscription)[^0-9]{0,15}?" + NUM + r"\s*(?:x|×|times)\b", re.I)
+QIB_RE = re.compile(r"QIB[^0-9]{0,12}?" + NUM + r"\s*(?:x|×|times)?", re.I)
+NII_RE = re.compile(r"NII[^0-9]{0,12}?" + NUM + r"\s*(?:x|×|times)?", re.I)
+RETAIL_RE = re.compile(r"Retail[^0-9]{0,12}?" + NUM + r"\s*(?:x|×|times)?", re.I)
 
 
 def slugify(name):
@@ -105,6 +106,9 @@ def main():
                     sub_results.append(subs)
                 if gmp is not None or subs:
                     print(f"{ipo['name']}: {source_name} -> gmp={gmp} subs={subs}")
+                    m = SUB_TOTAL_RE.search(text)
+                    if m:
+                        print("    subscription text: " + text[max(0, m.start()-40):m.end()+10])
                     break  # one working page per site is enough
 
         if gmp_values:
