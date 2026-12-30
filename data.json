@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T14:51:19+05:30",
+  "updated": "2026-12-30T14:57:48+05:30",
   "source_note": "Seeded from public IPO trackers on 30 Dec 2026. Sources disagree on some subscription and listing figures; verify before use. GMP is unofficial.",
   "ipos": [
     {
@@ -14,14 +14,14 @@
       "bidClose": "2026-12-30",
       "listing": null,
       "subs": {
-        "total": 754.38,
-        "qib": 105.9,
-        "nii": 1428.75,
-        "retail": 831.73
+        "total": 815.72,
+        "qib": 117.73,
+        "nii": 1593.1,
+        "retail": 876.75
       },
       "gmp": 45.0,
-      "gmpUpdated": "2026-12-30T14:51:19+05:30",
-      "subsUpdated": "2026-12-30T14:51:19+05:30"
+      "gmpUpdated": "2026-12-30T14:57:48+05:30",
+      "subsUpdated": "2026-12-30T14:57:48+05:30"
     },
     {
       "name": "Shriram Food Industry",
@@ -35,14 +35,14 @@
       "bidClose": "2026-12-30",
       "listing": null,
       "subs": {
-        "total": 10.11,
+        "total": 10.45,
         "qib": 18.9,
-        "nii": 20.98,
-        "retail": 5.63
+        "nii": 21.75,
+        "retail": 5.72
       },
       "gmp": 0.0,
-      "gmpUpdated": "2026-12-30T14:51:19+05:30",
-      "subsUpdated": "2026-12-30T14:51:19+05:30"
+      "gmpUpdated": "2026-12-30T14:57:48+05:30",
+      "subsUpdated": "2026-12-30T14:57:48+05:30"
     },
     {
       "name": "Transline Technologies",
@@ -56,14 +56,14 @@
       "bidClose": "2026-12-30",
       "listing": null,
       "subs": {
-        "total": 8.7,
+        "total": 9.02,
         "qib": 1.22,
-        "nii": 25.98,
-        "retail": 5.71
+        "nii": 27.14,
+        "retail": 5.81
       },
       "gmp": 2.75,
-      "gmpUpdated": "2026-12-30T14:51:19+05:30",
-      "subsUpdated": "2026-12-30T14:51:19+05:30"
+      "gmpUpdated": "2026-12-30T14:57:48+05:30",
+      "subsUpdated": "2026-12-30T14:57:48+05:30"
     },
     {
       "name": "Oswal Cables",
@@ -77,14 +77,14 @@
       "bidClose": "2026-12-30",
       "listing": null,
       "subs": {
-        "total": 3.97,
+        "total": 4.14,
         "qib": 0.68,
-        "nii": 8.59,
-        "retail": 3.87
+        "nii": 9.23,
+        "retail": 3.95
       },
       "gmp": 2.0,
-      "gmpUpdated": "2026-12-30T14:51:19+05:30",
-      "subsUpdated": "2026-12-30T14:51:19+05:30"
+      "gmpUpdated": "2026-12-30T14:57:48+05:30",
+      "subsUpdated": "2026-12-30T14:57:48+05:30"
     },
     {
       "name": "Supreet Chemicals",
@@ -104,8 +104,8 @@
         "retail": 20.07
       },
       "gmp": 11.0,
-      "gmpUpdated": "2026-12-30T14:51:19+05:30",
-      "subsUpdated": "2026-12-30T14:51:19+05:30"
+      "gmpUpdated": "2026-12-30T14:57:48+05:30",
+      "subsUpdated": "2026-12-30T14:57:48+05:30"
     },
     {
       "name": "Krishna Buildspace",
@@ -125,8 +125,8 @@
         "retail": 7.65
       },
       "gmp": 3.0,
-      "gmpUpdated": "2026-12-30T14:51:19+05:30",
-      "subsUpdated": "2026-12-30T14:51:19+05:30"
+      "gmpUpdated": "2026-12-30T14:57:48+05:30",
+      "subsUpdated": "2026-12-30T14:57:48+05:30"
     },
     {
       "name": "Sagar Defence Engineering",
@@ -146,8 +146,8 @@
         "retail": 2.81
       },
       "gmp": 1.0,
-      "gmpUpdated": "2026-12-30T14:51:19+05:30",
-      "subsUpdated": "2026-12-30T14:51:19+05:30"
+      "gmpUpdated": "2026-12-30T14:57:48+05:30",
+      "subsUpdated": "2026-12-30T14:57:48+05:30"
     },
     {
       "name": "NDR InvIT Trust",
@@ -161,14 +161,14 @@
       "bidClose": "2026-12-22",
       "listing": "2026-12-31",
       "subs": {
-        "total": 1.29,
-        "qib": 0.05,
-        "nii": 0.066,
+        "total": 0.01,
+        "qib": 1.69,
+        "nii": 0.81,
         "retail": 0.05
       },
       "gmp": 145.0,
-      "gmpUpdated": "2026-12-30T14:51:19+05:30",
-      "subsUpdated": "2026-12-30T14:51:19+05:30"
+      "gmpUpdated": "2026-12-30T14:57:48+05:30",
+      "subsUpdated": "2026-12-30T14:57:48+05:30"
     },
     {
       "name": "Maharaja Polyfab",
@@ -188,8 +188,8 @@
         "retail": 1.83
       },
       "gmp": 0.0,
-      "gmpUpdated": "2026-12-30T14:51:19+05:30",
-      "subsUpdated": "2026-12-30T14:51:19+05:30"
+      "gmpUpdated": "2026-12-30T14:57:48+05:30",
+      "subsUpdated": "2026-12-30T14:57:48+05:30"
     },
     {
       "name": "Ecofuel Systems India",
@@ -209,8 +209,8 @@
         "retail": 4.46
       },
       "gmp": 3.0,
-      "gmpUpdated": "2026-12-30T14:51:19+05:30",
-      "subsUpdated": "2026-12-30T14:51:19+05:30"
+      "gmpUpdated": "2026-12-30T14:57:48+05:30",
+      "subsUpdated": "2026-12-30T14:57:48+05:30"
     },
     {
       "name": "Neptune Holidays",
@@ -230,8 +230,8 @@
         "retail": 0.24
       },
       "gmp": 0.0,
-      "gmpUpdated": "2026-12-30T14:51:19+05:30",
-      "subsUpdated": "2026-12-30T14:51:19+05:30"
+      "gmpUpdated": "2026-12-30T14:57:48+05:30",
+      "subsUpdated": "2026-12-30T14:57:48+05:30"
     },
     {
       "name": "Carlsberg India",
@@ -314,8 +314,8 @@
         "retail": 2.9
       },
       "gmp": 0.0,
-      "gmpUpdated": "2026-12-30T14:51:19+05:30",
-      "subsUpdated": "2026-12-30T14:51:19+05:30"
+      "gmpUpdated": "2026-12-30T14:57:48+05:30",
+      "subsUpdated": "2026-12-30T14:57:48+05:30"
     },
     {
       "name": "Apar Advertisers",
