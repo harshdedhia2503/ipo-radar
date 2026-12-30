@@ -9,10 +9,9 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_FILE = ROOT / "data.json"
 IST = timezone(timedelta(hours=5, minutes=30))
 
-# Sites in priority order. {slug} is the IPO name in lowercase with hyphens.
-SOURCES = [
+# Fallback sites, used only if Alphave has no GMP for an IPO. {slug} is the IPO name in lowercase with hyphens.
+FALLBACK_SOURCES = [
     ("gmpwala.in", ["https://gmpwala.in/ipo/{slug}"]),
-    ("alphave.in", ["https://www.alphave.in/ipo/{slug}/gmp"]),
     ("ipomaster.net", ["https://ipomaster.net/ipo/{slug}-ipo/gmp", "https://ipomaster.net/ipo/{slug}/gmp"]),
     ("ipo4u.in", ["https://www.ipo4u.in/ipo-grey-market/{slug}-gmp"]),
     ("gmptoday.in", ["https://gmptoday.in/ipo/{slug}/"]),
@@ -22,7 +21,7 @@ SOURCES = [
     ("theipolist.in", ["https://theipolist.in/ipo-details/{slug}"]),
 ]
 
-# Alphave keeps a full, timestamped GMP history for every issue
+# Alphave: GMP history and day-wise subscription for every issue
 ALPHAVE_GMP_PAGE = "https://www.alphave.in/ipo/{slug}/gmp"
 ALPHAVE_DETAIL_PAGE = "https://www.alphave.in/ipo/{slug}"
 # Alphave's lists of open and upcoming issues, used to find new IPOs automatically
@@ -68,12 +67,13 @@ def page_text(page):
     return re.sub(r"\s+", " ", text)
 
 
-def is_same_ipo(name, page, text):
-    """The IPO's name must appear at the start of the page, not only in a list of other IPOs further down."""
-    return name.lower() in text[:1500].lower()
+def is_same_ipo(name, page):
+    """The IPO's name must be in the page title, so a page about other IPOs cannot be used."""
+    title = re.search(r"<title>(.*?)</title>", page, re.S)
+    return bool(title) and name.lower() in htmllib.unescape(title.group(1)).lower()
 
 
-def extract_gmp(page, text):
+def extract_gmp_fallback(page, text):
     m = re.search(r'"name":"Latest Grey Market Premium \(GMP\)","value":(-?\d+(?:\.\d+)?)', page)
     if m:
         return float(m.group(1))
@@ -81,7 +81,7 @@ def extract_gmp(page, text):
     return float(m.group(1)) if m else None
 
 
-def extract_subs(text):
+def extract_subs_fallback(text):
     out = {}
     for key, rx in (("total", SUB_TOTAL_RE), ("qib", QIB_RE), ("nii", NII_RE), ("retail", RETAIL_RE), ("ind", IND_RE)):
         m = rx.search(text)
@@ -91,7 +91,7 @@ def extract_subs(text):
 
 
 def parse_history(page):
-    """Read Alphave's GMP history table: every change with its exact time."""
+    """Alphave's GMP history: every change with its exact time, newest first."""
     i = page.find('class="id-gmph-t"')
     if i < 0:
         return []
@@ -100,19 +100,52 @@ def parse_history(page):
     return [{"t": t, "gmp": float(g)} for t, g in HISTORY_ROW_RE.findall(segment)]
 
 
+def parse_subscription(page):
+    """Alphave's day-wise subscription table. Returns the latest day's figures."""
+    i = page.find("Subscription history")
+    if i < 0:
+        return None
+    start = page.find("<table", i)
+    end = page.find("</table>", start)
+    if start < 0 or end < 0:
+        return None
+    table = page[start:end]
+    headers = [re.sub(r"<[^>]+>", "", h).strip().lower() for h in re.findall(r"<th[^>]*>(.*?)</th>", table, re.S)]
+    rows = re.findall(r"<tr>(.*?)</tr>", table, re.S)
+    if len(rows) < 2:
+        return None
+    cells = [re.sub(r"<[^>]+>|<!-- -->", "", c).strip() for c in re.findall(r"<td[^>]*>(.*?)</td>", rows[-1], re.S)]
+    if len(cells) != len(headers):
+        return None
+    result = {}
+    for head, cell in zip(headers, cells):
+        m = re.search(r"(\d+(?:\.\d+)?)", cell)
+        if not m:
+            continue
+        value = float(m.group(1))
+        if head == "total":
+            result["total"] = value
+        elif head == "qib":
+            result["qib"] = value
+        elif head == "nii":
+            result["nii"] = value
+        elif head in ("retail", "rii"):
+            result["retail"] = value
+        elif head == "ind":
+            result["ind"] = value
+    return result or None
+
+
 def to_utc_iso(t):
     return datetime.fromisoformat(t.replace("Z", "+00:00")).astimezone(timezone.utc).isoformat(timespec="seconds")
 
 
-def merge_history(existing, new_points, now_iso, current_gmp):
-    """Combine stored history with new points, keep one entry per time, add the current reading if it changed."""
+def merge_history(existing, new_points):
+    """Combine stored history with new points, one entry per time, oldest first."""
     by_time = {}
     for p in list(existing) + list(new_points):
         by_time.setdefault(to_utc_iso(p["t"]), p["gmp"])
-    hist = [{"t": t, "gmp": g} for t, g in sorted(by_time.items())]
-    if current_gmp is not None and (not hist or hist[-1]["gmp"] != current_gmp):
-        hist.append({"t": now_iso, "gmp": current_gmp})
-    return hist
+    return [{"t": t, "gmp": g} for t, g in sorted(by_time.items())]
 
 
 def iso_from(text, default_year=None):
@@ -227,7 +260,7 @@ def add_new_ipos(data, today_iso):
 
 
 def fill_missing_dates(data):
-    """For IPOs added without dates, read them from their Alphave page once they appear."""
+    """For IPOs added without dates, read them from their Alphave page."""
     for ipo in data["ipos"]:
         if ipo.get("status") == "listed" or ipo.get("bidOpen"):
             continue
@@ -253,6 +286,19 @@ def update_statuses(data, today_iso):
             ipo["status"] = new_status
 
 
+def fallback_gmp(ipo, slug):
+    """Used only when Alphave has no GMP history for an IPO."""
+    for source_name, templates in FALLBACK_SOURCES:
+        for template in templates:
+            page = fetch(template.format(slug=slug))
+            if not page or not is_same_ipo(ipo["name"], page):
+                continue
+            gmp = extract_gmp_fallback(page, page_text(page))
+            if gmp is not None:
+                return gmp, source_name
+    return None, None
+
+
 def main():
     data = json.loads(DATA_FILE.read_text(encoding="utf-8"))
     now = datetime.now(IST).isoformat(timespec="seconds")
@@ -267,56 +313,34 @@ def main():
         if ipo.get("status") == "listed":
             continue  # GMP and subscription are final once listed
         slug = ipo.get("slug") or slugify(ipo["name"])
-        gmp_values = []  # in source-priority order
-        sub_results = []  # one dict per site, in priority order
-        for source_name, templates in SOURCES:
-            for template in templates:
-                page = fetch(template.format(slug=slug))
-                if not page:
-                    continue
-                text = page_text(page)
-                if not is_same_ipo(ipo["name"], page, text):
-                    print(f"{ipo['name']}: {source_name} page is for a different IPO, skipped")
-                    continue
-                gmp = extract_gmp(page, text)
-                subs = extract_subs(text)
-                if gmp is not None:
-                    gmp_values.append(round(gmp, 2))
-                if subs:
-                    sub_results.append(subs)
-                if gmp is not None or subs:
-                    print(f"{ipo['name']}: {source_name} -> gmp={gmp} subs={subs}")
-                    break  # one working page per site is enough
 
-        # Use the highest-priority source that has a figure (the most recent source)
-        if gmp_values:
-            ipo["gmp"] = gmp_values[0]
-            ipo["gmpUpdated"] = now
-            print(f"{ipo['name']}: GMP {ipo['gmp']}")
-        else:
-            print(f"{ipo['name']}: no GMP found, keeping previous value")
-
-        if sub_results:
-            subs = dict(ipo.get("subs") or {})
-            for key in ("total", "qib", "nii", "retail", "ind"):
-                vals = [r[key] for r in sub_results if key in r]
-                if vals:
-                    subs[key] = vals[0]
-            ipo["subs"] = subs
-            ipo["subsUpdated"] = now
-            print(f"{ipo['name']}: subscription {subs}")
-        else:
-            print(f"{ipo['name']}: no subscription found, keeping previous value")
-
-        # GMP history: Alphave's timestamped table, plus this run's reading
+        # Primary source: Alphave, with timestamped GMP and day-wise subscription tables
         alphave_page = fetch(ALPHAVE_GMP_PAGE.format(slug=slug))
         new_points = parse_history(alphave_page) if alphave_page else []
-        ipo["gmpHistory"] = merge_history(
-            ipo.get("gmpHistory", []),
-            new_points,
-            now_utc,
-            ipo.get("gmp") if gmp_values else None,
-        )
+        alphave_subs = parse_subscription(alphave_page) if alphave_page else None
+
+        if new_points:
+            latest = new_points[0]  # the table lists newest first
+            ipo["gmp"] = latest["gmp"]
+            ipo["gmpUpdated"] = to_utc_iso(latest["t"])
+            print(f"{ipo['name']}: GMP {ipo['gmp']} from Alphave at {ipo['gmpUpdated']}")
+        else:
+            gmp, source_name = fallback_gmp(ipo, slug)
+            if gmp is not None:
+                ipo["gmp"] = round(gmp, 2)
+                ipo["gmpUpdated"] = now_utc
+                print(f"{ipo['name']}: GMP {ipo['gmp']} from {source_name}")
+            else:
+                print(f"{ipo['name']}: no GMP found, keeping previous value")
+
+        if alphave_subs:
+            ipo["subs"] = alphave_subs
+            ipo["subsUpdated"] = now
+            print(f"{ipo['name']}: subscription {alphave_subs}")
+        else:
+            print(f"{ipo['name']}: no subscription table on Alphave, keeping previous value")
+
+        ipo["gmpHistory"] = merge_history(ipo.get("gmpHistory", []), new_points)
         print(f"{ipo['name']}: GMP history {len(ipo['gmpHistory'])} points")
 
     data["updated"] = now
