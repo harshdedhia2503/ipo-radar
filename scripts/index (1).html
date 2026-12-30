@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IPO Radar India</title>
+<style>
+  :root { --bg:#f5f7f6; --card:#ffffff; --line:#e3e8e6; --text:#16201d; --muted:#6b7a74; --green:#0f9d58; --greenbg:#e7f6ee; --amber:#b7791f; --amberbg:#fdf3e1; --red:#c0392b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family: system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; padding:24px 16px 40px; }
+  .wrap { max-width:1040px; margin:0 auto; }
+  header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
+  .brand { font-weight:700; font-size:20px; display:flex; align-items:center; gap:8px; }
+  .dot { width:9px; height:9px; border-radius:50%; background:var(--green); display:inline-block; }
+  .stamp { color:var(--muted); font-size:13px; }
+  h2 { font-size:26px; margin:6px 0 16px; font-weight:700; }
+  .tiles { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:18px; }
+  .tile { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; cursor:pointer; }
+  .tile.on { background:var(--greenbg); border-color:#9bd9b5; }
+  .tile .n { font-size:26px; font-weight:700; }
+  .tile .t { font-size:13px; font-weight:600; margin-top:2px; }
+  .tile .s { font-size:12px; color:var(--muted); }
+  .filters { display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap; }
+  .chip { background:var(--card); border:1px solid var(--line); border-radius:999px; padding:6px 14px; font-size:13px; cursor:pointer; color:var(--muted); }
+  .chip.on { background:var(--text); color:#fff; border-color:var(--text); }
+  .list { display:flex; flex-direction:column; gap:10px; }
+  .row { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; display:grid; grid-template-columns:1.4fr 1fr 1.3fr; gap:16px; align-items:center; }
+  .name { font-weight:650; font-size:16px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .tag { font-size:10px; font-weight:700; letter-spacing:.5px; padding:2px 7px; border-radius:6px; }
+  .sme { background:var(--amberbg); color:var(--amber); }
+  .main { background:#e8f0fe; color:#1d4ed8; }
+  .meta { color:var(--muted); font-size:12px; margin-top:4px; }
+  .big { font-size:22px; font-weight:700; color:var(--green); }
+  .big.none { color:var(--muted); font-size:16px; font-weight:500; }
+  .sub2 { color:var(--muted); font-size:12px; margin-top:2px; }
+  .age { font-size:11px; color:var(--muted); margin-top:3px; }
+  .age.stale { color:var(--amber); font-weight:600; }
+  .gmp { font-size:15px; font-weight:700; }
+  .gmp .from { font-size:10px; font-weight:600; color:var(--muted); background:#f0f3f2; padding:2px 6px; border-radius:5px; margin-left:6px; vertical-align:middle; }
+  .gmp.pos { color:var(--green); }
+  .gmp.none { color:var(--muted); font-weight:500; font-size:14px; }
+  .est { font-size:12px; color:var(--muted); margin-top:3px; }
+  .empty { text-align:center; color:var(--muted); padding:40px; background:var(--card); border:1px dashed var(--line); border-radius:14px; }
+  .note { color:var(--muted); font-size:12px; margin-top:18px; line-height:1.5; }
+  .err { color:var(--red); font-size:13px; margin-top:8px; }
+  @media (max-width:720px) {
+    .tiles { grid-template-columns:repeat(2,1fr); }
+    .row { grid-template-columns:1fr; gap:10px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><span class="dot"></span>IPO Radar India</div>
+    <div class="stamp" id="stamp">Loading…</div>
+  </header>
+
+  <h2 id="headline"></h2>
+
+  <div class="tiles">
+    <div class="tile on" data-tab="live"><div class="n" id="nLive">0</div><div class="t">Open</div><div class="s">bid now</div></div>
+    <div class="tile" data-tab="closed"><div class="n" id="nClosed">0</div><div class="t">Closed</div><div class="s">awaiting listing</div></div>
+    <div class="tile" data-tab="upcoming"><div class="n" id="nUpcoming">0</div><div class="t">Upcoming</div><div class="s">opening soon</div></div>
+    <div class="tile" data-tab="listed"><div class="n" id="nListed">0</div><div class="t">Listed</div><div class="s">recently listed</div></div>
+  </div>
+
+  <div class="filters">
+    <span class="chip on" data-seg="all">All</span>
+    <span class="chip" data-seg="MAINBOARD">Mainboard</span>
+    <span class="chip" data-seg="SME">SME</span>
+  </div>
+
+  <div class="list" id="list"></div>
+  <div class="err" id="err"></div>
+
+  <div class="note">
+    GMP (grey market premium) is an unofficial, unregulated price quoted by third parties. It is not the listing price and is shown for information only.
+    Each figure shows how long ago our updater last read it. Figures are refreshed every 10 minutes.
+  </div>
+</div>
+
+<script>
+const STALE_HOURS = 6;
+let data = { ipos: [] };
+let tab = "live", seg = "all";
+
+const inr = n => "₹" + Number(n).toLocaleString("en-IN", { maximumFractionDigits: 2 });
+const dt = s => s ? new Date(s + "T00:00:00+05:30").toLocaleDateString("en-IN", { day: "numeric", month: "short" }) : "TBA";
+const ago = iso => {
+  if (!iso) return null;
+  const mins = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
+  if (mins < 60) return mins + "m ago";
+  const h = Math.round(mins / 60);
+  return h < 48 ? h + "h ago" : Math.round(h / 24) + "d ago";
+};
+const isStale = iso => iso ? (Date.now() - new Date(iso).getTime()) > STALE_HOURS * 3600000 : true;
+
+function ageLabel(iso) {
+  if (!iso) return `<div class="age stale">not yet updated</div>`;
+  return `<div class="age ${isStale(iso) ? "stale" : ""}">${isStale(iso) ? "stale · " : "updated "}${ago(iso)}</div>`;
+}
+
+function card(i) {
+  const segTag = i.segment === "SME" ? `<span class="tag sme">SME</span>` : `<span class="tag main">MAINBOARD</span>`;
+  const price = i.priceLow === i.priceHigh ? inr(i.priceLow) : `${inr(i.priceLow)} – ${inr(i.priceHigh)}`;
+  const s = i.subs || {};
+  const subs = s.total != null ? Number(s.total).toFixed(2) + "x" : null;
+  const breakdown = [s.retail != null ? `Retail ${Number(s.retail).toFixed(2)}x` : null].filter(Boolean).join(" · ");
+  const when = i.status === "live" ? `Closes ${dt(i.bidClose)}`
+             : i.status === "upcoming" ? (i.bidOpen ? `Opens ${dt(i.bidOpen)}` : "Date TBA")
+             : i.status === "closed" ? `Listing ${dt(i.listing)}`
+             : `Listed ${dt(i.listing)}`;
+
+  let right;
+  if (i.status === "listed") {
+    const gain = i.listPrice != null ? ((i.listPrice - i.priceHigh) / i.priceHigh * 100) : null;
+    right = `<div class="gmp ${gain != null && gain >= 0 ? "pos" : ""}">${i.listPrice != null ? "Listed " + inr(i.listPrice) : "Listed price —"}</div>
+             <div class="est">${gain != null ? (gain >= 0 ? "+" : "") + gain.toFixed(2) + "% vs issue" : ""}</div>`;
+  } else if (i.gmp == null) {
+    right = `<div class="gmp none">GMP not available</div>${ageLabel(i.gmpUpdated)}`;
+  } else {
+    const pct = (i.gmp / i.priceHigh * 100).toFixed(1);
+    right = `<div class="gmp pos">+${inr(i.gmp)} (+${pct}%)<span class="from">from GMP</span></div>
+             <div class="est">Est. listing ${inr(i.priceHigh + i.gmp)}</div>${ageLabel(i.gmpUpdated)}`;
+  }
+
+  return `<div class="row">
+    <div>
+      <div class="name">${i.name} ${segTag}</div>
+      <div class="meta">${price} · Lot ${i.lot ?? "—"} · ${when}</div>
+    </div>
+    <div>
+      <div class="big ${subs ? "" : "none"}">${subs ?? "Subscription not available"}</div>
+      ${breakdown ? `<div class="sub2">${breakdown}</div>` : ""}
+      ${subs ? ageLabel(i.subsUpdated) : ""}
+    </div>
+    <div>${right}</div>
+  </div>`;
+}
+
+function render() {
+  const all = data.ipos || [];
+  const count = st => all.filter(i => i.status === st).length;
+  $("nLive").textContent = count("live");
+  $("nClosed").textContent = count("closed");
+  $("nUpcoming").textContent = count("upcoming");
+  $("nListed").textContent = count("listed");
+
+  const live = count("live");
+  const closeDates = all.filter(i => i.status === "live").map(i => i.bidClose).filter(Boolean).sort();
+  $("headline").textContent = live
+    ? `${live} IPO${live > 1 ? "s" : ""} open now${closeDates.length ? ", closing " + dt(closeDates[0]) : ""}`
+    : "No IPOs open right now";
+
+  let items = all.filter(i => i.status === tab);
+  if (seg !== "all") items = items.filter(i => i.segment === seg);
+  items.sort((a, b) => (b.gmp ?? -Infinity) - (a.gmp ?? -Infinity));
+  $("list").innerHTML = items.length ? items.map(card).join("") : `<div class="empty">No IPOs in this view right now.</div>`;
+}
+
+function $(id) { return document.getElementById(id); }
+
+document.querySelectorAll(".tile").forEach(t => t.addEventListener("click", () => {
+  document.querySelectorAll(".tile").forEach(x => x.classList.remove("on"));
+  t.classList.add("on"); tab = t.dataset.tab; render();
+}));
+document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => {
+  document.querySelectorAll(".chip").forEach(x => x.classList.remove("on"));
+  c.classList.add("on"); seg = c.dataset.seg; render();
+}));
+
+async function load() {
+  try {
+    const res = await fetch("data.json?t=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    data = await res.json();
+    $("stamp").textContent = "Last updated " + new Date(data.updated).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
+    $("err").textContent = "";
+  } catch (e) {
+    $("err").textContent = "Could not load the latest data (" + e.message + "). Showing last loaded figures.";
+  }
+  render();
+}
+
+load();
+setInterval(load, 10 * 60 * 1000);
+</script>
+</body>
+</html>
