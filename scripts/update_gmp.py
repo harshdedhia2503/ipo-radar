@@ -70,7 +70,7 @@ def extract_subs(text):
     out = {}
     for key, rx in (("total", SUB_TOTAL_RE), ("qib", QIB_RE), ("nii", NII_RE), ("retail", RETAIL_RE)):
         m = rx.search(text)
-        if m:
+        if m and float(m.group(1)) > 0:
             out[key] = float(m.group(1))
     return out
 
@@ -98,6 +98,9 @@ def main():
                 if not page:
                     continue
                 text = page_text(page)
+                if ipo["name"].lower() not in text.lower():
+                    print(f"{ipo['name']}: {source_name} page is for a different IPO, skipped")
+                    continue
                 gmp = extract_gmp(page, text)
                 subs = extract_subs(text)
                 if gmp is not None:
