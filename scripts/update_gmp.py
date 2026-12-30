@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_FILE = ROOT / "data.json"
 IST = timezone(timedelta(hours=5, minutes=30))
 
-# Fallback sites, used only if Alphave has no GMP for an open or upcoming IPO. {slug} is the IPO name in lowercase with hyphens.
+# Fallback sites, used when Alphave's figure is old. {slug} is the IPO name in lowercase with hyphens.
 FALLBACK_SOURCES = [
     ("gmpwala.in", ["https://gmpwala.in/ipo/{slug}"]),
     ("ipomaster.net", ["https://ipomaster.net/ipo/{slug}-ipo/gmp", "https://ipomaster.net/ipo/{slug}/gmp"]),
@@ -27,6 +27,7 @@ ALPHAVE_DETAIL_PAGE = "https://www.alphave.in/ipo/{slug}"
 # Alphave's lists of open and upcoming issues, used to find new IPOs automatically
 ALPHAVE_LIST_PAGES = ["https://www.alphave.in/ipo?tab=open", "https://www.alphave.in/ipo?tab=upcoming"]
 MAX_NEW_PER_RUN = 25
+STALE_AFTER_HOURS = 2  # if Alphave's figure is older than this, look for a newer timestamped figure
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36",
@@ -125,6 +126,18 @@ def parse_subscription(page):
         elif head == "ind":
             result["ind"] = value
     return result or None
+
+
+def parse_gmp_asof(page):
+    """Sites state when they last confirmed the current GMP, e.g. '₹2.75 as of 30 Dec, 2:15 pm'."""
+    m = re.search(r"₹[\d.]+ as of (\d{1,2} [A-Za-z]{3}),? (\d{1,2}:\d{2} ?[ap]m)", page, re.I)
+    if not m:
+        return None
+    try:
+        dt = datetime.strptime(f"{m.group(1)} {datetime.now(IST).year} {m.group(2).replace(' ', '').upper()}", "%d %b %Y %I:%M%p")
+    except ValueError:
+        return None
+    return dt.replace(tzinfo=IST).astimezone(timezone.utc).isoformat(timespec="seconds")
 
 
 def to_utc_iso(t):
@@ -280,17 +293,22 @@ def update_statuses(data, today_iso):
             ipo["status"] = new_status
 
 
-def fallback_gmp(ipo, slug):
-    """Used only when Alphave has no GMP history for an open or upcoming IPO."""
+def fallback_gmp(ipo, slug, newer_than_iso):
+    """Find a fallback site figure that is timestamped and newer than Alphave's figure. Returns the newest one."""
+    best = None
     for source_name, templates in FALLBACK_SOURCES:
         for template in templates:
             page = fetch(template.format(slug=slug))
             if not page or not is_same_ipo(ipo["name"], page):
                 continue
+            asof = parse_gmp_asof(page)
             gmp = extract_gmp_fallback(page, page_text(page))
-            if gmp is not None:
-                return gmp, source_name
-    return None, None
+            if gmp is None or asof is None or asof <= newer_than_iso:
+                continue
+            if best is None or asof > best[2]:
+                best = (gmp, source_name, asof)
+            break
+    return best
 
 
 def main():
@@ -316,14 +334,25 @@ def main():
         if new_points:
             latest = new_points[0]  # the table lists newest first
             ipo["gmp"] = latest["gmp"]
-            ipo["gmpUpdated"] = to_utc_iso(latest["t"])
-            print(f"{ipo['name']}: GMP {ipo['gmp']} from Alphave at {ipo['gmpUpdated']}")
+            # Use the time Alphave confirmed the current value; fall back to its last change
+            confirmed = parse_gmp_asof(alphave_page) or to_utc_iso(latest["t"])
+            ipo["gmpUpdated"] = confirmed
+            print(f"{ipo['name']}: GMP {ipo['gmp']} from Alphave, confirmed at {confirmed}")
+            age_hours = (datetime.fromisoformat(now_utc) - datetime.fromisoformat(confirmed)).total_seconds() / 3600
+            if ipo.get("status") in ("live", "upcoming") and age_hours > STALE_AFTER_HOURS:
+                best = fallback_gmp(ipo, slug, confirmed)
+                if best:
+                    ipo["gmp"] = round(best[0], 2)
+                    ipo["gmpUpdated"] = best[2]
+                    print(f"{ipo['name']}: newer GMP {ipo['gmp']} from {best[1]}, confirmed at {best[2]}")
+                else:
+                    print(f"{ipo['name']}: Alphave figure is {age_hours:.1f}h old and no newer timestamped figure was found")
         elif ipo.get("status") in ("live", "upcoming"):
-            gmp, source_name = fallback_gmp(ipo, slug)
-            if gmp is not None:
-                ipo["gmp"] = round(gmp, 2)
-                ipo["gmpUpdated"] = now_utc
-                print(f"{ipo['name']}: GMP {ipo['gmp']} from {source_name}")
+            best = fallback_gmp(ipo, slug, "")
+            if best:
+                ipo["gmp"] = round(best[0], 2)
+                ipo["gmpUpdated"] = best[2]
+                print(f"{ipo['name']}: GMP {ipo['gmp']} from {best[1]}, confirmed at {best[2]}")
             else:
                 print(f"{ipo['name']}: no GMP found, keeping previous value")
         else:
