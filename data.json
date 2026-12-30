@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-30T23:53:35+05:30",
+  "updated": "2026-12-31T00:52:36+05:30",
   "source_note": "Seeded from public IPO trackers on 30 Dec 2026. Sources disagree on some subscription and listing figures; verify before use. GMP is unofficial.",
   "ipos": [
     {
       "name": "Conceptia Technologies",
       "segment": "SME",
-      "status": "live",
+      "status": "closed",
       "priceLow": 77,
       "priceHigh": 81,
       "lot": 1600,
@@ -21,7 +21,7 @@
       },
       "gmp": 48.5,
       "gmpUpdated": "2026-12-30T15:50:00+00:00",
-      "subsUpdated": "2026-12-30T23:53:35+05:30",
+      "subsUpdated": "2026-12-31T00:52:36+05:30",
       "gmpHistory": [
         {
           "t": "2026-12-21T13:36:40+00:00",
@@ -72,7 +72,7 @@
     {
       "name": "Shriram Food Industry",
       "segment": "MAINBOARD",
-      "status": "live",
+      "status": "closed",
       "priceLow": 52,
       "priceHigh": 57,
       "lot": 260,
@@ -88,7 +88,7 @@
       },
       "gmp": 0.0,
       "gmpUpdated": "2026-12-30T15:50:00+00:00",
-      "subsUpdated": "2026-12-30T23:53:35+05:30",
+      "subsUpdated": "2026-12-31T00:52:36+05:30",
       "gmpHistory": [
         {
           "t": "2026-12-22T13:36:51+00:00",
@@ -127,7 +127,7 @@
     {
       "name": "Transline Technologies",
       "segment": "MAINBOARD",
-      "status": "live",
+      "status": "closed",
       "priceLow": 252,
       "priceHigh": 265,
       "lot": 56,
@@ -143,7 +143,7 @@
       },
       "gmp": 2.75,
       "gmpUpdated": "2026-12-30T15:50:00+00:00",
-      "subsUpdated": "2026-12-30T23:53:35+05:30",
+      "subsUpdated": "2026-12-31T00:52:36+05:30",
       "gmpHistory": [
         {
           "t": "2026-12-15T13:37:09+00:00",
@@ -226,7 +226,7 @@
     {
       "name": "Oswal Cables",
       "segment": "MAINBOARD",
-      "status": "live",
+      "status": "closed",
       "priceLow": 100,
       "priceHigh": 106,
       "lot": 141,
@@ -242,7 +242,7 @@
       },
       "gmp": 1.5,
       "gmpUpdated": "2026-12-30T15:50:00+00:00",
-      "subsUpdated": "2026-12-30T23:53:35+05:30",
+      "subsUpdated": "2026-12-31T00:52:36+05:30",
       "gmpHistory": [
         {
           "t": "2026-12-22T13:36:56+00:00",
