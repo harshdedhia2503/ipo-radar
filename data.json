@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T15:46:57+05:30",
+  "updated": "2026-12-30T15:52:12+05:30",
   "source_note": "Seeded from public IPO trackers on 30 Dec 2026. Sources disagree on some subscription and listing figures; verify before use. GMP is unofficial.",
   "ipos": [
     {
@@ -12,16 +12,16 @@
       "minInvest": 129600,
       "bidOpen": "2026-12-28",
       "bidClose": "2026-12-30",
-      "listing": null,
+      "listing": "2027-01-04",
       "subs": {
-        "qib": 229.172,
-        "nii": 1466.642,
-        "retail": 1024.074,
-        "total": 934.04
+        "qib": 239.256,
+        "nii": 1470.199,
+        "retail": 1036.28,
+        "total": 943.34
       },
       "gmp": 45.0,
       "gmpUpdated": "2026-12-29T10:25:06+00:00",
-      "subsUpdated": "2026-12-30T15:46:57+05:30",
+      "subsUpdated": "2026-12-30T15:52:12+05:30",
       "gmpHistory": [
         {
           "t": "2026-12-21T13:36:40+00:00",
@@ -75,16 +75,16 @@
       "minInvest": 14820,
       "bidOpen": "2026-12-28",
       "bidClose": "2026-12-30",
-      "listing": null,
+      "listing": "2027-01-04",
       "subs": {
-        "qib": 19.63,
-        "nii": 24.276,
-        "retail": 6.416,
-        "total": 11.716
+        "qib": 23.032,
+        "nii": 24.534,
+        "retail": 6.55,
+        "total": 11.918
       },
       "gmp": 0.0,
       "gmpUpdated": "2026-12-28T10:25:05+00:00",
-      "subsUpdated": "2026-12-30T15:46:57+05:30",
+      "subsUpdated": "2026-12-30T15:52:12+05:30",
       "gmpHistory": [
         {
           "t": "2026-12-22T13:36:51+00:00",
@@ -130,16 +130,16 @@
       "minInvest": 14840,
       "bidOpen": "2026-12-28",
       "bidClose": "2026-12-30",
-      "listing": null,
+      "listing": "2027-01-04",
       "subs": {
-        "qib": 1.538,
-        "nii": 35.519,
-        "retail": 6.647,
-        "total": 11.374
+        "qib": 1.591,
+        "nii": 35.733,
+        "retail": 6.739,
+        "total": 11.481
       },
       "gmp": 2.75,
       "gmpUpdated": "2026-12-29T14:10:05+00:00",
-      "subsUpdated": "2026-12-30T15:46:57+05:30",
+      "subsUpdated": "2026-12-30T15:52:12+05:30",
       "gmpHistory": [
         {
           "t": "2026-12-15T13:37:09+00:00",
@@ -229,16 +229,16 @@
       "minInvest": 14946,
       "bidOpen": "2026-12-28",
       "bidClose": "2026-12-30",
-      "listing": null,
+      "listing": "2027-01-04",
       "subs": {
-        "qib": 1.42,
-        "nii": 13.501,
-        "retail": 4.289,
-        "total": 5.475
+        "qib": 1.428,
+        "nii": 13.559,
+        "retail": 4.307,
+        "total": 5.498
       },
       "gmp": 2.0,
       "gmpUpdated": "2026-12-29T08:45:07+00:00",
-      "subsUpdated": "2026-12-30T15:46:57+05:30",
+      "subsUpdated": "2026-12-30T15:52:12+05:30",
       "gmpHistory": [
         {
           "t": "2026-12-22T13:36:56+00:00",
@@ -610,14 +610,14 @@
     {
       "name": "NDR InvIT Trust",
       "segment": "MAINBOARD",
-      "status": "closed",
+      "status": "listed",
       "priceLow": 144,
       "priceHigh": 145,
       "lot": 103,
       "minInvest": 14935,
       "bidOpen": "2026-12-18",
       "bidClose": "2026-12-22",
-      "listing": "2026-12-31",
+      "listing": "2026-12-30",
       "subs": {
         "total": 1.29
       },
@@ -785,7 +785,7 @@
       "minInvest": 126000,
       "bidOpen": null,
       "bidClose": null,
-      "listing": null,
+      "listing": "2027-01-04",
       "subs": {
         "total": 4.1,
         "qib": 18.4,
@@ -793,7 +793,7 @@
         "retail": 2.9
       },
       "gmp": 0.0,
-      "gmpUpdated": "2026-12-30T10:16:57+00:00",
+      "gmpUpdated": "2026-12-30T10:22:12+00:00",
       "subsUpdated": "2026-12-30T15:41:37+05:30",
       "gmpHistory": [
         {
