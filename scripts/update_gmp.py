@@ -25,6 +25,10 @@ SOURCES = [
 
 # Alphave keeps a full, timestamped GMP history for every issue
 ALPHAVE_GMP_PAGE = "https://www.alphave.in/ipo/{slug}/gmp"
+ALPHAVE_DETAIL_PAGE = "https://www.alphave.in/ipo/{slug}"
+# Alphave's lists of open and upcoming issues, used to find new IPOs automatically
+ALPHAVE_LIST_PAGES = ["https://www.alphave.in/ipo?tab=open", "https://www.alphave.in/ipo?tab=upcoming"]
+MAX_NEW_PER_RUN = 25
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36",
@@ -107,6 +111,123 @@ def merge_history(existing, new_points, now_iso, current_gmp):
     return hist
 
 
+def iso_from(text):
+    """'28 Dec 2026' -> '2026-12-28'"""
+    try:
+        return datetime.strptime(text.strip(), "%d %b %Y").date().isoformat()
+    except ValueError:
+        return None
+
+
+def parse_detail_page(page, slug):
+    """Read name, segment, price band, lot size and dates from an IPO's Alphave page."""
+    text = page_text(page)
+    title = re.search(r"<title>(.*?)</title>", page, re.S)
+    name = htmllib.unescape(title.group(1)).split(" IPO")[0].strip() if title else ""
+    if not name:
+        name = slug.replace("-", " ").title()
+
+    m = re.search(r"\b(Mainboard|SME)\b\s*(?:Open now|Upcoming|Bidding closed|Closed|Listed|Opens)", text)
+    if m:
+        segment = "SME" if m.group(1) == "SME" else "MAINBOARD"
+    else:
+        segment = "SME" if re.search(r"\bSME\b", text) and not re.search(r"\bMainboard\b", text) else "MAINBOARD"
+
+    band = re.search(r"Price band[^0-9]{0,20}(\d+(?:\.\d+)?)\s*[–-]\s*(?:₹\s*)?(\d+(?:\.\d+)?)", text)
+    lot = re.search(r"Lot size[^0-9]{0,20}(\d+)", text)
+    dates = re.search(r"Bidding dates[^0-9]{0,20}(\d{1,2} \w{3} \d{4})\s*[–-]\s*(\d{1,2} \w{3} \d{4})", text)
+    listing = re.search(r"Listing date[^0-9]{0,40}(\d{1,2} \w{3} \d{4})", text)
+
+    if not band:
+        return None  # price not announced yet
+    return {
+        "name": name,
+        "slug": slug,
+        "segment": segment,
+        "priceLow": float(band.group(1)),
+        "priceHigh": float(band.group(2)),
+        "lot": int(lot.group(1)) if lot else None,
+        "bidOpen": iso_from(dates.group(1)) if dates else None,
+        "bidClose": iso_from(dates.group(2)) if dates else None,
+        "listing": iso_from(listing.group(1)) if listing else None,
+    }
+
+
+def status_for(today_iso, bid_open, bid_close, listing):
+    if listing and today_iso >= listing:
+        return "listed"
+    if bid_close and today_iso > bid_close:
+        return "closed"
+    if bid_open and today_iso >= bid_open:
+        return "live"
+    return "upcoming"
+
+
+def discover_slugs():
+    found = []
+    for url in ALPHAVE_LIST_PAGES:
+        page = fetch(url)
+        if page:
+            found += re.findall(r"/ipo/([a-z0-9][a-z0-9-]*)", page)
+    unique = []
+    for slug in found:
+        if slug not in unique and len(slug) > 3:
+            unique.append(slug)
+    return unique
+
+
+def add_new_ipos(data, today_iso):
+    known = {ipo.get("slug") or slugify(ipo["name"]) for ipo in data["ipos"]}
+    added = 0
+    for slug in discover_slugs():
+        if slug in known:
+            continue
+        if added >= MAX_NEW_PER_RUN:
+            break
+        page = fetch(ALPHAVE_DETAIL_PAGE.format(slug=slug))
+        if not page:
+            continue
+        info = parse_detail_page(page, slug)
+        if not info:
+            continue
+        st = status_for(today_iso, info["bidOpen"], info["bidClose"], info["listing"])
+        if st in ("closed", "listed"):
+            continue  # only add issues that are upcoming or open
+        entry = {
+            "name": info["name"],
+            "slug": info["slug"],
+            "segment": info["segment"],
+            "status": st,
+            "priceLow": info["priceLow"],
+            "priceHigh": info["priceHigh"],
+            "lot": info["lot"],
+            "bidOpen": info["bidOpen"],
+            "bidClose": info["bidClose"],
+            "listing": info["listing"],
+            "subs": {},
+            "gmp": None,
+            "gmpUpdated": None,
+            "gmpHistory": [],
+        }
+        data["ipos"].append(entry)
+        known.add(slug)
+        added += 1
+        print(f"NEW IPO added: {entry['name']} ({entry['segment']}, {st})")
+    return added
+
+
+def update_statuses(data, today_iso):
+    for ipo in data["ipos"]:
+        if ipo.get("status") == "listed" and ipo.get("listing"):
+            continue
+        if not ipo.get("bidOpen") and not ipo.get("bidClose"):
+            continue
+        new_status = status_for(today_iso, ipo.get("bidOpen"), ipo.get("bidClose"), ipo.get("listing"))
+        if new_status != ipo.get("status"):
+            print(f"{ipo['name']}: status {ipo.get('status')} -> {new_status}")
+            ipo["status"] = new_status
+
+
 def most_common(values):
     # Most frequent value; ties go to the value seen first (higher-priority site)
     counts = Counter(values)
@@ -118,6 +239,10 @@ def main():
     data = json.loads(DATA_FILE.read_text(encoding="utf-8"))
     now = datetime.now(IST).isoformat(timespec="seconds")
     now_utc = to_utc_iso(now)
+    today_iso = datetime.now(IST).date().isoformat()
+
+    add_new_ipos(data, today_iso)
+    update_statuses(data, today_iso)
 
     for ipo in data["ipos"]:
         if ipo.get("status") == "listed":
