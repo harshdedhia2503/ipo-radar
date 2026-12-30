@@ -8,6 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_FILE = ROOT / "data.json"
+SNAPSHOT_DIR = ROOT / "snapshots"
 IST = timezone(timedelta(hours=5, minutes=30))
 
 # Sites in priority order. {slug} is the IPO name in lowercase with hyphens.
@@ -22,6 +23,9 @@ SOURCES = [
     ("gmponipo.com", ["https://gmponipo.com/ipo/{slug}-limited", "https://gmponipo.com/ipo/{slug}"]),
     ("theipolist.in", ["https://theipolist.in/ipo-details/{slug}"]),
 ]
+
+# Saved copy of the IPO list page, kept for the next step.
+IPO_LIST_PAGE = "https://www.alphave.in/ipo"
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36",
@@ -52,6 +56,18 @@ def fetch(url):
     except Exception as e:
         print(f"  fetch failed {url}: {e}")
         return None
+
+
+def save_ipo_list_snapshot(now):
+    page = fetch(IPO_LIST_PAGE)
+    if not page:
+        print("IPO list page: could not fetch, no snapshot saved")
+        return
+    SNAPSHOT_DIR.mkdir(exist_ok=True)
+    stamp = datetime.fromisoformat(now).strftime("%Y%m%d-%H%M")
+    (SNAPSHOT_DIR / "alphave-ipo-latest.html").write_text(page, encoding="utf-8")
+    (SNAPSHOT_DIR / f"alphave-ipo-{stamp}.html").write_text(page, encoding="utf-8")
+    print(f"IPO list page: saved snapshot ({len(page)} characters)")
 
 
 def page_text(page):
@@ -86,6 +102,8 @@ def most_common(values):
 def main():
     data = json.loads(DATA_FILE.read_text(encoding="utf-8"))
     now = datetime.now(IST).isoformat(timespec="seconds")
+
+    save_ipo_list_snapshot(now)
 
     for ipo in data["ipos"]:
         if ipo.get("status") == "listed":
