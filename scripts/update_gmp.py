@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_FILE = ROOT / "data.json"
 IST = timezone(timedelta(hours=5, minutes=30))
 
-# Fallback sites, used only if Alphave has no GMP for an IPO. {slug} is the IPO name in lowercase with hyphens.
+# Fallback sites, used only if Alphave has no GMP for an open or upcoming IPO. {slug} is the IPO name in lowercase with hyphens.
 FALLBACK_SOURCES = [
     ("gmpwala.in", ["https://gmpwala.in/ipo/{slug}"]),
     ("ipomaster.net", ["https://ipomaster.net/ipo/{slug}-ipo/gmp", "https://ipomaster.net/ipo/{slug}/gmp"]),
@@ -79,15 +79,6 @@ def extract_gmp_fallback(page, text):
         return float(m.group(1))
     m = re.search(r"GMP[^.]{0,40}?(?:₹|Rs\.?|INR)\s*(-?\d+(?:\.\d+)?)", text, re.I)
     return float(m.group(1)) if m else None
-
-
-def extract_subs_fallback(text):
-    out = {}
-    for key, rx in (("total", SUB_TOTAL_RE), ("qib", QIB_RE), ("nii", NII_RE), ("retail", RETAIL_RE), ("ind", IND_RE)):
-        m = rx.search(text)
-        if m and 0 < float(m.group(1)) < 2000:
-            out[key] = float(m.group(1))
-    return out
 
 
 def parse_history(page):
@@ -259,19 +250,20 @@ def add_new_ipos(data, today_iso):
     return added
 
 
-def fill_missing_dates(data):
-    """For IPOs added without dates, read them from their Alphave page."""
+def refresh_dates(data):
+    """Keep bidding, listing dates and status in step with Alphave for every IPO not yet listed."""
     for ipo in data["ipos"]:
-        if ipo.get("status") == "listed" or ipo.get("bidOpen"):
+        if ipo.get("status") == "listed":
             continue
         slug = ipo.get("slug") or slugify(ipo["name"])
         page = fetch(ALPHAVE_DETAIL_PAGE.format(slug=slug))
         info = parse_detail_page(page, slug) if page else None
-        if info and info["bidOpen"]:
-            ipo["bidOpen"] = info["bidOpen"]
-            ipo["bidClose"] = info["bidClose"]
-            ipo["listing"] = info["listing"] or ipo.get("listing")
-            print(f"{ipo['name']}: dates filled in ({info['bidOpen']} to {info['bidClose']})")
+        if not info:
+            continue
+        for key in ("bidOpen", "bidClose", "listing"):
+            if info[key] and info[key] != ipo.get(key):
+                print(f"{ipo['name']}: {key} set to {info[key]} from Alphave")
+                ipo[key] = info[key]
 
 
 def update_statuses(data, today_iso):
@@ -287,7 +279,7 @@ def update_statuses(data, today_iso):
 
 
 def fallback_gmp(ipo, slug):
-    """Used only when Alphave has no GMP history for an IPO."""
+    """Used only when Alphave has no GMP history for an open or upcoming IPO."""
     for source_name, templates in FALLBACK_SOURCES:
         for template in templates:
             page = fetch(template.format(slug=slug))
@@ -306,7 +298,7 @@ def main():
     today_iso = datetime.now(IST).date().isoformat()
 
     add_new_ipos(data, today_iso)
-    fill_missing_dates(data)
+    refresh_dates(data)
     update_statuses(data, today_iso)
 
     for ipo in data["ipos"]:
@@ -324,7 +316,7 @@ def main():
             ipo["gmp"] = latest["gmp"]
             ipo["gmpUpdated"] = to_utc_iso(latest["t"])
             print(f"{ipo['name']}: GMP {ipo['gmp']} from Alphave at {ipo['gmpUpdated']}")
-        else:
+        elif ipo.get("status") in ("live", "upcoming"):
             gmp, source_name = fallback_gmp(ipo, slug)
             if gmp is not None:
                 ipo["gmp"] = round(gmp, 2)
@@ -332,6 +324,8 @@ def main():
                 print(f"{ipo['name']}: GMP {ipo['gmp']} from {source_name}")
             else:
                 print(f"{ipo['name']}: no GMP found, keeping previous value")
+        else:
+            print(f"{ipo['name']}: no new GMP history on Alphave, keeping previous value")
 
         if alphave_subs:
             ipo["subs"] = alphave_subs
