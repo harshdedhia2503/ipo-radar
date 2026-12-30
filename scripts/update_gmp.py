@@ -2,7 +2,6 @@ import html as htmllib
 import json
 import re
 import urllib.request
-from collections import Counter
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
@@ -69,6 +68,11 @@ def page_text(page):
     return re.sub(r"\s+", " ", text)
 
 
+def is_same_ipo(name, page, text):
+    """The IPO's name must appear at the start of the page, not only in a list of other IPOs further down."""
+    return name.lower() in text[:1500].lower()
+
+
 def extract_gmp(page, text):
     m = re.search(r'"name":"Latest Grey Market Premium \(GMP\)","value":(-?\d+(?:\.\d+)?)', page)
     if m:
@@ -111,10 +115,13 @@ def merge_history(existing, new_points, now_iso, current_gmp):
     return hist
 
 
-def iso_from(text):
-    """'28 Dec 2026' -> '2026-12-28'"""
+def iso_from(text, default_year=None):
+    """'28 Dec 2026' -> '2026-12-28'. A date with no year uses default_year."""
+    text = text.strip()
+    if not re.search(r"\d{4}$", text) and default_year:
+        text = f"{text} {default_year}"
     try:
-        return datetime.strptime(text.strip(), "%d %b %Y").date().isoformat()
+        return datetime.strptime(text, "%d %b %Y").date().isoformat()
     except ValueError:
         return None
 
@@ -126,6 +133,7 @@ def parse_detail_page(page, slug):
     name = htmllib.unescape(title.group(1)).split(" IPO")[0].strip() if title else ""
     if not name:
         name = slug.replace("-", " ").title()
+    year = datetime.now(IST).year
 
     m = re.search(r"\b(Mainboard|SME)\b\s*(?:Open now|Upcoming|Bidding closed|Closed|Listed|Opens)", text)
     if m:
@@ -135,8 +143,10 @@ def parse_detail_page(page, slug):
 
     band = re.search(r"Price band[^0-9]{0,20}(\d+(?:\.\d+)?)\s*[–-]\s*(?:₹\s*)?(\d+(?:\.\d+)?)", text)
     lot = re.search(r"Lot size[^0-9]{0,20}(\d+)", text)
-    dates = re.search(r"Bidding dates[^0-9]{0,20}(\d{1,2} \w{3} \d{4})\s*[–-]\s*(\d{1,2} \w{3} \d{4})", text)
-    listing = re.search(r"Listing date[^0-9]{0,40}(\d{1,2} \w{3} \d{4})", text)
+    dates = re.search(
+        r"Bidding dates[^0-9]{0,20}(\d{1,2} \w{3}(?: \d{4})?)\s*[–-]\s*(\d{1,2} \w{3}(?: \d{4})?)", text
+    )
+    listing = re.search(r"Listing date[^0-9]{0,40}(\d{1,2} \w{3}(?: \d{4})?)", text)
 
     if not band:
         return None  # price not announced yet
@@ -147,9 +157,9 @@ def parse_detail_page(page, slug):
         "priceLow": float(band.group(1)),
         "priceHigh": float(band.group(2)),
         "lot": int(lot.group(1)) if lot else None,
-        "bidOpen": iso_from(dates.group(1)) if dates else None,
-        "bidClose": iso_from(dates.group(2)) if dates else None,
-        "listing": iso_from(listing.group(1)) if listing else None,
+        "bidOpen": iso_from(dates.group(1), year) if dates else None,
+        "bidClose": iso_from(dates.group(2), year) if dates else None,
+        "listing": iso_from(listing.group(1), year) if listing else None,
     }
 
 
@@ -216,6 +226,21 @@ def add_new_ipos(data, today_iso):
     return added
 
 
+def fill_missing_dates(data):
+    """For IPOs added without dates, read them from their Alphave page once they appear."""
+    for ipo in data["ipos"]:
+        if ipo.get("status") == "listed" or ipo.get("bidOpen"):
+            continue
+        slug = ipo.get("slug") or slugify(ipo["name"])
+        page = fetch(ALPHAVE_DETAIL_PAGE.format(slug=slug))
+        info = parse_detail_page(page, slug) if page else None
+        if info and info["bidOpen"]:
+            ipo["bidOpen"] = info["bidOpen"]
+            ipo["bidClose"] = info["bidClose"]
+            ipo["listing"] = info["listing"] or ipo.get("listing")
+            print(f"{ipo['name']}: dates filled in ({info['bidOpen']} to {info['bidClose']})")
+
+
 def update_statuses(data, today_iso):
     for ipo in data["ipos"]:
         if ipo.get("status") == "listed" and ipo.get("listing"):
@@ -228,13 +253,6 @@ def update_statuses(data, today_iso):
             ipo["status"] = new_status
 
 
-def most_common(values):
-    # Most frequent value; ties go to the value seen first (higher-priority site)
-    counts = Counter(values)
-    top = max(counts.values())
-    return next(v for v in values if counts[v] == top)
-
-
 def main():
     data = json.loads(DATA_FILE.read_text(encoding="utf-8"))
     now = datetime.now(IST).isoformat(timespec="seconds")
@@ -242,13 +260,14 @@ def main():
     today_iso = datetime.now(IST).date().isoformat()
 
     add_new_ipos(data, today_iso)
+    fill_missing_dates(data)
     update_statuses(data, today_iso)
 
     for ipo in data["ipos"]:
         if ipo.get("status") == "listed":
             continue  # GMP and subscription are final once listed
         slug = ipo.get("slug") or slugify(ipo["name"])
-        gmp_values = []
+        gmp_values = []  # in source-priority order
         sub_results = []  # one dict per site, in priority order
         for source_name, templates in SOURCES:
             for template in templates:
@@ -256,7 +275,7 @@ def main():
                 if not page:
                     continue
                 text = page_text(page)
-                if ipo["name"].lower() not in text.lower():
+                if not is_same_ipo(ipo["name"], page, text):
                     print(f"{ipo['name']}: {source_name} page is for a different IPO, skipped")
                     continue
                 gmp = extract_gmp(page, text)
@@ -269,10 +288,11 @@ def main():
                     print(f"{ipo['name']}: {source_name} -> gmp={gmp} subs={subs}")
                     break  # one working page per site is enough
 
+        # Use the highest-priority source that has a figure (the most recent source)
         if gmp_values:
-            ipo["gmp"] = most_common(gmp_values)
+            ipo["gmp"] = gmp_values[0]
             ipo["gmpUpdated"] = now
-            print(f"{ipo['name']}: GMP {ipo['gmp']} from {len(gmp_values)} sites")
+            print(f"{ipo['name']}: GMP {ipo['gmp']}")
         else:
             print(f"{ipo['name']}: no GMP found, keeping previous value")
 
@@ -281,7 +301,7 @@ def main():
             for key in ("total", "qib", "nii", "retail", "ind"):
                 vals = [r[key] for r in sub_results if key in r]
                 if vals:
-                    subs[key] = most_common(vals)
+                    subs[key] = vals[0]
             ipo["subs"] = subs
             ipo["subsUpdated"] = now
             print(f"{ipo['name']}: subscription {subs}")
@@ -297,7 +317,7 @@ def main():
             now_utc,
             ipo.get("gmp") if gmp_values else None,
         )
-        print(f"{ipo['name']}: GMP history {len(ipo['gmpHistory'])} points, {len(new_points)} read from Alphave")
+        print(f"{ipo['name']}: GMP history {len(ipo['gmpHistory'])} points")
 
     data["updated"] = now
     DATA_FILE.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
