@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T10:53:38+05:30",
+  "updated": "2026-12-31T11:06:11+05:30",
   "source_note": "Seeded from public IPO trackers on 30 Dec 2026. Sources disagree on some subscription and listing figures; verify before use. GMP is unofficial.",
   "ipos": [
     {
@@ -20,8 +20,8 @@
         "total": 965.23
       },
       "gmp": 50.0,
-      "gmpUpdated": "2026-12-31T04:10:00+00:00",
-      "subsUpdated": "2026-12-31T10:53:38+05:30",
+      "gmpUpdated": "2026-12-31T05:25:00+00:00",
+      "subsUpdated": "2026-12-31T11:06:11+05:30",
       "gmpHistory": [
         {
           "t": "2026-12-21T13:36:40+00:00",
@@ -95,7 +95,7 @@
       },
       "gmp": 0.0,
       "gmpUpdated": "2026-12-31T05:00:00+00:00",
-      "subsUpdated": "2026-12-31T10:53:38+05:30",
+      "subsUpdated": "2026-12-31T11:06:11+05:30",
       "gmpHistory": [
         {
           "t": "2026-12-22T13:36:51+00:00",
@@ -152,8 +152,8 @@
         "total": 12.201
       },
       "gmp": 1.75,
-      "gmpUpdated": "2026-12-31T04:10:00+00:00",
-      "subsUpdated": "2026-12-31T10:53:38+05:30",
+      "gmpUpdated": "2026-12-31T05:25:00+00:00",
+      "subsUpdated": "2026-12-31T11:06:11+05:30",
       "gmpHistory": [
         {
           "t": "2026-12-15T13:37:09+00:00",
@@ -258,8 +258,8 @@
         "total": 5.892
       },
       "gmp": 1.0,
-      "gmpUpdated": "2026-12-31T04:10:00+00:00",
-      "subsUpdated": "2026-12-31T10:53:38+05:30",
+      "gmpUpdated": "2026-12-31T05:25:00+00:00",
+      "subsUpdated": "2026-12-31T11:06:11+05:30",
       "gmpHistory": [
         {
           "t": "2026-12-22T13:36:56+00:00",
@@ -435,7 +435,9 @@
           "t": "2026-12-30T02:30:04+00:00",
           "gmp": 11.0
         }
-      ]
+      ],
+      "sector": "Specialty Chemicals",
+      "allotment": "2026-12-28"
     },
     {
       "name": "Krishna Buildspace",
@@ -506,7 +508,9 @@
           "t": "2026-12-29T12:05:11+00:00",
           "gmp": 3.0
         }
-      ]
+      ],
+      "sector": "Real Estate related services",
+      "allotment": "2026-12-28"
     },
     {
       "name": "Sagar Defence Engineering",
@@ -637,7 +641,8 @@
           "t": "2026-12-30T09:50:38+00:00",
           "gmp": 1.0
         }
-      ]
+      ],
+      "allotment": "2026-12-28"
     },
     {
       "name": "NDR InvIT Trust",
@@ -661,7 +666,8 @@
           "t": "2026-12-30T09:50:38+00:00",
           "gmp": 145.0
         }
-      ]
+      ],
+      "allotment": "2026-12-23"
     },
     {
       "name": "Maharaja Polyfab",
@@ -688,7 +694,8 @@
           "t": "2026-12-30T09:50:38+00:00",
           "gmp": 0.0
         }
-      ]
+      ],
+      "allotment": "2026-12-28"
     },
     {
       "name": "Ecofuel Systems India",
@@ -742,7 +749,8 @@
           "t": "2026-12-30T09:50:38+00:00",
           "gmp": 0.0
         }
-      ]
+      ],
+      "allotment": "2026-12-24"
     },
     {
       "name": "Carlsberg India",
@@ -763,7 +771,8 @@
       },
       "listPrice": 509,
       "gmp": null,
-      "gmpUpdated": null
+      "gmpUpdated": null,
+      "allotment": "2026-12-22"
     },
     {
       "name": "Ujin Pharma",
@@ -784,7 +793,8 @@
       },
       "listPrice": 166,
       "gmp": null,
-      "gmpUpdated": null
+      "gmpUpdated": null,
+      "allotment": "2026-12-22"
     },
     {
       "name": "Anjali Labtech",
@@ -805,7 +815,9 @@
       },
       "listPrice": null,
       "gmp": 303,
-      "gmpUpdated": "2026-12-28T10:00:00+05:30"
+      "gmpUpdated": "2026-12-28T10:00:00+05:30",
+      "sector": "Gems, Jewellery And Watches",
+      "allotment": "2026-12-23"
     },
     {
       "name": "Utazzo Services",
@@ -851,7 +863,8 @@
       },
       "gmp": null,
       "gmpUpdated": null,
-      "listPrice": null
+      "listPrice": null,
+      "allotment": "2026-12-23"
     },
     {
       "name": "Paptech Corp",
@@ -869,7 +882,8 @@
       },
       "gmp": null,
       "gmpUpdated": null,
-      "listPrice": null
+      "listPrice": null,
+      "allotment": "2026-12-18"
     },
     {
       "name": "Meta Tech Ventures",
@@ -887,7 +901,8 @@
       },
       "gmp": null,
       "gmpUpdated": null,
-      "listPrice": null
+      "listPrice": null,
+      "allotment": "2026-12-18"
     },
     {
       "name": "PlaySimple Games Ltd.",
@@ -904,7 +919,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Other Consumer Services"
     },
     {
       "name": "Grand Housing Ltd.",
@@ -921,7 +937,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Real Estate related services"
     },
     {
       "name": "Sonaselection India Ltd.",
@@ -938,7 +955,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Other Textile Products"
     },
     {
       "name": "Avaada Electro Ltd.",
@@ -955,7 +973,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Power Generation"
     },
     {
       "name": "Jindal Supreme (India) Ltd.",
@@ -972,7 +991,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Iron & Steel Products"
     },
     {
       "name": "Vishal Nirmiti Ltd.",
@@ -989,7 +1009,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Civil Construction"
     },
     {
       "name": "Garuda Aerospace Ltd.",
@@ -1006,7 +1027,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Aerospace & Defense"
     },
     {
       "name": "SNVA Traveltech Ltd.",
@@ -1023,7 +1045,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Software Products"
     },
     {
       "name": "Chandan Steel Ltd.",
@@ -1040,7 +1063,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Iron & Steel Products"
     },
     {
       "name": "Synergy Advanced Metals Ltd.",
@@ -1057,7 +1081,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Iron & Steel Products"
     },
     {
       "name": "Punjab Carbonic Ltd.",
@@ -1074,7 +1099,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Industrial Gases"
     },
     {
       "name": "Sadbhav Futuretech Ltd.",
@@ -1091,7 +1117,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Civil Construction"
     },
     {
       "name": "Bvishal Oil & Energy Ltd.",
@@ -1108,7 +1135,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Oil Exploration & Production"
     },
     {
       "name": "Sohan Lal Commodity Management Ltd.",
@@ -1125,7 +1153,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Other Agricultural Products"
     },
     {
       "name": "Monomark Engineering (India) Ltd.",
@@ -1142,7 +1171,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Civil Construction"
     },
     {
       "name": "Nityas Gems & Jewellery Ltd.",
@@ -1159,7 +1189,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Gems, Jewellery And Watches"
     },
     {
       "name": "Gujarat Victory Forging Ltd.",
@@ -1176,7 +1207,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Auto Components & Equipments"
     },
     {
       "name": "Sathya Agencies Ltd.",
@@ -1193,7 +1225,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Diversified Retail"
     },
     {
       "name": "Cosmic PV Power Ltd.",
@@ -1210,7 +1243,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Civil Construction"
     },
     {
       "name": "Absolute Project (India) Ltd.",
@@ -1227,7 +1261,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Civil Construction"
     },
     {
       "name": "T.C. Terrytex Ltd.",
@@ -1244,7 +1279,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Trading - Textile Products"
     },
     {
       "name": "Kay Jay Forgings Ltd.",
@@ -1261,7 +1297,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Castings & Forgings"
     },
     {
       "name": "Adroit Industries (India) Ltd.",
@@ -1278,7 +1315,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Industrial Products"
     },
     {
       "name": "Expression 360 Services India Ltd.",
@@ -1295,7 +1333,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Advertising & Media Agencies"
     },
     {
       "name": "Pioneer Fil-Med Ltd.",
@@ -1312,7 +1351,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Industrial Products"
     },
     {
       "name": "Shah Investor's Home Ltd.",
@@ -1329,7 +1369,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Financial Institution"
     },
     {
       "name": "Vishvaraj Environment Ltd.",
@@ -1346,7 +1387,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Waste Management"
     },
     {
       "name": "Sael Industries Ltd.",
@@ -1363,7 +1405,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Power Generation"
     },
     {
       "name": "Intellius Recode Ltd.",
@@ -1380,7 +1423,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "IT Enabled Services"
     },
     {
       "name": "Rentomojo Ltd.",
@@ -1397,7 +1441,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "E-Retail/ E-Commerce"
     },
     {
       "name": "Bharat Pet Ltd.",
@@ -1414,7 +1459,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Plastic Products - Industrial"
     },
     {
       "name": "Prasol Chemicals Ltd.",
@@ -1431,7 +1477,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Specialty Chemicals"
     },
     {
       "name": "NoPaperForms Solutions Ltd.",
@@ -1448,7 +1495,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Financial Technology (Fintech)"
     },
     {
       "name": "Symbiotec Pharmalab Ltd.",
@@ -1465,7 +1513,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Pharmaceuticals"
     },
     {
       "name": "Torrent Gas Ltd.",
@@ -1482,7 +1531,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "LPG/CNG/PNG/LNG Supplier"
     },
     {
       "name": "Manipal Health Enterprises Ltd.",
@@ -1499,7 +1549,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Hospital"
     },
     {
       "name": "Laxyo Ltd.",
@@ -1516,7 +1567,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Civil Construction"
     },
     {
       "name": "Trenzet Infra Ltd.",
@@ -1533,7 +1585,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Civil Construction"
     },
     {
       "name": "RKB Global Ltd.",
@@ -1550,7 +1603,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Iron & Steel"
     },
     {
       "name": "SBI Funds Management Ltd.",
@@ -1567,7 +1621,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Asset Management Company"
     },
     {
       "name": "Polite Powertech Ltd.",
@@ -1584,7 +1639,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Integrated Power Utilities"
     },
     {
       "name": "PGP Glass Ltd.",
@@ -1601,7 +1657,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Glass - Industrial"
     },
     {
       "name": "Learnfluence Education Ltd.",
@@ -1618,7 +1675,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Education"
     },
     {
       "name": "Travelstack Tech Ltd.",
@@ -1635,7 +1693,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Tour, Travel Related Services"
     },
     {
       "name": "Tea Post Ltd.",
@@ -1652,7 +1711,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Restaurants"
     },
     {
       "name": "Swaraj Green Power & Fuel Ltd.",
@@ -1669,7 +1729,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Sugar"
     },
     {
       "name": "Truhome Finance Ltd.",
@@ -1686,7 +1747,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Financial Institution"
     },
     {
       "name": "Milestone Gears Ltd.",
@@ -1703,7 +1765,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Auto Components & Equipments"
     },
     {
       "name": "Sunil Gold India Ltd.",
@@ -1720,7 +1783,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Gems, Jewellery And Watches"
     },
     {
       "name": "Bonbloc Technologies Ltd.",
@@ -1737,7 +1801,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Software Products"
     },
     {
       "name": "Eastman Auto & Power Ltd.",
@@ -1754,7 +1819,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Power Generation"
     },
     {
       "name": "Shreni Shares Ltd.",
@@ -1771,7 +1837,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Stockbroking & Allied"
     },
     {
       "name": "Moneyview Ltd.",
@@ -1788,7 +1855,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Financial Technology (Fintech)"
     },
     {
       "name": "Alpine Texworld Ltd.",
@@ -1805,7 +1873,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Other Textile Products"
     },
     {
       "name": "Appl Containers Ltd.",
@@ -1822,7 +1891,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Industrial Products"
     },
     {
       "name": "Integris Medtech Ltd.",
@@ -1839,7 +1909,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Medical Equipment & Supplies"
     },
     {
       "name": "Virupaksha Organics Ltd.",
@@ -1856,7 +1927,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Pharmaceuticals"
     },
     {
       "name": "Duroflex Ltd.",
@@ -1873,7 +1945,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Other Consumer Services"
     },
     {
       "name": "Premier Industrial Corp.Ltd.",
@@ -1890,7 +1963,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Other Electrical Equipment"
     },
     {
       "name": "Hexagon Nutrition Ltd.",
@@ -1907,7 +1981,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Pharmaceuticals"
     },
     {
       "name": "Bonfiglioli Transmissions Ltd.",
@@ -1924,7 +1999,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Heavy Electrical Equipment"
     },
     {
       "name": "ArMee Infotech Ltd.",
@@ -1941,7 +2017,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Computers Hardware & Equipments"
     },
     {
       "name": "Shankesh Jewellers Ltd.",
@@ -1958,7 +2035,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Gems, Jewellery And Watches"
     },
     {
       "name": "Elevate Campuses Ltd.",
@@ -1975,7 +2053,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Education"
     },
     {
       "name": "InCred Holdings Ltd.",
@@ -1992,7 +2071,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Other Financial Services"
     },
     {
       "name": "Aarvee Engineering Consultants Ltd.",
@@ -2009,7 +2089,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Civil Construction"
     },
     {
       "name": "Ardee Industries Ltd.",
@@ -2026,7 +2107,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Diversified Metals"
     },
     {
       "name": "Laser Power & Infra Ltd.",
@@ -2043,7 +2125,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Integrated Power Utilities"
     },
     {
       "name": "Dhoot Transmission Ltd.",
@@ -2060,7 +2143,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Auto Components & Equipments"
     },
     {
       "name": "Marri Retail Ltd.",
@@ -2077,7 +2161,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Other Consumer Services"
     },
     {
       "name": "Xtranet Technologies Ltd.",
@@ -2094,7 +2179,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "IT Enabled Services"
     },
     {
       "name": "Rotomag Enertec Ltd.",
@@ -2111,7 +2197,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Industrial Products"
     },
     {
       "name": "Eldeco Infrastructure & Properties Ltd.",
@@ -2128,7 +2215,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Real Estate Investment Trusts (REITs)"
     },
     {
       "name": "AITMC Ventures Ltd.",
@@ -2145,7 +2233,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Other Agricultural Products"
     },
     {
       "name": "HD Fire Protect Ltd.",
@@ -2162,7 +2251,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Other Consumer Services"
     },
     {
       "name": "Parijat Industries (India) Ltd.",
@@ -2179,7 +2269,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Pesticides & Agrochemicals"
     },
     {
       "name": "SRIT India Ltd.",
@@ -2196,7 +2287,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Computers - Software & Consulting"
     },
     {
       "name": "CSM Technologies Ltd.",
@@ -2213,7 +2305,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Computers - Software & Consulting"
     },
     {
       "name": "Jay Jagdamba Ltd.",
@@ -2230,7 +2323,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Iron & Steel"
     },
     {
       "name": "UKB Electronics Ltd.",
@@ -2247,7 +2341,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Consumer Electronics"
     },
     {
       "name": "Medicap Healthcare Ltd.",
@@ -2264,7 +2359,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Healthcare Service Provider"
     },
     {
       "name": "Purple Style Labs Ltd.",
@@ -2281,7 +2377,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Garments & Apparels"
     },
     {
       "name": "BVG India Ltd.",
@@ -2298,7 +2395,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Diversified Commercial Services"
     },
     {
       "name": "Hella Infra Market Ltd.",
@@ -2315,7 +2413,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Other Construction Materials"
     },
     {
       "name": "Sify Infinit Spaces Ltd.",
@@ -2332,7 +2431,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "IT Enabled Services"
     },
     {
       "name": "Kanohar Electricals Ltd.",
@@ -2349,7 +2449,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Heavy Electrical Equipment"
     },
     {
       "name": "CMR Green Technologies Ltd.",
@@ -2366,7 +2467,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Diversified Metals"
     },
     {
       "name": "Commtel Networks Ltd.",
@@ -2383,7 +2485,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Heavy Electrical Equipment"
     },
     {
       "name": "PhonePe Ltd.",
@@ -2400,7 +2503,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Financial Technology (Fintech)"
     },
     {
       "name": "Advanta Enterprises Ltd.",
@@ -2417,7 +2521,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Other Agricultural Products"
     },
     {
       "name": "EAAA India Alternatives Ltd.",
@@ -2434,7 +2539,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Asset Management Company"
     },
     {
       "name": "Pride Hotels Ltd.",
@@ -2451,7 +2557,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Hotels & Resorts"
     },
     {
       "name": "Executive Centre India Ltd.",
@@ -2468,7 +2575,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Diversified Commercial Services"
     },
     {
       "name": "CJ Darcl Logistics Ltd.",
@@ -2485,7 +2593,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Logistics Solution Provider"
     },
     {
       "name": "Runwal Developers Ltd.",
@@ -2502,7 +2611,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Real Estate Investment Trusts (REITs)"
     },
     {
       "name": "Lalbaba Engineering Ltd.",
@@ -2519,7 +2629,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Industrial Products"
     },
     {
       "name": "Sillverton Industries Ltd.",
@@ -2536,7 +2647,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Paper & Paper Products"
     },
     {
       "name": "Augmont Enterprises Ltd.",
@@ -2553,7 +2665,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Gems, Jewellery And Watches"
     },
     {
       "name": "Rodec Pharma Ltd.",
@@ -2570,7 +2683,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Pharmaceuticals"
     },
     {
       "name": "Aastha Spintex Ltd.",
@@ -2587,7 +2701,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Other Textile Products"
     },
     {
       "name": "OnEMI Technology Solutions Ltd.",
@@ -2604,7 +2719,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Financial Technology (Fintech)"
     },
     {
       "name": "Alcobrew Distilleries India Ltd.",
@@ -2621,7 +2737,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Other Beverages"
     },
     {
       "name": "Kusumgar Ltd.",
@@ -2638,7 +2755,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Commodity Chemicals"
     },
     {
       "name": "Hindustan Laboratories Ltd.",
@@ -2655,7 +2773,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Pharmaceuticals"
     },
     {
       "name": "Chartered Speed Ltd.",
@@ -2672,7 +2791,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Tour, Travel Related Services"
     },
     {
       "name": "Oravel Stays Ltd.",
@@ -2689,7 +2809,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Hotels & Resorts"
     },
     {
       "name": "Rays of Belief Ltd.",
@@ -2706,7 +2827,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Other Consumer Services"
     },
     {
       "name": "RKCPL Ltd.",
@@ -2723,7 +2845,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Civil Construction"
     },
     {
       "name": "Jerai Fitness Ltd.",
@@ -2740,7 +2863,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Leisure Products"
     },
     {
       "name": "G.Surgiwear Ltd.",
@@ -2757,7 +2881,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Healthcare Service Provider"
     },
     {
       "name": "Mehta Hitech Industries Ltd.",
@@ -2774,7 +2899,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Industrial Products"
     },
     {
       "name": "Veegaland Developers Ltd.",
@@ -2791,7 +2917,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Residential, Commercial Projects"
     },
     {
       "name": "Indira IVF Hospital Ltd.",
@@ -2808,7 +2935,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Hospital"
     },
     {
       "name": "Casagrand Premier Builder Ltd.",
@@ -2825,7 +2953,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Residential, Commercial Projects"
     },
     {
       "name": "Horizon Industrial Parks Ltd.",
@@ -2842,7 +2971,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Real Estate related services"
     },
     {
       "name": "Deepa Jewellers Ltd.",
@@ -2859,7 +2989,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Gems, Jewellery And Watches"
     },
     {
       "name": "Neolite ZKW Lightings Ltd.",
@@ -2876,7 +3007,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Auto Components & Equipments"
     },
     {
       "name": "Glass Wall Systems (India) Ltd.",
@@ -2893,7 +3025,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Civil Construction"
     },
     {
       "name": "Indo-MIM Ltd.",
@@ -2910,7 +3043,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Industrial Products"
     },
     {
       "name": "WOG Technologies Ltd.",
@@ -2927,7 +3061,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Water Supply & Management"
     },
     {
       "name": "SS Retail Ltd.",
@@ -2944,7 +3079,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Diversified Retail"
     },
     {
       "name": "Zepto Ltd.",
@@ -2961,7 +3097,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "E-Retail/ E-Commerce"
     },
     {
       "name": "Knack Packaging Ltd.",
@@ -2978,7 +3115,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Packaging"
     },
     {
       "name": "Tempsens Instruments (India) Ltd.",
@@ -2995,7 +3133,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Other Consumer Services"
     },
     {
       "name": "Shivalaya Construction Ltd.",
@@ -3012,7 +3151,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Civil Construction"
     },
     {
       "name": "Behari Lal Engineering Ltd.",
@@ -3029,7 +3169,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Iron & Steel Products"
     },
     {
       "name": "Jakson Green Ltd.",
@@ -3046,7 +3187,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Power Generation"
     },
     {
       "name": "Yatayat Corp.India Ltd.",
@@ -3063,7 +3205,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Logistics Solution Provider"
     },
     {
       "name": "Tonbo Imaging India Ltd.",
@@ -3080,7 +3223,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Aerospace & Defense"
     },
     {
       "name": "ESDS Software Solution Ltd.",
@@ -3097,7 +3241,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Software Products"
     },
     {
       "name": "Crystal Crop Protection Ltd.",
@@ -3114,7 +3259,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Other Agricultural Products"
     },
     {
       "name": "BLS Polymers Ltd.",
@@ -3131,7 +3277,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Plastic Products - Industrial"
     },
     {
       "name": "Dhariwal Buildtech Ltd.",
@@ -3148,7 +3295,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Civil Construction"
     },
     {
       "name": "Varmora Granito Ltd.",
@@ -3165,7 +3313,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Diversified consumer products"
     },
     {
       "name": "Renny Strips Ltd.",
@@ -3182,7 +3331,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Iron & Steel Products"
     },
     {
       "name": "Orient Cables (India) Ltd.",
@@ -3199,7 +3349,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Cables - Electricals"
     },
     {
       "name": "RSB Retail India Ltd.",
@@ -3216,7 +3367,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Diversified Retail"
     },
     {
       "name": "SFC Environmental Technologies Ltd.",
@@ -3233,7 +3385,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Waste Management"
     },
     {
       "name": "Shivganga Drillers Ltd.",
@@ -3250,7 +3403,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Oil Equipment & Services"
     },
     {
       "name": "Aspri Spirits Ltd.",
@@ -3267,7 +3421,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Breweries & Distilleries"
     },
     {
       "name": "Fusion CX Ltd.",
@@ -3284,7 +3439,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Business Process Outsourcing (BPO)/Knowledge Process Outsourcing (KPO)"
     },
     {
       "name": "Turtlemint Fintech Solutions Ltd.",
@@ -3301,7 +3457,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Insurance Distributors"
     },
     {
       "name": "Yashoda Healthcare Services Ltd.",
@@ -3318,7 +3475,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Hospital"
     },
     {
       "name": "Oswal Energies Ltd.",
@@ -3335,7 +3493,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Civil Construction"
     },
     {
       "name": "Lohia Corp Ltd.",
@@ -3352,7 +3511,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Industrial Products"
     },
     {
       "name": "LEAP India Ltd.",
@@ -3369,7 +3529,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Other Consumer Services"
     },
     {
       "name": "Eldorado Agritech Ltd.",
@@ -3386,7 +3547,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Other Agricultural Products"
     },
     {
       "name": "Molbio Diagnostics Ltd.",
@@ -3403,7 +3565,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Healthcare Research, Analytics & Technology"
     },
     {
       "name": "Foodlink F&B Holdings (India) Ltd.",
@@ -3420,7 +3583,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Restaurants"
     },
     {
       "name": "MV Electrosystems Ltd.",
@@ -3437,7 +3601,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Other Electrical Equipment"
     },
     {
       "name": "Technocraft Ventures Ltd.",
@@ -3454,7 +3619,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Civil Construction"
     },
     {
       "name": "Sahajanand Medical Technologies Ltd.",
@@ -3471,7 +3637,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Hospital"
     },
     {
       "name": "Annu Projects Ltd.",
@@ -3488,7 +3655,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Civil Construction"
     },
     {
       "name": "Silver Consumer Electricals Ltd.",
@@ -3505,7 +3673,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Consumer Electronics"
     },
     {
       "name": "Acevector Ltd.",
@@ -3522,7 +3691,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "E-Retail/ E-Commerce"
     },
     {
       "name": "Steel Infra Solutions Co.Ltd.",
@@ -3539,7 +3709,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Iron & Steel Products"
     },
     {
       "name": "Shiprocket Ltd.",
@@ -3556,7 +3727,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Shipping"
     },
     {
       "name": "Skyways Air Services Ltd.",
@@ -3573,7 +3745,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Logistics Solution Provider"
     },
     {
       "name": "Allied Engineering Works Ltd.",
@@ -3590,7 +3763,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Industrial Products"
     },
     {
       "name": "Manika Plastech Ltd.",
@@ -3607,7 +3781,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Packaging"
     },
     {
       "name": "Curefoods India Ltd.",
@@ -3624,7 +3799,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Restaurants"
     },
     {
       "name": "Milky Mist Dairy Food Ltd.",
@@ -3641,7 +3817,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Other Food Products"
     },
     {
       "name": "Kanodia Cement Ltd.",
@@ -3658,7 +3835,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Cement & Cement Products"
     },
     {
       "name": "Gaja Alternative Asset Management Ltd.",
@@ -3675,7 +3853,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Asset Management Company"
     },
     {
       "name": "German Green Steel & Power Ltd.",
@@ -3692,7 +3871,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Iron & Steel"
     },
     {
       "name": "Safex Chemicals (India) Ltd.",
@@ -3709,7 +3889,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Specialty Chemicals"
     },
     {
       "name": "Aggcon Equipments International Ltd.",
@@ -3726,7 +3907,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Diversified Commercial Services"
     },
     {
       "name": "Asset Reconstruction Co.(India) Ltd.",
@@ -3743,7 +3925,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Non Banking Financial Company (NBFC)"
     },
     {
       "name": "Steamhouse India Ltd.",
@@ -3760,7 +3943,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Industrial Gases"
     },
     {
       "name": "Rayzon Solar Ltd.",
@@ -3777,7 +3961,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Other Electrical Equipment"
     },
     {
       "name": "Advit Jewels Ltd.",
@@ -3794,7 +3979,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Gems, Jewellery And Watches"
     },
     {
       "name": "R.K.Steel Manufacturing Co.Ltd.",
@@ -3811,7 +3997,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Iron & Steel Products"
     },
     {
       "name": "Sterlite Electric Ltd.",
@@ -3828,7 +4015,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Cables - Electricals"
     },
     {
       "name": "Hotel Polo Towers Ltd.",
@@ -3845,7 +4033,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Hotels & Resorts"
     },
     {
       "name": "Jainam Broking Ltd.",
@@ -3862,7 +4051,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Stockbroking & Allied"
     },
     {
       "name": "Waterways Leisure Tourism Ltd.",
@@ -3879,7 +4069,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Tour, Travel Related Services"
     },
     {
       "name": "Lamtuf Ltd.",
@@ -3896,7 +4087,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Plastic Products - Industrial"
     },
     {
       "name": "Hero Motors Ltd.",
@@ -3913,7 +4105,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Auto Components & Equipments"
     },
     {
       "name": "Cotec Healthcare Ltd.",
@@ -3930,7 +4123,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Pharmaceuticals"
     },
     {
       "name": "Hy-Tech Engineers Ltd.",
@@ -3947,7 +4141,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Iron & Steel Products"
     },
     {
       "name": "Neilsoft Ltd.",
@@ -3964,7 +4159,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "IT Enabled Services"
     },
     {
       "name": "Manipal Payment & Identity Solutions Ltd.",
@@ -3981,7 +4177,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Non Banking Financial Company (NBFC)"
     },
     {
       "name": "Prozeal Green Energy Ltd.",
@@ -3998,7 +4195,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Multi Utilities"
     },
     {
       "name": "MOURI Tech Ltd.",
@@ -4015,7 +4213,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Computers - Software & Consulting"
     },
     {
       "name": "Juniper Green Energy Ltd.",
@@ -4032,7 +4231,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Power Generation"
     },
     {
       "name": "Ardee Engineering Ltd.",
@@ -4049,7 +4249,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Multi Utilities"
     },
     {
       "name": "Priority Jewels Ltd.",
@@ -4066,7 +4267,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Gems, Jewellery And Watches"
     },
     {
       "name": "Allchem Lifescience Ltd.",
@@ -4083,7 +4285,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Pharmaceuticals"
     },
     {
       "name": "Ravi Infrabuild Projects Ltd.",
@@ -4100,7 +4303,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Civil Construction"
     },
     {
       "name": "Innovatiview India Ltd.",
@@ -4117,7 +4321,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Securitisation"
     },
     {
       "name": "Runwal Enterprises Ltd.",
@@ -4134,7 +4339,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Real Estate related services"
     },
     {
       "name": "Swastika Infra Ltd.",
@@ -4151,7 +4357,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Multi Utilities"
     },
     {
       "name": "Prestige Hospitality Ventures Ltd.",
@@ -4168,7 +4375,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Hotels & Resorts"
     },
     {
       "name": "SSF Plastics India Ltd.",
@@ -4185,7 +4393,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Plastic Products - Industrial"
     },
     {
       "name": "Imagine Marketing Ltd.",
@@ -4202,7 +4411,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Pig Iron"
     },
     {
       "name": "Vinir Engineering Ltd.",
@@ -4219,7 +4429,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Industrial Products"
     },
     {
       "name": "Pranav Constructions Ltd.",
@@ -4236,7 +4447,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Residential, Commercial Projects"
     },
     {
       "name": "SIS Cash Services Ltd.",
@@ -4253,7 +4465,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Computers Hardware & Equipments"
     },
     {
       "name": "Rite Water Solutions (India) Ltd.",
@@ -4270,7 +4483,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Water Supply & Management"
     },
     {
       "name": "SeedWorks International Ltd.",
@@ -4287,7 +4501,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Other Agricultural Products"
     },
     {
       "name": "Veeda Clinical Research Ltd.",
@@ -4304,7 +4519,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Healthcare Research, Analytics & Technology"
     },
     {
       "name": "LCC Projects Ltd.",
@@ -4321,7 +4537,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Civil Construction"
     },
     {
       "name": "Sunshine Pictures Ltd.",
@@ -4338,7 +4555,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Film Production, Distribution & Exhibition"
     },
     {
       "name": "Lalithaa Jewellery Mart Ltd.",
@@ -4355,7 +4573,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Gems, Jewellery And Watches"
     },
     {
       "name": "Lumino Industries Ltd.",
@@ -4372,7 +4591,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Cables - Electricals"
     },
     {
       "name": "Kent RO Systems Ltd.",
@@ -4389,7 +4609,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Household Appliances"
     },
     {
       "name": "Karamtara Engineering Ltd.",
@@ -4406,7 +4627,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Power Generation"
     },
     {
       "name": "A-One Steels India Ltd.",
@@ -4423,7 +4645,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Iron & Steel Products"
     },
     {
       "name": "Hero Fincorp Ltd.",
@@ -4440,7 +4663,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Non Banking Financial Company (NBFC)"
     },
     {
       "name": "Credila Financial Services Ltd.",
@@ -4457,7 +4681,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Non Banking Financial Company (NBFC)"
     },
     {
       "name": "Jesons Industries Ltd.",
@@ -4474,7 +4699,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Specialty Chemicals"
     },
     {
       "name": "Caliber Mining & Logistics Ltd.",
@@ -4491,7 +4717,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Coal"
     },
     {
       "name": "Greaves Electric Mobility Ltd.",
@@ -4525,7 +4752,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Glass - Consumer"
     },
     {
       "name": "Jajoo Rashmi Refractories Ltd.",
@@ -4542,7 +4770,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Ferro & Silica Manganese"
     },
     {
       "name": "Veritas Finance Ltd.",
@@ -4559,7 +4788,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Non Banking Financial Company (NBFC)"
     },
     {
       "name": "Continuum Green Energy Ltd.",
@@ -4576,7 +4806,8 @@
       "gmp": null,
       "gmpUpdated": null,
       "gmpHistory": [],
-      "allotment": null
+      "allotment": null,
+      "sector": "Power Generation"
     },
     {
       "name": "Nexa Defence (I)",
