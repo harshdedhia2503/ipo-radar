@@ -98,6 +98,8 @@ QIB_RE = re.compile(r"QIB[^0-9]{0,40}?" + NUM + r"\s*(?:x|×|times)", re.I)
 NII_RE = re.compile(r"(?:sHNI|NII|HNI)[^0-9]{0,40}?" + NUM + r"\s*(?:x|×|times)", re.I)
 RETAIL_RE = re.compile(r"(?:Retail|RII)[^0-9]{0,40}?" + NUM + r"\s*(?:x|×|times)", re.I)
 IND_RE = re.compile(r"\bIND\b[^0-9]{0,40}?" + NUM + r"\s*(?:x|×|times)", re.I)
+SNII_RE = re.compile(r"(?:sNII|sHNI|small HNI)[^\n]{0,60}?" + NUM + r"\s*(?:x|×|times)\b", re.I)
+BNII_RE = re.compile(r"(?:bNII|bHNI|big HNI)[^\n]{0,60}?" + NUM + r"\s*(?:x|×|times)\b", re.I)
 HISTORY_ROW_RE = re.compile(
     r'<time dateTime="([^"]+)".*?</time></td><td class="r">₹(?:<!-- -->)?(-?[\d.]+)</td>', re.S
 )
@@ -184,6 +186,37 @@ def parse_subscription(page):
         elif head == "ind":
             result["ind"] = value
     return result or None
+
+
+def extract_hni_split(text):
+    """sHNI (up to ₹10 lakh) and bHNI (above ₹10 lakh) figures, when a page states them."""
+    out = {}
+    m = SNII_RE.search(text)
+    if m and 0 < float(m.group(1)) < 2000:
+        out["snii"] = float(m.group(1))
+    m = BNII_RE.search(text)
+    if m and 0 < float(m.group(1)) < 2000:
+        out["bnii"] = float(m.group(1))
+    return out
+
+
+def fill_hni_split(ipo, alphave_page):
+    """Collect sHNI and bHNI from Alphave and the company pages, then keep the first figure found in priority order."""
+    slug = ipo.get("slug") or slugify(ipo["name"])
+    found = {"snii": [], "bnii": []}
+    sources = ([alphave_page] if alphave_page else []) + [fetch(t.format(slug=slug)) for t in COMPANY_SOURCES]
+    for page in sources:
+        if not page:
+            continue
+        split = extract_hni_split(page_text(page))
+        for key in ("snii", "bnii"):
+            if key in split:
+                found[key].append(split[key])
+    result = {}
+    for key in ("snii", "bnii"):
+        if found[key]:
+            result[key] = found[key][0]
+    return result
 
 
 def parse_gmp_asof(page):
@@ -510,7 +543,7 @@ def add_expected(data):
                 "name": row["name"], "slug": slugify(row["name"]), "segment": row["segment"], "sector": row.get("sector"), "about": None,
                 "status": "expected", "priceLow": None, "priceHigh": None, "lot": None,
                 "bidOpen": None, "bidClose": None, "listing": None, "allotment": None,
-                "subs": {}, "gmpUpdated": None, "gmp": None, "gmpHistory": [],
+                "subs": {}, "gmp": None, "gmpUpdated": None, "gmpHistory": [],
             })
             seen.add(key)
             added += 1
@@ -689,10 +722,16 @@ def main():
         else:
             print(f"{ipo['name']}: no new GMP history on Alphave, keeping previous value")
 
-        if alphave_subs:
-            ipo["subs"] = alphave_subs
-            ipo["subsUpdated"] = now
-            print(f"{ipo['name']}: subscription {alphave_subs}")
+        if alphave_subs or ipo.get("status") == "live":
+            split = fill_hni_split(ipo, alphave_page)
+            if alphave_subs:
+                ipo["subs"] = {**(ipo.get("subs") or {}), **alphave_subs, **split}
+                ipo["subsUpdated"] = now
+                print(f"{ipo['name']}: subscription {ipo['subs']}")
+            elif split:
+                ipo["subs"] = {**(ipo.get("subs") or {}), **split}
+                ipo["subsUpdated"] = now
+                print(f"{ipo['name']}: subscription split {split}")
         else:
             print(f"{ipo['name']}: no subscription table on Alphave, keeping previous value")
 
