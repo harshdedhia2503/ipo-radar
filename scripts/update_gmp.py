@@ -61,6 +61,14 @@ COMPANY_SOURCES = [
     "https://hdfcsky.com/ipo/{slug}-ipo",
     "https://rupeezy.in/ipo/{slug}-ipo",
 ]
+# Sector labels: pages that state the sector directly (Upstox, Bajaj Finserv, ValueResearch-style wording)
+SECTOR_SOURCES = [
+    "https://upstox.com/ipo/{slug}-ipo/",
+    "https://upstox.com/ipo/{slug}-limited-ipo/",
+    "https://www.bajajfinserv.in/investments/{slug}-limited-ipo",
+    "https://www.bajajfinserv.in/investments/{slug}-ipo",
+]
+SECTOR_STOP = r"(?=\s*(?:Price|Lot|Issue|Listing|IPO|Bid|Min|Market|Revenue|Open|Close|Industry|Shares|Face|$))"
 BUSINESS_RE = re.compile(
     r"\b(manufactur|provid|engaged|specialis|operat|design|develop|serv|offer|produc|business|company|sells?|exports?|makes?|distribut|deliver|solutions?|founded|incorporated)\w*",
     re.I,
@@ -130,6 +138,15 @@ def extract_gmp_fallback(page, text):
         return float(m.group(1))
     m = re.search(r"GMP[^.]{0,40}?(?:₹|Rs\.?|INR)\s*(-?\d+(?:\.\d+)?)", text, re.I)
     return float(m.group(1)) if m else None
+
+
+def extract_subs_fallback(text):
+    out = {}
+    for key, rx in (("total", SUB_TOTAL_RE), ("qib", QIB_RE), ("nii", NII_RE), ("retail", RETAIL_RE), ("ind", IND_RE)):
+        m = rx.search(text)
+        if m and 0 < float(m.group(1)) < 2000:
+            out[key] = float(m.group(1))
+    return out
 
 
 def parse_history(page):
@@ -380,6 +397,47 @@ def fill_descriptions(data):
     print(f"Descriptions added: {filled}")
 
 
+def sector_from_page(page, name):
+    """The sector a page states for this company, if any."""
+    if not is_same_ipo(name, page):
+        return None
+    text = page_text(re.sub(r"<title>.*?</title>", " ", page, flags=re.S))
+    patterns = [
+        r"\bSector\s*([A-Z][A-Za-z&,/\- ]{2,40}?)" + SECTOR_STOP,
+        r"falls into (?:the )?([A-Za-z&,/\- ]{3,50}?) (?:industry|sector)",
+    ]
+    for pattern in patterns:
+        m = re.search(pattern, text)
+        if m:
+            value = m.group(1).strip(" -,")
+            if 3 <= len(value) <= 50:
+                return value
+    return None
+
+
+def fill_sectors(data):
+    """Read the sector from several sources for every IPO that has no sector yet."""
+    filled = 0
+    for ipo in data["ipos"]:
+        if ipo.get("sector") or ipo.get("sectorChecked"):
+            continue
+        slug = ipo.get("slug") or slugify(ipo["name"])
+        found = None
+        for template in COMPANY_SOURCES + SECTOR_SOURCES:
+            page = fetch(template.format(slug=slug))
+            found = sector_from_page(page, ipo["name"]) if page else None
+            if found:
+                break
+        ipo["sectorChecked"] = True
+        if found:
+            ipo["sector"] = found
+            filled += 1
+            print(f"{ipo['name']}: sector {found}")
+        else:
+            print(f"{ipo['name']}: no sector found on any source")
+    print(f"Sectors added: {filled}")
+
+
 def add_expected(data):
     """Add companies that have filed papers but have no dates yet, as 'expected'."""
     seen = {norm_name(i["name"]) for i in data["ipos"]}
@@ -536,6 +594,7 @@ def main():
     add_new_ipos(data, today_iso)
     add_expected(data)
     fill_descriptions(data)
+    fill_sectors(data)
     refresh_dates(data)
     update_statuses(data, today_iso)
 
