@@ -268,3 +268,76 @@ function chartSVG(hist) {
 
   const dots = pts.map(p => {
     const label = new Date(p.x).toLocaleString("en-IN", { day:"numeric", month:"short", hour:"numeric", minute:"2-digit", hour12:true, timeZone:"Asia/Kolkata" });
+    return `<circle cx="${sx(p.x).toFixed(1)}" cy="${sy(p.y).toFixed(1)}" r="3.5" fill="#15803d"><title>${label}: ₹${p.y}</title></circle>`;
+  }).join("");
+
+  const first = new Date(x0).toLocaleDateString("en-IN", { day:"numeric", month:"short" });
+  const last = new Date(x1).toLocaleDateString("en-IN", { day:"numeric", month:"short" });
+  const xLabels = `<text x="${m.l}" y="${H - 14}" font-size="11" fill="#6f7d77">${first}</text>
+    <text x="${W - m.r}" y="${H - 14}" text-anchor="end" font-size="11" fill="#6f7d77">${last} (now)</text>`;
+
+  return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+    ${grid}${zero}
+    <path d="${d}" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linejoin="round"/>
+    ${dots}${xLabels}
+  </svg>`;
+}
+
+function openHistory(name) {
+  const ipo = (data.ipos || []).find(i => i.name === name);
+  if (!ipo) return;
+  $("mTitle").textContent = `${ipo.name} · details`;
+  $("mAbout").innerHTML = `<div class="about">
+    <div class="k">Sector</div><div class="v">${ipo.sector || "Not available yet"}</div>
+    ${ipo.about ? `<p>${ipo.about}</p>` : ""}
+  </div>`;
+  const hist = ipo.gmpHistory || [];
+  if (!hist.length) {
+    $("mStats").innerHTML = "";
+    $("mChart").innerHTML = `<div class="empty">No GMP history recorded yet.</div>`;
+    $("mNote").textContent = "";
+  } else {
+    const vals = hist.map(p => p.gmp);
+    const first = hist[0], latest = hist[hist.length - 1];
+    const stat = (k, v) => `<div class="mstat"><div class="k">${k}</div><div class="v">${v}</div></div>`;
+    $("mStats").innerHTML =
+      stat("First recorded", `${inr(first.gmp)} · ${dateTime(first.t)}`) +
+      stat("Latest", `${inr(latest.gmp)} · ${dateTime(latest.t)}`) +
+      stat("Highest", inr(Math.max(...vals))) +
+      stat("Lowest", inr(Math.min(...vals)));
+    $("mChart").innerHTML = chartSVG(hist);
+    $("mNote").textContent = `${hist.length} recorded changes. Each point is when the premium changed; the line holds its last value until now. Grey market premium is unofficial and is not the listing price.`;
+  }
+  $("overlay").classList.add("open");
+}
+
+function closeHistory() { $("overlay").classList.remove("open"); }
+$("mClose").addEventListener("click", closeHistory);
+$("overlay").addEventListener("click", e => { if (e.target.id === "overlay") closeHistory(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeHistory(); });
+$("rows").addEventListener("click", e => {
+  const tr = e.target.closest("tr.clickable");
+  if (tr) openHistory(tr.dataset.name);
+});
+
+/* ---------- filters and loading ---------- */
+document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => {
+  document.querySelectorAll(".chip").forEach(x => x.classList.remove("on"));
+  c.classList.add("on"); seg = c.dataset.seg; render();
+}));
+$("view").addEventListener("change", render);
+$("q").addEventListener("input", render);
+
+async function load() {
+  try {
+    const res = await fetch("data.json?t=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    data = await res.json();
+  } catch (e) { console.error("Could not load data.json:", e.message); }
+  render();
+}
+load();
+setInterval(load, 10 * 60 * 1000);
+</script>
+</body>
+</html>
