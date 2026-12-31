@@ -27,6 +27,8 @@ ALPHAVE_DETAIL_PAGE = "https://www.alphave.in/ipo/{slug}"
 # Alphave's lists of open and upcoming issues, used to find new IPOs automatically
 ALPHAVE_LIST_PAGES = ["https://www.alphave.in/ipo?tab=open", "https://www.alphave.in/ipo?tab=upcoming"]
 MAX_NEW_PER_RUN = 25
+# Listed-IPO tables on ipogyani.com carry each company's sector
+SECTOR_PAGES = ["https://ipogyani.com/listed-ipo/2024", "https://ipogyani.com/listed-ipo/2025", "https://ipogyani.com/listed-ipo/2026"]
 EXPECTED_PAGES = ["https://ipogyani.com/upcoming-ipo"] + [f"https://ipogyani.com/upcoming-ipo?page={n}" for n in range(1, 13)]
 STALE_AFTER_HOURS = 2  # if Alphave's figure is older than this, look for a newer timestamped figure
 
@@ -274,6 +276,25 @@ def norm_name(name):
     return re.sub(r"[^a-z0-9]", "", s)
 
 
+def build_sector_map():
+    """Company name -> sector, read from ipogyani's listed-IPO tables and its expected list."""
+    sectors = {}
+    for url in SECTOR_PAGES + EXPECTED_PAGES:
+        page = fetch(url)
+        if not page:
+            continue
+        for row in re.findall(r"<tr[^>]*>(.*?)</tr>", page, re.S):
+            cells = [re.sub(r"<[^>]+>|<!-- -->", "", c).strip() for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", row, re.S)]
+            if len(cells) < 2:
+                continue
+            name, sector = htmllib.unescape(cells[0]), htmllib.unescape(cells[1])
+            if not name or name.lower() == "company" or not sector or re.search(r"\d", sector):
+                continue
+            sectors.setdefault(norm_name(name), sector)
+    print(f"Sectors known for {len(sectors)} companies")
+    return sectors
+
+
 def parse_expected_table(page):
     """Rows of the 'Expected Soon' table: company name, sector and segment."""
     out = []
@@ -373,9 +394,12 @@ def add_new_ipos(data, today_iso):
 
 
 def refresh_dates(data):
-    """Keep bidding, listing and allotment dates and status in step with Alphave for every IPO not yet listed."""
+    """Keep bidding, listing, allotment dates and status in step with Alphave.
+    Listed IPOs are only re-read while a date is still missing, so the run stays fast."""
     for ipo in data["ipos"]:
-        if ipo.get("status") in ("listed", "expected"):
+        if ipo.get("status") == "expected":
+            continue
+        if ipo.get("status") == "listed" and ipo.get("allotment") and ipo.get("listing"):
             continue
         slug = ipo.get("slug") or slugify(ipo["name"])
         page = fetch(ALPHAVE_DETAIL_PAGE.format(slug=slug))
@@ -433,6 +457,11 @@ def main():
             # Expected companies have no announced dates or prices. Clear any dates left over from earlier runs.
             for key in ("bidOpen", "bidClose", "listing", "allotment", "priceLow", "priceHigh", "lot"):
                 ipo[key] = None
+
+    sector_map = build_sector_map()
+    for ipo in data["ipos"]:
+        if not ipo.get("sector") and norm_name(ipo["name"]) in sector_map:
+            ipo["sector"] = sector_map[norm_name(ipo["name"])]
 
     add_new_ipos(data, today_iso)
     add_expected(data)
