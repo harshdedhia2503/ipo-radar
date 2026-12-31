@@ -1,383 +1,3 @@
-import html as htmllib
-import json
-import re
-import urllib.request
-from datetime import datetime, timezone, timedelta
-from pathlib import Path
-
-ROOT = Path(__file__).resolve().parent.parent
-DATA_FILE = ROOT / "data.json"
-IST = timezone(timedelta(hours=5, minutes=30))
-
-# Fallback sites, used only if Alphave has no GMP for an IPO. {slug} is the IPO name in lowercase with hyphens.
-FALLBACK_SOURCES = [
-    ("gmpwala.in", ["https://gmpwala.in/ipo/{slug}"]),
-    ("ipomaster.net", ["https://ipomaster.net/ipo/{slug}-ipo/gmp", "https://ipomaster.net/ipo/{slug}/gmp"]),
-    ("ipo4u.in", ["https://www.ipo4u.in/ipo-grey-market/{slug}-gmp"]),
-    ("gmptoday.in", ["https://gmptoday.in/ipo/{slug}/"]),
-    ("ipowiz.in", ["https://www.ipowiz.in/ipo/gmp/{slug}-ipo", "https://www.ipowiz.in/ipo/gmp/{slug}"]),
-    ("ipogyani.com", ["https://ipogyani.com/ipo/{slug}-ipo/gmp", "https://ipogyani.com/ipo/{slug}/gmp"]),
-    ("gmponipo.com", ["https://gmponipo.com/ipo/{slug}-limited", "https://gmponipo.com/ipo/{slug}"]),
-    ("theipolist.in", ["https://theipolist.in/ipo-details/{slug}"]),
-]
-
-# Alphave: GMP history and day-wise subscription for every issue
-ALPHAVE_GMP_PAGE = "https://www.alphave.in/ipo/{slug}/gmp"
-ALPHAVE_DETAIL_PAGE = "https://www.alphave.in/ipo/{slug}"
-# Alphave's lists of open and upcoming issues, used to find new IPOs automatically
-ALPHAVE_LIST_PAGES = ["https://www.alphave.in/ipo?tab=open", "https://www.alphave.in/ipo?tab=upcoming"]
-MAX_NEW_PER_RUN = 25
-# Listed-IPO tables on ipogyani.com carry each company's sector, used for listed, live and upcoming companies
-SECTOR_PAGES = ["https://ipogyani.com/listed-ipo/2024", "https://ipogyani.com/listed-ipo/2025", "https://ipogyani.com/listed-ipo/2026"]
-EXPECTED_PAGES = ["https://ipogyani.com/upcoming-ipo"] + [f"https://ipogyani.com/upcoming-ipo?page={n}" for n in range(1, 13)]
-STALE_AFTER_HOURS = 2  # if Alphave's figure is older than this, look for a newer timestamped figure
-
-# Company description and sector, shown when an IPO is opened on the dashboard. Add more companies here.
-COMPANY_INFO = {
-    "Oswal Cables": {
-        "sector": "Electrical equipment · cables and conductors",
-        "about": "Oswal Cables makes aluminium and copper conductors, power cables and building wires, founded in 1971 in Jaipur. Most of its sales go to power transmission and distribution.",
-    },
-    "Transline Technologies": {
-        "sector": "Technology · surveillance and biometrics",
-        "about": "Transline Technologies designs and runs video surveillance, biometric identity and AI software systems. Most of its revenue comes from government and public sector contracts.",
-    },
-    "Shriram Food Industry": {
-        "sector": "Food processing · rice",
-        "about": "Shriram Food Industry processes and exports non-basmati rice, including parboiled, white and broken rice and rice bran. It sells business to business, mainly to international buyers.",
-    },
-    "Conceptia Technologies": {
-        "sector": "Engineering services · technology (SME)",
-        "about": "Conceptia Technologies is a Bengaluru engineering technology company. It sells design software, ship and mechanical engineering services and skilled technical staff.",
-    },
-}
-
-# Company information sources. Each one is read; the best business sentences from all of them are combined.
-COMPANY_SOURCES = [
-    "https://groww.in/ipo/{slug}-ipo",
-    "https://www.indiainfoline.com/ipo/{slug}-ltd",
-    "https://www.indmoney.com/ipo/{slug}-ipo",
-    "https://www.angelone.in/ipo/{slug}-ipo",
-    "https://hdfcsky.com/ipo/{slug}-ipo",
-    "https://rupeezy.in/ipo/{slug}-ipo",
-]
-# Dhan's daily subscription pages publish the sHNI and bHNI split. The latest day comes first.
-DHAN_DAY_PAGES = ["https://dhan.co/blog/ipo/{slug}-ipo-day-3/", "https://dhan.co/blog/ipo/{slug}-ipo-day-2/", "https://dhan.co/blog/ipo/{slug}-ipo-day-1/"]
-# Sector labels: pages that state the sector directly (Upstox, Bajaj Finserv, ValueResearch-style wording)
-SECTOR_SOURCES = [
-    "https://upstox.com/ipo/{slug}-ipo/",
-    "https://upstox.com/ipo/{slug}-limited-ipo/",
-    "https://www.bajajfinserv.in/investments/{slug}-limited-ipo",
-    "https://www.bajajfinserv.in/investments/{slug}-ipo",
-]
-SECTOR_STOP = r"(?=\s*(?:Price|Lot|Issue|Listing|IPO|Bid|Min|Market|Revenue|Open|Close|Industry|Shares|Face|$))"
-BUSINESS_RE = re.compile(
-    r"\b(manufactur|provid|engaged|specialis|operat|design|develop|serv|offer|produc|business|company|sells?|exports?|makes?|distribut|deliver|solutions?|founded|incorporated)\w*",
-    re.I,
-)
-EXCLUDE_RE = re.compile(
-    r"\b(IPO|allotment|subscri\w*|GMP|price band|listing|lot|demat|apply|application|risk|disclaimer|groww|SEBI|crore|cookies|Rs)\b|%|₹",
-    re.I,
-)
-
-# Companies that have filed papers but are missing from the Expected source. Add more here.
-MANUAL_EXPECTED = [
-    {
-        "name": "Nexa Defence (I)", "segment": "SME",
-        "sector": "Aerospace and defence · ground support equipment",
-        "about": "Nexa Defence designs and makes ground support equipment, test rigs and test benches for aerospace and defence customers, from two plants in Panvel, Maharashtra. Its DRHP was filed with NSE SME on 22 Sep 2026; dates and price band are not announced yet.",
-    },
-]
-
-HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36",
-    "Accept": "text/html,application/xhtml+xml",
-}
-
-NUM = r"(\d+(?:\.\d+)?)"
-SUB_TOTAL_RE = re.compile(r"(?:subscribed|subscription|total)[^0-9]{0,30}?" + NUM + r"\s*(?:x|×|times)\b", re.I)
-QIB_RE = re.compile(r"QIB[^0-9]{0,40}?" + NUM + r"\s*(?:x|×|times)", re.I)
-NII_RE = re.compile(r"(?:sHNI|NII|HNI)[^0-9]{0,40}?" + NUM + r"\s*(?:x|×|times)", re.I)
-RETAIL_RE = re.compile(r"(?:Retail|RII)[^0-9]{0,40}?" + NUM + r"\s*(?:x|×|times)", re.I)
-IND_RE = re.compile(r"\bIND\b[^0-9]{0,40}?" + NUM + r"\s*(?:x|×|times)", re.I)
-HISTORY_ROW_RE = re.compile(
-    r'<time dateTime="([^"]+)".*?</time></td><td class="r">₹(?:<!-- -->)?(-?[\d.]+)</td>', re.S
-)
-HNI_LABEL_SPLIT_RE = re.compile(r"(?i)sNII|bNII|QIB|Retail|RII|Total|Non-Institutional|NII")
-SNII_LABEL_RE = re.compile(r"(?i)(?:sNII|small HNI)")
-BNII_LABEL_RE = re.compile(r"(?i)(?:bNII|big HNI)")
-
-
-def slugify(name):
-    s = name.lower().replace("limited", "")
-    s = re.sub(r"[^a-z0-9]+", "-", s)
-    return s.strip("-")
-
-
-def fetch(url):
-    try:
-        req = urllib.request.Request(url, headers=HEADERS)
-        with urllib.request.urlopen(req, timeout=20) as r:
-            if r.status != 200:
-                return None
-            return r.read().decode("utf-8", errors="ignore")
-    except Exception as e:
-        print(f"  fetch failed {url}: {e}")
-        return None
-
-
-def page_text(page):
-    text = htmllib.unescape(re.sub(r"<[^>]+>", " ", page))
-    return re.sub(r"\s+", " ", text)
-
-
-def is_same_ipo(name, page):
-    """The IPO's name must be in the page title, so a page about other IPOs cannot be used."""
-    title = re.search(r"<title>(.*?)</title>", page, re.S)
-    return bool(title) and name.lower() in htmllib.unescape(title.group(1)).lower()
-
-
-def extract_gmp_fallback(page, text):
-    m = re.search(r'"name":"Latest Grey Market Premium \(GMP\)","value":(-?\d+(?:\.\d+)?)', page)
-    if m:
-        return float(m.group(1))
-    m = re.search(r"GMP[^.]{0,40}?(?:₹|Rs\.?|INR)\s*(-?\d+(?:\.\d+)?)", text, re.I)
-    return float(m.group(1)) if m else None
-
-
-def parse_history(page):
-    """Alphave's GMP history: every change with its exact time, newest first."""
-    i = page.find('class="id-gmph-t"')
-    if i < 0:
-        return []
-    end = page.find("</table>", i)
-    segment = page[i:end] if end > i else page[i:]
-    return [{"t": t, "gmp": float(g)} for t, g in HISTORY_ROW_RE.findall(segment)]
-
-
-def parse_subscription(page):
-    """Alphave's day-wise subscription table. Returns the latest day's figures."""
-    i = page.find("Subscription history")
-    if i < 0:
-        return None
-    start = page.find("<table", i)
-    end = page.find("</table>", start)
-    if start < 0 or end < 0:
-        return None
-    table = page[start:end]
-    headers = [re.sub(r"<[^>]+>", "", h).strip().lower() for h in re.findall(r"<th[^>]*>(.*?)</th>", table, re.S)]
-    rows = re.findall(r"<tr>(.*?)</tr>", table, re.S)
-    if len(rows) < 2:
-        return None
-    cells = [re.sub(r"<[^>]+>|<!-- -->", "", c).strip() for c in re.findall(r"<td[^>]*>(.*?)</td>", rows[-1], re.S)]
-    if len(cells) != len(headers):
-        return None
-    result = {}
-    for head, cell in zip(headers, cells):
-        m = re.search(r"(\d+(?:\.\d+)?)", cell)
-        if not m:
-            continue
-        value = float(m.group(1))
-        if head == "total":
-            result["total"] = value
-        elif head == "qib":
-            result["qib"] = value
-        elif head == "nii":
-            result["nii"] = value
-        elif head in ("retail", "rii"):
-            result["retail"] = value
-        elif head == "ind":
-            result["ind"] = value
-    return result or None
-
-
-def latest_day_value(text, label_re):
-    """The latest day's figure for one category. Tables list Day 1, Day 2, ... then Total, so take the value before Total.
-    A figure counts only if it has an 'x' or a decimal point, so amounts such as ₹10 lakh or 16,19,150 shares are skipped."""
-    m = label_re.search(text)
-    if not m:
-        return None
-    window = text[m.end():m.end() + 140]
-    window = HNI_LABEL_SPLIT_RE.split(window)[0]  # stop at the next category
-    values = []
-    for num, times in re.findall(r"(\d+(?:\.\d+)?)(?!\s*lakh)\s*(x|×)?", window, re.I):
-        if (times or "." in num) and 0 < float(num) < 2000:
-            values.append(float(num))
-    if not values:
-        return None
-    return values[-2] if len(values) >= 2 else values[0]
-
-
-def extract_hni_split(text):
-    """sHNI (up to ₹10 lakh) and bHNI (above ₹10 lakh) figures for the latest day, when a page states them."""
-    out = {}
-    snii = latest_day_value(text, SNII_LABEL_RE)
-    bnii = latest_day_value(text, BNII_LABEL_RE)
-    if snii is not None:
-        out["snii"] = snii
-    if bnii is not None:
-        out["bnii"] = bnii
-    return out
-
-
-def fill_hni_split(ipo, alphave_page):
-    """Collect sHNI and bHNI from Dhan's daily pages, Alphave and the company pages, keeping the first figure found in priority order."""
-    slug = ipo.get("slug") or slugify(ipo["name"])
-    found = {"snii": [], "bnii": []}
-    sources = [fetch(t.format(slug=slug)) for t in DHAN_DAY_PAGES]
-    sources += ([alphave_page] if alphave_page else [])
-    sources += [fetch(t.format(slug=slug)) for t in COMPANY_SOURCES]
-    for page in sources:
-        if not page or not is_same_ipo(ipo["name"], page):
-            continue
-        text_now = page_text(page)
-        split = extract_hni_split(text_now)
-        if not split and SNII_LABEL_RE.search(text_now) is None:
-            print(f"  {ipo['name']}: a page loaded but has no sNII/bNII label")
-        elif not split:
-            near = SNII_LABEL_RE.search(text_now)
-            print(f"  {ipo['name']}: sNII label found but no figure read; text: {text_now[near.start():near.start() + 140]}")
-        for key in ("snii", "bnii"):
-            if key in split:
-                found[key].append(split[key])
-    result = {}
-    for key in ("snii", "bnii"):
-        if found[key]:
-            result[key] = found[key][0]
-    return result
-
-
-def parse_gmp_asof(page):
-    """Alphave states when it last confirmed the current GMP, e.g. '₹2.75 as of 30 Dec, 2:15 pm'."""
-    m = re.search(r"₹[\d.]+ as of (\d{1,2} [A-Za-z]{3}),? (\d{1,2}:\d{2} ?[ap]m)", page, re.I)
-    if not m:
-        return None
-    try:
-        dt = datetime.strptime(f"{m.group(1)} {datetime.now(IST).year} {m.group(2).replace(' ', '').upper()}", "%d %b %Y %I:%M%p")
-    except ValueError:
-        return None
-    return dt.replace(tzinfo=IST).astimezone(timezone.utc).isoformat(timespec="seconds")
-
-
-def to_utc_iso(t):
-    return datetime.fromisoformat(t.replace("Z", "+00:00")).astimezone(timezone.utc).isoformat(timespec="seconds")
-
-
-def merge_history(existing, new_points):
-    """Combine stored history with new points, one entry per time, oldest first."""
-    by_time = {}
-    for p in list(existing) + list(new_points):
-        by_time.setdefault(to_utc_iso(p["t"]), p["gmp"])
-    return [{"t": t, "gmp": g} for t, g in sorted(by_time.items())]
-
-
-def iso_from(text, default_year=None):
-    """'28 Dec 2026' -> '2026-12-28'. A date with no year is read in the year that puts it nearest today (so 4 Jan in December means next year)."""
-    text = text.strip()
-    if re.search(r"\d{4}$", text):
-        try:
-            return datetime.strptime(text, "%d %b %Y").date().isoformat()
-        except ValueError:
-            return None
-    if not default_year:
-        return None
-    try:
-        day = datetime.strptime(f"{text} {default_year}", "%d %b %Y").date()
-    except ValueError:
-        return None
-    today = datetime.now(IST).date()
-    if (today - day).days > 180:
-        day = day.replace(year=day.year + 1)
-    elif (day - today).days > 180:
-        day = day.replace(year=day.year - 1)
-    return day.isoformat()
-
-
-def parse_detail_page(page, slug):
-    """Read name, segment, price band, lot size and dates from an IPO's Alphave page."""
-    text = page_text(page)
-    title = re.search(r"<title>(.*?)</title>", page, re.S)
-    name = htmllib.unescape(title.group(1)).split(" IPO")[0].strip() if title else ""
-    if not name:
-        name = slug.replace("-", " ").title()
-    year = datetime.now(IST).year
-
-    m = re.search(r"\b(Mainboard|SME)\b\s*(?:Open now|Upcoming|Bidding closed|Closed|Listed|Opens)", text)
-    if m:
-        segment = "SME" if m.group(1) == "SME" else "MAINBOARD"
-    else:
-        segment = "SME" if re.search(r"\bSME\b", text) and not re.search(r"\bMainboard\b", text) else "MAINBOARD"
-
-    band = re.search(r"Price band[^0-9]{0,20}(\d+(?:\.\d+)?)\s*[–-]\s*(?:₹\s*)?(\d+(?:\.\d+)?)", text)
-    lot = re.search(r"Lot size[^0-9]{0,20}(\d+)", text)
-    dates = re.search(
-        r"Bidding dates[^0-9]{0,20}(\d{1,2} \w{3}(?: \d{4})?)\s*[–-]\s*(\d{1,2} \w{3}(?: \d{4})?)", text
-    )
-    listing = re.search(r"Listing(?: date)?[^0-9]{0,30}(\d{1,2} \w{3}(?: \d{4})?)", text)
-    allot = re.search(r"Allotment(?: date)?[^0-9]{0,30}(\d{1,2} \w{3}(?: \d{4})?)", text)
-
-    if not band:
-        return None  # price not announced yet
-    return {
-        "name": name,
-        "slug": slug,
-        "segment": segment,
-        "priceLow": float(band.group(1)),
-        "priceHigh": float(band.group(2)),
-        "lot": int(lot.group(1)) if lot else None,
-        "bidOpen": iso_from(dates.group(1), year) if dates else None,
-        "bidClose": iso_from(dates.group(2), year) if dates else None,
-        "listing": iso_from(listing.group(1), year) if listing else None,
-        "allotment": iso_from(allot.group(1), year) if allot else None,
-    }
-
-
-def status_for(today_iso, bid_open, bid_close, listing):
-    if listing and today_iso >= listing:
-        return "listed"
-    if bid_close and today_iso > bid_close:
-        return "closed"
-    if bid_open and today_iso >= bid_open:
-        return "live"
-    if not bid_open and not bid_close and listing:
-        return "closed"  # bidding has finished, listing is still ahead
-    return "upcoming"
-
-
-def discover_slugs():
-    found = []
-    for url in ALPHAVE_LIST_PAGES:
-        page = fetch(url)
-        if page:
-            found += re.findall(r"/ipo/([a-z0-9][a-z0-9-]*)", page)
-    unique = []
-    for slug in found:
-        if slug not in unique and len(slug) > 3:
-            unique.append(slug)
-    return unique
-
-
-def norm_name(name):
-    """Name without punctuation or company suffixes, so one company matches across sites."""
-    s = name.lower().replace("limited", "").replace("ltd", "").replace("pvt", "")
-    return re.sub(r"[^a-z0-9]", "", s)
-
-
-def parse_expected_table(page):
-    """Rows of the 'Expected Soon' table: company name and segment."""
-    out = []
-    for row in re.findall(r"<tr[^>]*>(.*?)</tr>", page, re.S):
-        cells = [re.sub(r"<[^>]+>|<!-- -->", "", c).strip() for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", row, re.S)]
-        if len(cells) < 3:
-            continue
-        name, exchange = htmllib.unescape(cells[0]), cells[2].lower()
-        if not name or name.lower() == "company" or exchange not in ("mainboard", "sme"):
-            continue
-        sector = htmllib.unescape(cells[1]) if len(cells) > 1 else ""
-        out.append({"name": name, "segment": "SME" if exchange == "sme" else "MAINBOARD", "sector": sector})
-    return out
-
-
 def build_sector_map():
     """Company name -> sector, read from ipogyani's listed-IPO tables and its expected list."""
     sectors = {}
@@ -694,4 +314,81 @@ def main():
     sector_map = build_sector_map()
     for ipo in data["ipos"]:
         if not ipo.get("sector") and norm_name(ipo["name"]) in sector_map:
-            ipo["sector"] =
+            ipo["sector"] = sector_map[norm_name(ipo["name"])]
+
+    add_new_ipos(data, today_iso)
+    add_expected(data)
+    fill_descriptions(data)
+    fill_sectors(data)
+    refresh_dates(data)
+    fill_missing_bid_dates(data)
+    update_statuses(data, today_iso)
+
+    for ipo in data["ipos"]:
+        if ipo.get("status") == "expected":
+            continue  # expected issues have no figures yet
+        is_listed = ipo.get("status") == "listed"
+        if is_listed and ipo.get("gmpHistory"):
+            continue  # listed figures are final and their history is already recorded
+        slug = ipo.get("slug") or slugify(ipo["name"])
+
+        # Primary source: Alphave, with timestamped GMP and day-wise subscription tables
+        alphave_page = fetch(ALPHAVE_GMP_PAGE.format(slug=slug))
+        new_points = parse_history(alphave_page) if alphave_page else []
+        alphave_subs = parse_subscription(alphave_page) if alphave_page else None
+
+        if is_listed:
+            # Listed: keep the final GMP and subscription as they are, but record the history once
+            ipo["gmpHistory"] = merge_history(ipo.get("gmpHistory", []), new_points)
+            print(f"{ipo['name']}: listed, GMP history {len(ipo['gmpHistory'])} points")
+            continue
+
+        if new_points:
+            latest = new_points[0]  # the table lists newest first
+            ipo["gmp"] = latest["gmp"]
+            # Use the time Alphave confirmed the current value; fall back to its last change
+            confirmed = parse_gmp_asof(alphave_page) or to_utc_iso(latest["t"])
+            ipo["gmpUpdated"] = confirmed
+            print(f"{ipo['name']}: GMP {ipo['gmp']} from Alphave, confirmed at {confirmed}")
+            age_hours = (datetime.fromisoformat(now_utc) - datetime.fromisoformat(confirmed)).total_seconds() / 3600
+            if ipo.get("status") in ("live", "upcoming") and age_hours > STALE_AFTER_HOURS:
+                best = fallback_gmp(ipo, slug, confirmed)
+                if best:
+                    ipo["gmp"] = round(best[0], 2)
+                    ipo["gmpUpdated"] = best[2]
+                    print(f"{ipo['name']}: newer GMP {ipo['gmp']} from {best[1]}, confirmed at {best[2]}")
+                else:
+                    print(f"{ipo['name']}: Alphave figure is {age_hours:.1f}h old and no newer timestamped figure was found")
+        elif ipo.get("status") in ("live", "upcoming"):
+            best = fallback_gmp(ipo, slug, "")
+            if best:
+                ipo["gmp"] = round(best[0], 2)
+                ipo["gmpUpdated"] = best[2]
+                print(f"{ipo['name']}: GMP {ipo['gmp']} from {best[1]}, confirmed at {best[2]}")
+            else:
+                print(f"{ipo['name']}: no GMP found, keeping previous value")
+        else:
+            print(f"{ipo['name']}: no new GMP history on Alphave, keeping previous value")
+
+        if alphave_subs or ipo.get("status") == "live":
+            split = fill_hni_split(ipo, alphave_page)
+            if alphave_subs:
+                ipo["subs"] = {**(ipo.get("subs") or {}), **alphave_subs, **split}
+                ipo["subsUpdated"] = now
+                print(f"{ipo['name']}: subscription {ipo['subs']}")
+            elif split:
+                ipo["subs"] = {**(ipo.get("subs") or {}), **split}
+                ipo["subsUpdated"] = now
+                print(f"{ipo['name']}: subscription split {split}")
+        else:
+            print(f"{ipo['name']}: no subscription table on Alphave, keeping previous value")
+
+        ipo["gmpHistory"] = merge_history(ipo.get("gmpHistory", []), new_points)
+        print(f"{ipo['name']}: GMP history {len(ipo['gmpHistory'])} points")
+
+    data["updated"] = now
+    DATA_FILE.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
