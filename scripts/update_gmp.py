@@ -27,7 +27,7 @@ ALPHAVE_DETAIL_PAGE = "https://www.alphave.in/ipo/{slug}"
 # Alphave's lists of open and upcoming issues, used to find new IPOs automatically
 ALPHAVE_LIST_PAGES = ["https://www.alphave.in/ipo?tab=open", "https://www.alphave.in/ipo?tab=upcoming"]
 MAX_NEW_PER_RUN = 25
-# Listed-IPO tables on ipogyani.com carry each company's sector
+# Listed-IPO tables on ipogyani.com carry each company's sector, used for listed, live and upcoming companies
 SECTOR_PAGES = ["https://ipogyani.com/listed-ipo/2024", "https://ipogyani.com/listed-ipo/2025", "https://ipogyani.com/listed-ipo/2026"]
 EXPECTED_PAGES = ["https://ipogyani.com/upcoming-ipo"] + [f"https://ipogyani.com/upcoming-ipo?page={n}" for n in range(1, 13)]
 STALE_AFTER_HOURS = 2  # if Alphave's figure is older than this, look for a newer timestamped figure
@@ -51,6 +51,24 @@ COMPANY_INFO = {
         "about": "Conceptia Technologies is a Bengaluru engineering technology company. It sells design software, ship and mechanical engineering services and skilled technical staff.",
     },
 }
+
+# Company information sources. Each one is read; the best business sentences from all of them are combined.
+COMPANY_SOURCES = [
+    "https://groww.in/ipo/{slug}-ipo",
+    "https://www.indiainfoline.com/ipo/{slug}-ltd",
+    "https://www.indmoney.com/ipo/{slug}-ipo",
+    "https://www.angelone.in/ipo/{slug}-ipo",
+    "https://hdfcsky.com/ipo/{slug}-ipo",
+    "https://rupeezy.in/ipo/{slug}-ipo",
+]
+BUSINESS_RE = re.compile(
+    r"\b(manufactur|provid|engaged|specialis|operat|design|develop|serv|offer|produc|business|company|sells?|exports?|makes?|distribut|deliver|solutions?|founded|incorporated)\w*",
+    re.I,
+)
+EXCLUDE_RE = re.compile(
+    r"\b(IPO|allotment|subscri\w*|GMP|price band|listing|lot|demat|apply|application|risk|disclaimer|groww|SEBI|crore|cookies|Rs)\b|%|₹",
+    re.I,
+)
 
 # Companies that have filed papers but are missing from the Expected source. Add more here.
 MANUAL_EXPECTED = [
@@ -276,6 +294,21 @@ def norm_name(name):
     return re.sub(r"[^a-z0-9]", "", s)
 
 
+def parse_expected_table(page):
+    """Rows of the 'Expected Soon' table: company name and segment."""
+    out = []
+    for row in re.findall(r"<tr[^>]*>(.*?)</tr>", page, re.S):
+        cells = [re.sub(r"<[^>]+>|<!-- -->", "", c).strip() for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", row, re.S)]
+        if len(cells) < 3:
+            continue
+        name, exchange = htmllib.unescape(cells[0]), cells[2].lower()
+        if not name or name.lower() == "company" or exchange not in ("mainboard", "sme"):
+            continue
+        sector = htmllib.unescape(cells[1]) if len(cells) > 1 else ""
+        out.append({"name": name, "segment": "SME" if exchange == "sme" else "MAINBOARD", "sector": sector})
+    return out
+
+
 def build_sector_map():
     """Company name -> sector, read from ipogyani's listed-IPO tables and its expected list."""
     sectors = {}
@@ -295,19 +328,56 @@ def build_sector_map():
     return sectors
 
 
-def parse_expected_table(page):
-    """Rows of the 'Expected Soon' table: company name, sector and segment."""
+def company_sentences(page, name):
+    """Business sentences about this company from one page, best first."""
+    if not is_same_ipo(name, page):
+        return []
+    text = page_text(re.sub(r"<title>.*?</title>", " ", page, flags=re.S))
     out = []
-    for row in re.findall(r"<tr[^>]*>(.*?)</tr>", page, re.S):
-        cells = [re.sub(r"<[^>]+>|<!-- -->", "", c).strip() for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", row, re.S)]
-        if len(cells) < 3:
+    for sentence in re.split(r"(?<=[.!?])\s+", text):
+        sentence = sentence.strip(" ;:-")
+        if not (50 <= len(sentence) <= 350):
             continue
-        name, exchange = htmllib.unescape(cells[0]), cells[2].lower()
-        if not name or name.lower() == "company" or exchange not in ("mainboard", "sme"):
+        if not BUSINESS_RE.search(sentence) or EXCLUDE_RE.search(sentence):
             continue
-        sector = htmllib.unescape(cells[1]) if len(cells) > 1 else ""
-        out.append({"name": name, "segment": "SME" if exchange == "sme" else "MAINBOARD", "sector": sector})
+        if sentence not in out:
+            out.append(sentence)
     return out
+
+
+def fill_descriptions(data):
+    """Combine the best business sentences from several sources for every IPO that has no description yet."""
+    filled = 0
+    for ipo in data["ipos"]:
+        if ipo.get("about") or ipo.get("aboutChecked"):
+            continue
+        slug = ipo.get("slug") or slugify(ipo["name"])
+        candidates, used = [], []
+        for template in COMPANY_SOURCES:
+            url = template.format(slug=slug)
+            page = fetch(url)
+            sentences = company_sentences(page, ipo["name"]) if page else []
+            if sentences:
+                used.append(url.split("/")[2])
+                candidates += sentences
+        ipo["aboutChecked"] = True
+        if candidates:
+            brand = ipo["name"].split()[0].lower()
+            # Sentences that name the company come first, then the rest, keeping source order
+            candidates.sort(key=lambda t: 0 if brand in t.lower() else 1)
+            chosen = []
+            for sentence in candidates:
+                if sentence not in chosen:
+                    chosen.append(sentence)
+                if len(chosen) == 2:
+                    break
+            ipo["about"] = " ".join(chosen)
+            ipo["aboutSources"] = used
+            filled += 1
+            print(f"{ipo['name']}: description from {', '.join(used)}")
+        else:
+            print(f"{ipo['name']}: no description found on {len(COMPANY_SOURCES)} sources")
+    print(f"Descriptions added: {filled}")
 
 
 def add_expected(data):
@@ -465,6 +535,7 @@ def main():
 
     add_new_ipos(data, today_iso)
     add_expected(data)
+    fill_descriptions(data)
     refresh_dates(data)
     update_statuses(data, today_iso)
 
