@@ -100,11 +100,12 @@ QIB_RE = re.compile(r"QIB[^0-9]{0,40}?" + NUM + r"\s*(?:x|×|times)", re.I)
 NII_RE = re.compile(r"(?:sHNI|NII|HNI)[^0-9]{0,40}?" + NUM + r"\s*(?:x|×|times)", re.I)
 RETAIL_RE = re.compile(r"(?:Retail|RII)[^0-9]{0,40}?" + NUM + r"\s*(?:x|×|times)", re.I)
 IND_RE = re.compile(r"\bIND\b[^0-9]{0,40}?" + NUM + r"\s*(?:x|×|times)", re.I)
-SNII_RE = re.compile(r"(?:sNII|sHNI|small HNI)[^\n]{0,60}?" + NUM + r"\s*(?:x|×|times)\b", re.I)
-BNII_RE = re.compile(r"(?:bNII|bHNI|big HNI)[^\n]{0,60}?" + NUM + r"\s*(?:x|×|times)\b", re.I)
 HISTORY_ROW_RE = re.compile(
     r'<time dateTime="([^"]+)".*?</time></td><td class="r">₹(?:<!-- -->)?(-?[\d.]+)</td>', re.S
 )
+HNI_LABEL_SPLIT_RE = re.compile(r"(?i)sNII|bNII|QIB|Retail|RII|Total|Non-Institutional|NII")
+SNII_LABEL_RE = re.compile(r"(?i)(?:sNII|small HNI)")
+BNII_LABEL_RE = re.compile(r"(?i)(?:bNII|big HNI)")
 
 
 def slugify(name):
@@ -190,15 +191,28 @@ def parse_subscription(page):
     return result or None
 
 
+def latest_day_value(text, label_re):
+    """The latest day's figure for one category. Tables list Day 1, Day 2, ... then Total, so take the value before Total."""
+    m = label_re.search(text)
+    if not m:
+        return None
+    window = text[m.end():m.end() + 120]
+    window = HNI_LABEL_SPLIT_RE.split(window)[0]  # stop at the next category
+    values = [float(v) for v in re.findall(NUM + r"\s*(?:x|×)", window) if 0 < float(v) < 2000]
+    if not values:
+        return None
+    return values[-2] if len(values) >= 2 else values[0]
+
+
 def extract_hni_split(text):
-    """sHNI (up to ₹10 lakh) and bHNI (above ₹10 lakh) figures, when a page states them."""
+    """sHNI (up to ₹10 lakh) and bHNI (above ₹10 lakh) figures for the latest day, when a page states them."""
     out = {}
-    m = SNII_RE.search(text)
-    if m and 0 < float(m.group(1)) < 2000:
-        out["snii"] = float(m.group(1))
-    m = BNII_RE.search(text)
-    if m and 0 < float(m.group(1)) < 2000:
-        out["bnii"] = float(m.group(1))
+    snii = latest_day_value(text, SNII_LABEL_RE)
+    bnii = latest_day_value(text, BNII_LABEL_RE)
+    if snii is not None:
+        out["snii"] = snii
+    if bnii is not None:
+        out["bnii"] = bnii
     return out
 
 
