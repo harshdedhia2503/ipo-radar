@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T10:35:20+05:30",
+  "updated": "2026-12-31T10:53:38+05:30",
   "source_note": "Seeded from public IPO trackers on 30 Dec 2026. Sources disagree on some subscription and listing figures; verify before use. GMP is unofficial.",
   "ipos": [
     {
@@ -21,7 +21,7 @@
       },
       "gmp": 50.0,
       "gmpUpdated": "2026-12-31T04:10:00+00:00",
-      "subsUpdated": "2026-12-31T10:35:20+05:30",
+      "subsUpdated": "2026-12-31T10:53:38+05:30",
       "gmpHistory": [
         {
           "t": "2026-12-21T13:36:40+00:00",
@@ -73,7 +73,8 @@
         }
       ],
       "sector": "Engineering services · technology (SME)",
-      "about": "Conceptia Technologies is a Bengaluru engineering technology company. It sells design software, ship and mechanical engineering services and skilled technical staff."
+      "about": "Conceptia Technologies is a Bengaluru engineering technology company. It sells design software, ship and mechanical engineering services and skilled technical staff.",
+      "allotment": "2026-12-31"
     },
     {
       "name": "Shriram Food Industry",
@@ -94,7 +95,7 @@
       },
       "gmp": 0.0,
       "gmpUpdated": "2026-12-31T05:00:00+00:00",
-      "subsUpdated": "2026-12-31T10:35:20+05:30",
+      "subsUpdated": "2026-12-31T10:53:38+05:30",
       "gmpHistory": [
         {
           "t": "2026-12-22T13:36:51+00:00",
@@ -130,7 +131,8 @@
         }
       ],
       "sector": "Food processing · rice",
-      "about": "Shriram Food Industry processes and exports non-basmati rice, including parboiled, white and broken rice and rice bran. It sells business to business, mainly to international buyers."
+      "about": "Shriram Food Industry processes and exports non-basmati rice, including parboiled, white and broken rice and rice bran. It sells business to business, mainly to international buyers.",
+      "allotment": "2026-12-31"
     },
     {
       "name": "Transline Technologies",
@@ -151,7 +153,7 @@
       },
       "gmp": 1.75,
       "gmpUpdated": "2026-12-31T04:10:00+00:00",
-      "subsUpdated": "2026-12-31T10:35:20+05:30",
+      "subsUpdated": "2026-12-31T10:53:38+05:30",
       "gmpHistory": [
         {
           "t": "2026-12-15T13:37:09+00:00",
@@ -235,7 +237,8 @@
         }
       ],
       "sector": "Technology · surveillance and biometrics",
-      "about": "Transline Technologies designs and runs video surveillance, biometric identity and AI software systems. Most of its revenue comes from government and public sector contracts."
+      "about": "Transline Technologies designs and runs video surveillance, biometric identity and AI software systems. Most of its revenue comes from government and public sector contracts.",
+      "allotment": "2026-12-31"
     },
     {
       "name": "Oswal Cables",
@@ -256,7 +259,7 @@
       },
       "gmp": 1.0,
       "gmpUpdated": "2026-12-31T04:10:00+00:00",
-      "subsUpdated": "2026-12-31T10:35:20+05:30",
+      "subsUpdated": "2026-12-31T10:53:38+05:30",
       "gmpHistory": [
         {
           "t": "2026-12-22T13:36:56+00:00",
@@ -316,7 +319,8 @@
         }
       ],
       "sector": "Electrical equipment · cables and conductors",
-      "about": "Oswal Cables makes aluminium and copper conductors, power cables and building wires, founded in 1971 in Jaipur. Most of its sales go to power transmission and distribution."
+      "about": "Oswal Cables makes aluminium and copper conductors, power cables and building wires, founded in 1971 in Jaipur. Most of its sales go to power transmission and distribution.",
+      "allotment": "2026-12-31"
     },
     {
       "name": "Supreet Chemicals",
@@ -828,7 +832,8 @@
           "t": "2026-12-30T09:50:38+00:00",
           "gmp": 0.0
         }
-      ]
+      ],
+      "allotment": "2026-12-28"
     },
     {
       "name": "Apar Advertisers",
@@ -898,7 +903,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Grand Housing Ltd.",
@@ -914,7 +920,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Sonaselection India Ltd.",
@@ -930,7 +937,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Avaada Electro Ltd.",
@@ -946,7 +954,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Jindal Supreme (India) Ltd.",
@@ -962,7 +971,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Vishal Nirmiti Ltd.",
@@ -978,7 +988,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Garuda Aerospace Ltd.",
@@ -994,7 +1005,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "SNVA Traveltech Ltd.",
@@ -1010,7 +1022,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Chandan Steel Ltd.",
@@ -1026,7 +1039,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Synergy Advanced Metals Ltd.",
@@ -1042,7 +1056,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Punjab Carbonic Ltd.",
@@ -1058,7 +1073,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Sadbhav Futuretech Ltd.",
@@ -1074,7 +1090,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Bvishal Oil & Energy Ltd.",
@@ -1090,7 +1107,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Sohan Lal Commodity Management Ltd.",
@@ -1106,7 +1124,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Monomark Engineering (India) Ltd.",
@@ -1122,7 +1141,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Nityas Gems & Jewellery Ltd.",
@@ -1138,7 +1158,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Gujarat Victory Forging Ltd.",
@@ -1154,7 +1175,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Sathya Agencies Ltd.",
@@ -1170,7 +1192,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Cosmic PV Power Ltd.",
@@ -1186,7 +1209,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Absolute Project (India) Ltd.",
@@ -1202,7 +1226,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "T.C. Terrytex Ltd.",
@@ -1218,7 +1243,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Kay Jay Forgings Ltd.",
@@ -1234,7 +1260,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Adroit Industries (India) Ltd.",
@@ -1250,7 +1277,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Expression 360 Services India Ltd.",
@@ -1266,7 +1294,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Pioneer Fil-Med Ltd.",
@@ -1282,7 +1311,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Shah Investor's Home Ltd.",
@@ -1298,7 +1328,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Vishvaraj Environment Ltd.",
@@ -1314,7 +1345,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Sael Industries Ltd.",
@@ -1330,7 +1362,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Intellius Recode Ltd.",
@@ -1346,7 +1379,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Rentomojo Ltd.",
@@ -1362,7 +1396,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Bharat Pet Ltd.",
@@ -1378,7 +1413,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Prasol Chemicals Ltd.",
@@ -1394,7 +1430,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "NoPaperForms Solutions Ltd.",
@@ -1410,7 +1447,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Symbiotec Pharmalab Ltd.",
@@ -1426,7 +1464,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Torrent Gas Ltd.",
@@ -1442,7 +1481,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Manipal Health Enterprises Ltd.",
@@ -1458,7 +1498,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Laxyo Ltd.",
@@ -1474,7 +1515,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Trenzet Infra Ltd.",
@@ -1490,7 +1532,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "RKB Global Ltd.",
@@ -1506,7 +1549,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "SBI Funds Management Ltd.",
@@ -1522,7 +1566,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Polite Powertech Ltd.",
@@ -1538,7 +1583,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "PGP Glass Ltd.",
@@ -1554,7 +1600,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Learnfluence Education Ltd.",
@@ -1570,7 +1617,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Travelstack Tech Ltd.",
@@ -1586,7 +1634,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Tea Post Ltd.",
@@ -1602,7 +1651,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Swaraj Green Power & Fuel Ltd.",
@@ -1618,7 +1668,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Truhome Finance Ltd.",
@@ -1634,7 +1685,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Milestone Gears Ltd.",
@@ -1650,7 +1702,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Sunil Gold India Ltd.",
@@ -1666,7 +1719,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Bonbloc Technologies Ltd.",
@@ -1682,7 +1736,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Eastman Auto & Power Ltd.",
@@ -1698,7 +1753,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Shreni Shares Ltd.",
@@ -1714,7 +1770,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Moneyview Ltd.",
@@ -1730,7 +1787,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Alpine Texworld Ltd.",
@@ -1746,7 +1804,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Appl Containers Ltd.",
@@ -1762,7 +1821,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Integris Medtech Ltd.",
@@ -1778,7 +1838,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Virupaksha Organics Ltd.",
@@ -1794,7 +1855,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Duroflex Ltd.",
@@ -1810,7 +1872,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Premier Industrial Corp.Ltd.",
@@ -1826,7 +1889,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Hexagon Nutrition Ltd.",
@@ -1842,7 +1906,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Bonfiglioli Transmissions Ltd.",
@@ -1858,7 +1923,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "ArMee Infotech Ltd.",
@@ -1874,7 +1940,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Shankesh Jewellers Ltd.",
@@ -1890,7 +1957,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Elevate Campuses Ltd.",
@@ -1906,7 +1974,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "InCred Holdings Ltd.",
@@ -1922,7 +1991,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Aarvee Engineering Consultants Ltd.",
@@ -1938,7 +2008,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Ardee Industries Ltd.",
@@ -1954,7 +2025,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Laser Power & Infra Ltd.",
@@ -1970,7 +2042,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Dhoot Transmission Ltd.",
@@ -1986,7 +2059,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Marri Retail Ltd.",
@@ -2002,7 +2076,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Xtranet Technologies Ltd.",
@@ -2018,7 +2093,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Rotomag Enertec Ltd.",
@@ -2034,7 +2110,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Eldeco Infrastructure & Properties Ltd.",
@@ -2050,7 +2127,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "AITMC Ventures Ltd.",
@@ -2066,7 +2144,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "HD Fire Protect Ltd.",
@@ -2082,7 +2161,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Parijat Industries (India) Ltd.",
@@ -2098,7 +2178,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "SRIT India Ltd.",
@@ -2114,7 +2195,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "CSM Technologies Ltd.",
@@ -2130,7 +2212,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Jay Jagdamba Ltd.",
@@ -2146,7 +2229,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "UKB Electronics Ltd.",
@@ -2162,7 +2246,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Medicap Healthcare Ltd.",
@@ -2178,7 +2263,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Purple Style Labs Ltd.",
@@ -2194,7 +2280,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "BVG India Ltd.",
@@ -2210,7 +2297,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Hella Infra Market Ltd.",
@@ -2226,7 +2314,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Sify Infinit Spaces Ltd.",
@@ -2242,7 +2331,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Kanohar Electricals Ltd.",
@@ -2258,7 +2348,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "CMR Green Technologies Ltd.",
@@ -2274,7 +2365,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Commtel Networks Ltd.",
@@ -2290,7 +2382,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "PhonePe Ltd.",
@@ -2306,7 +2399,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Advanta Enterprises Ltd.",
@@ -2322,7 +2416,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "EAAA India Alternatives Ltd.",
@@ -2338,7 +2433,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Pride Hotels Ltd.",
@@ -2354,7 +2450,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Executive Centre India Ltd.",
@@ -2370,7 +2467,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "CJ Darcl Logistics Ltd.",
@@ -2386,7 +2484,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Runwal Developers Ltd.",
@@ -2402,7 +2501,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Lalbaba Engineering Ltd.",
@@ -2418,7 +2518,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Sillverton Industries Ltd.",
@@ -2434,7 +2535,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Augmont Enterprises Ltd.",
@@ -2450,7 +2552,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Rodec Pharma Ltd.",
@@ -2466,7 +2569,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Aastha Spintex Ltd.",
@@ -2482,7 +2586,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "OnEMI Technology Solutions Ltd.",
@@ -2498,7 +2603,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Alcobrew Distilleries India Ltd.",
@@ -2514,7 +2620,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Kusumgar Ltd.",
@@ -2530,7 +2637,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Hindustan Laboratories Ltd.",
@@ -2546,7 +2654,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Chartered Speed Ltd.",
@@ -2562,7 +2671,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Oravel Stays Ltd.",
@@ -2578,7 +2688,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Rays of Belief Ltd.",
@@ -2594,7 +2705,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "RKCPL Ltd.",
@@ -2610,7 +2722,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Jerai Fitness Ltd.",
@@ -2626,7 +2739,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "G.Surgiwear Ltd.",
@@ -2642,7 +2756,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Mehta Hitech Industries Ltd.",
@@ -2658,7 +2773,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Veegaland Developers Ltd.",
@@ -2674,7 +2790,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Indira IVF Hospital Ltd.",
@@ -2690,7 +2807,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Casagrand Premier Builder Ltd.",
@@ -2706,7 +2824,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Horizon Industrial Parks Ltd.",
@@ -2722,7 +2841,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Deepa Jewellers Ltd.",
@@ -2738,7 +2858,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Neolite ZKW Lightings Ltd.",
@@ -2754,7 +2875,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Glass Wall Systems (India) Ltd.",
@@ -2770,7 +2892,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Indo-MIM Ltd.",
@@ -2786,7 +2909,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "WOG Technologies Ltd.",
@@ -2802,7 +2926,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "SS Retail Ltd.",
@@ -2818,7 +2943,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Zepto Ltd.",
@@ -2834,7 +2960,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Knack Packaging Ltd.",
@@ -2850,7 +2977,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Tempsens Instruments (India) Ltd.",
@@ -2866,7 +2994,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Shivalaya Construction Ltd.",
@@ -2882,7 +3011,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Behari Lal Engineering Ltd.",
@@ -2898,7 +3028,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Jakson Green Ltd.",
@@ -2914,7 +3045,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Yatayat Corp.India Ltd.",
@@ -2930,7 +3062,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Tonbo Imaging India Ltd.",
@@ -2946,7 +3079,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "ESDS Software Solution Ltd.",
@@ -2962,7 +3096,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Crystal Crop Protection Ltd.",
@@ -2978,7 +3113,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "BLS Polymers Ltd.",
@@ -2994,7 +3130,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Dhariwal Buildtech Ltd.",
@@ -3010,7 +3147,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Varmora Granito Ltd.",
@@ -3026,7 +3164,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Renny Strips Ltd.",
@@ -3042,7 +3181,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Orient Cables (India) Ltd.",
@@ -3058,7 +3198,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "RSB Retail India Ltd.",
@@ -3074,7 +3215,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "SFC Environmental Technologies Ltd.",
@@ -3090,7 +3232,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Shivganga Drillers Ltd.",
@@ -3106,7 +3249,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Aspri Spirits Ltd.",
@@ -3122,7 +3266,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Fusion CX Ltd.",
@@ -3138,7 +3283,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Turtlemint Fintech Solutions Ltd.",
@@ -3154,7 +3300,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Yashoda Healthcare Services Ltd.",
@@ -3170,7 +3317,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Oswal Energies Ltd.",
@@ -3186,7 +3334,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Lohia Corp Ltd.",
@@ -3202,7 +3351,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "LEAP India Ltd.",
@@ -3218,7 +3368,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Eldorado Agritech Ltd.",
@@ -3234,7 +3385,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Molbio Diagnostics Ltd.",
@@ -3250,7 +3402,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Foodlink F&B Holdings (India) Ltd.",
@@ -3266,7 +3419,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "MV Electrosystems Ltd.",
@@ -3282,7 +3436,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Technocraft Ventures Ltd.",
@@ -3298,7 +3453,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Sahajanand Medical Technologies Ltd.",
@@ -3314,7 +3470,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Annu Projects Ltd.",
@@ -3330,7 +3487,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Silver Consumer Electricals Ltd.",
@@ -3346,7 +3504,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Acevector Ltd.",
@@ -3362,7 +3521,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Steel Infra Solutions Co.Ltd.",
@@ -3378,7 +3538,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Shiprocket Ltd.",
@@ -3394,7 +3555,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Skyways Air Services Ltd.",
@@ -3410,7 +3572,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Allied Engineering Works Ltd.",
@@ -3426,7 +3589,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Manika Plastech Ltd.",
@@ -3442,7 +3606,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Curefoods India Ltd.",
@@ -3458,7 +3623,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Milky Mist Dairy Food Ltd.",
@@ -3474,7 +3640,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Kanodia Cement Ltd.",
@@ -3490,7 +3657,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Gaja Alternative Asset Management Ltd.",
@@ -3506,7 +3674,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "German Green Steel & Power Ltd.",
@@ -3522,7 +3691,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Safex Chemicals (India) Ltd.",
@@ -3538,7 +3708,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Aggcon Equipments International Ltd.",
@@ -3554,7 +3725,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Asset Reconstruction Co.(India) Ltd.",
@@ -3570,7 +3742,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Steamhouse India Ltd.",
@@ -3586,7 +3759,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Rayzon Solar Ltd.",
@@ -3602,7 +3776,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Advit Jewels Ltd.",
@@ -3618,7 +3793,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "R.K.Steel Manufacturing Co.Ltd.",
@@ -3634,7 +3810,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Sterlite Electric Ltd.",
@@ -3650,7 +3827,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Hotel Polo Towers Ltd.",
@@ -3666,7 +3844,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Jainam Broking Ltd.",
@@ -3682,7 +3861,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Waterways Leisure Tourism Ltd.",
@@ -3698,7 +3878,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Lamtuf Ltd.",
@@ -3714,7 +3895,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Hero Motors Ltd.",
@@ -3730,7 +3912,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Cotec Healthcare Ltd.",
@@ -3746,7 +3929,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Hy-Tech Engineers Ltd.",
@@ -3762,7 +3946,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Neilsoft Ltd.",
@@ -3778,7 +3963,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Manipal Payment & Identity Solutions Ltd.",
@@ -3794,7 +3980,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Prozeal Green Energy Ltd.",
@@ -3810,7 +3997,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "MOURI Tech Ltd.",
@@ -3826,7 +4014,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Juniper Green Energy Ltd.",
@@ -3842,7 +4031,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Ardee Engineering Ltd.",
@@ -3858,7 +4048,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Priority Jewels Ltd.",
@@ -3874,7 +4065,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Allchem Lifescience Ltd.",
@@ -3890,7 +4082,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Ravi Infrabuild Projects Ltd.",
@@ -3906,7 +4099,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Innovatiview India Ltd.",
@@ -3922,7 +4116,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Runwal Enterprises Ltd.",
@@ -3938,7 +4133,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Swastika Infra Ltd.",
@@ -3954,7 +4150,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Prestige Hospitality Ventures Ltd.",
@@ -3970,7 +4167,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "SSF Plastics India Ltd.",
@@ -3986,7 +4184,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Imagine Marketing Ltd.",
@@ -4002,7 +4201,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Vinir Engineering Ltd.",
@@ -4018,7 +4218,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Pranav Constructions Ltd.",
@@ -4034,7 +4235,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "SIS Cash Services Ltd.",
@@ -4050,7 +4252,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Rite Water Solutions (India) Ltd.",
@@ -4066,7 +4269,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "SeedWorks International Ltd.",
@@ -4082,7 +4286,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Veeda Clinical Research Ltd.",
@@ -4098,7 +4303,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "LCC Projects Ltd.",
@@ -4114,7 +4320,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Sunshine Pictures Ltd.",
@@ -4130,7 +4337,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Lalithaa Jewellery Mart Ltd.",
@@ -4146,7 +4354,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Lumino Industries Ltd.",
@@ -4162,7 +4371,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Kent RO Systems Ltd.",
@@ -4178,7 +4388,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Karamtara Engineering Ltd.",
@@ -4194,7 +4405,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "A-One Steels India Ltd.",
@@ -4210,7 +4422,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Hero Fincorp Ltd.",
@@ -4226,7 +4439,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Credila Financial Services Ltd.",
@@ -4242,7 +4456,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Jesons Industries Ltd.",
@@ -4258,7 +4473,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Caliber Mining & Logistics Ltd.",
@@ -4274,7 +4490,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Greaves Electric Mobility Ltd.",
@@ -4290,7 +4507,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Ajay Poly Ltd.",
@@ -4306,7 +4524,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Jajoo Rashmi Refractories Ltd.",
@@ -4322,7 +4541,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Veritas Finance Ltd.",
@@ -4338,7 +4558,8 @@
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "allotment": null
     },
     {
       "name": "Continuum Green Energy Ltd.",
@@ -4351,6 +4572,26 @@
       "bidOpen": null,
       "bidClose": null,
       "listing": null,
+      "subs": {},
+      "gmp": null,
+      "gmpUpdated": null,
+      "gmpHistory": [],
+      "allotment": null
+    },
+    {
+      "name": "Nexa Defence (I)",
+      "slug": "nexa-defence-i",
+      "segment": "SME",
+      "sector": "Aerospace and defence · ground support equipment",
+      "about": "Nexa Defence designs and makes ground support equipment, test rigs and test benches for aerospace and defence customers, from two plants in Panvel, Maharashtra. Its DRHP was filed with NSE SME on 22 Sep 2026; dates and price band are not announced yet.",
+      "status": "expected",
+      "priceLow": null,
+      "priceHigh": null,
+      "lot": null,
+      "bidOpen": null,
+      "bidClose": null,
+      "listing": null,
+      "allotment": null,
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
