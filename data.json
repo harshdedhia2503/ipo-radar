@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T16:27:20+05:30",
+  "updated": "2026-12-31T16:43:29+05:30",
   "source_note": "Seeded from public IPO trackers on 30 Dec 2026. Sources disagree on some subscription and listing figures; verify before use. GMP is unofficial.",
   "ipos": [
     {
@@ -21,7 +21,7 @@
       },
       "gmp": 50.0,
       "gmpUpdated": "2026-12-31T10:25:00+00:00",
-      "subsUpdated": "2026-12-31T16:27:20+05:30",
+      "subsUpdated": "2026-12-31T16:43:29+05:30",
       "gmpHistory": [
         {
           "t": "2026-12-21T13:36:40+00:00",
@@ -95,7 +95,7 @@
       },
       "gmp": 0.0,
       "gmpUpdated": "2026-12-31T10:00:00+00:00",
-      "subsUpdated": "2026-12-31T16:27:20+05:30",
+      "subsUpdated": "2026-12-31T16:43:29+05:30",
       "gmpHistory": [
         {
           "t": "2026-12-22T13:36:51+00:00",
@@ -153,7 +153,7 @@
       },
       "gmp": 1.75,
       "gmpUpdated": "2026-12-31T10:25:00+00:00",
-      "subsUpdated": "2026-12-31T16:27:20+05:30",
+      "subsUpdated": "2026-12-31T16:43:29+05:30",
       "gmpHistory": [
         {
           "t": "2026-12-15T13:37:09+00:00",
@@ -259,7 +259,7 @@
       },
       "gmp": 1.0,
       "gmpUpdated": "2026-12-31T10:25:00+00:00",
-      "subsUpdated": "2026-12-31T16:27:20+05:30",
+      "subsUpdated": "2026-12-31T16:43:29+05:30",
       "gmpHistory": [
         {
           "t": "2026-12-22T13:36:56+00:00",
@@ -665,7 +665,9 @@
         "www.indiainfoline.com",
         "www.angelone.in",
         "rupeezy.in"
-      ]
+      ],
+      "sectorChecked": true,
+      "sector": "Defence"
     },
     {
       "name": "NDR InvIT Trust",
@@ -697,7 +699,9 @@
         "www.angelone.in",
         "hdfcsky.com",
         "rupeezy.in"
-      ]
+      ],
+      "sectorChecked": true,
+      "sector": "Infrastructure"
     },
     {
       "name": "Maharaja Polyfab",
@@ -732,7 +736,9 @@
         "www.indiainfoline.com",
         "www.angelone.in",
         "rupeezy.in"
-      ]
+      ],
+      "sectorChecked": true,
+      "sector": "Packaging"
     },
     {
       "name": "Ecofuel Systems India",
@@ -764,7 +770,9 @@
       "about": "About Ecofuel Systems India Limited Eco Fuel Systems (India) Limited is engaged in the trading, distribution, retrofitting, kit integration, and testing of alternative fuel systems, including Compressed Natural Gas (CNG), Liquefied Petroleum Gas (LPG), and Liquefied Natural Gas (LNG) conversion kits. To strengthen its procurement operations, Eco Fuel Systems established Ecofuel Cylinders Private Limited as a wholly owned subsidiary in November 2024.",
       "aboutSources": [
         "www.angelone.in"
-      ]
+      ],
+      "sectorChecked": true,
+      "sector": "Auto Ancillary"
     },
     {
       "name": "Neptune Holidays",
@@ -799,7 +807,9 @@
         "www.indiainfoline.com",
         "www.angelone.in",
         "rupeezy.in"
-      ]
+      ],
+      "sectorChecked": true,
+      "sector": "Travel Services"
     },
     {
       "name": "Carlsberg India",
@@ -829,7 +839,9 @@
         "www.angelone.in",
         "hdfcsky.com",
         "rupeezy.in"
-      ]
+      ],
+      "sectorChecked": true,
+      "sector": "FMCG"
     },
     {
       "name": "Ujin Pharma",
@@ -858,7 +870,9 @@
         "www.indiainfoline.com",
         "www.angelone.in",
         "rupeezy.in"
-      ]
+      ],
+      "sectorChecked": true,
+      "sector": "Chemicals"
     },
     {
       "name": "Anjali Labtech",
@@ -924,7 +938,9 @@
         "www.indiainfoline.com",
         "www.angelone.in",
         "rupeezy.in"
-      ]
+      ],
+      "sectorChecked": true,
+      "sector": "Travel Services"
     },
     {
       "name": "Apar Advertisers",
@@ -950,7 +966,9 @@
         "www.indiainfoline.com",
         "www.angelone.in",
         "rupeezy.in"
-      ]
+      ],
+      "sectorChecked": true,
+      "sector": "Electric Equipment"
     },
     {
       "name": "Paptech Corp",
@@ -976,7 +994,9 @@
         "www.indiainfoline.com",
         "www.angelone.in",
         "rupeezy.in"
-      ]
+      ],
+      "sectorChecked": true,
+      "sector": "Paper & Paper Products"
     },
     {
       "name": "Meta Tech Ventures",
@@ -1002,7 +1022,8 @@
         "www.indiainfoline.com",
         "www.angelone.in",
         "rupeezy.in"
-      ]
+      ],
+      "sectorChecked": true
     },
     {
       "name": "PlaySimple Games Ltd.",
@@ -5048,7 +5069,8 @@
       "gmpUpdated": null,
       "gmpHistory": [],
       "allotment": null,
-      "aboutChecked": true
+      "aboutChecked": true,
+      "sectorChecked": true
     },
     {
       "name": "Ajay Poly Ltd.",
