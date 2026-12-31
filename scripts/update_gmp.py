@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_FILE = ROOT / "data.json"
 IST = timezone(timedelta(hours=5, minutes=30))
 
-# Fallback sites, used when Alphave's figure is old. {slug} is the IPO name in lowercase with hyphens.
+# Fallback sites, used only if Alphave has no GMP for an IPO. {slug} is the IPO name in lowercase with hyphens.
 FALLBACK_SOURCES = [
     ("gmpwala.in", ["https://gmpwala.in/ipo/{slug}"]),
     ("ipomaster.net", ["https://ipomaster.net/ipo/{slug}-ipo/gmp", "https://ipomaster.net/ipo/{slug}/gmp"]),
@@ -27,6 +27,8 @@ ALPHAVE_DETAIL_PAGE = "https://www.alphave.in/ipo/{slug}"
 # Alphave's lists of open and upcoming issues, used to find new IPOs automatically
 ALPHAVE_LIST_PAGES = ["https://www.alphave.in/ipo?tab=open", "https://www.alphave.in/ipo?tab=upcoming"]
 MAX_NEW_PER_RUN = 25
+# Companies that have filed papers but have no dates yet
+EXPECTED_PAGES = ["https://ipogyani.com/upcoming-ipo"] + [f"https://ipogyani.com/upcoming-ipo?page={n}" for n in range(1, 13)]
 STALE_AFTER_HOURS = 2  # if Alphave's figure is older than this, look for a newer timestamped figure
 
 HEADERS = {
@@ -129,7 +131,7 @@ def parse_subscription(page):
 
 
 def parse_gmp_asof(page):
-    """Sites state when they last confirmed the current GMP, e.g. '₹2.75 as of 30 Dec, 2:15 pm'."""
+    """Alphave states when it last confirmed the current GMP, e.g. '₹2.75 as of 30 Dec, 2:15 pm'."""
     m = re.search(r"₹[\d.]+ as of (\d{1,2} [A-Za-z]{3}),? (\d{1,2}:\d{2} ?[ap]m)", page, re.I)
     if not m:
         return None
@@ -225,6 +227,49 @@ def discover_slugs():
     return unique
 
 
+def norm_name(name):
+    """Name without punctuation or company suffixes, so one company matches across sites."""
+    s = name.lower().replace("limited", "").replace("ltd", "").replace("pvt", "")
+    return re.sub(r"[^a-z0-9]", "", s)
+
+
+def parse_expected_table(page):
+    """Rows of the 'Expected Soon' table: company name and segment."""
+    out = []
+    for row in re.findall(r"<tr[^>]*>(.*?)</tr>", page, re.S):
+        cells = [re.sub(r"<[^>]+>|<!-- -->", "", c).strip() for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", row, re.S)]
+        if len(cells) < 3:
+            continue
+        name, exchange = htmllib.unescape(cells[0]), cells[2].lower()
+        if not name or name.lower() == "company" or exchange not in ("mainboard", "sme"):
+            continue
+        out.append({"name": name, "segment": "SME" if exchange == "sme" else "MAINBOARD"})
+    return out
+
+
+def add_expected(data):
+    """Add companies that have filed papers but have no dates yet, as 'expected'."""
+    seen = {norm_name(i["name"]) for i in data["ipos"]}
+    added = 0
+    for url in EXPECTED_PAGES:
+        page = fetch(url)
+        if not page:
+            continue
+        for row in parse_expected_table(page):
+            key = norm_name(row["name"])
+            if not key or key in seen:
+                continue
+            data["ipos"].append({
+                "name": row["name"], "slug": slugify(row["name"]), "segment": row["segment"],
+                "status": "expected", "priceLow": None, "priceHigh": None, "lot": None,
+                "bidOpen": None, "bidClose": None, "listing": None,
+                "subs": {}, "gmp": None, "gmpUpdated": None, "gmpHistory": [],
+            })
+            seen.add(key)
+            added += 1
+    print(f"Expected IPOs added: {added}")
+
+
 def add_new_ipos(data, today_iso):
     known = {ipo.get("slug") or slugify(ipo["name"]) for ipo in data["ipos"]}
     added = 0
@@ -258,7 +303,12 @@ def add_new_ipos(data, today_iso):
             "gmpUpdated": None,
             "gmpHistory": [],
         }
-        data["ipos"].append(entry)
+        match = next((i for i in data["ipos"] if i.get("status") == "expected" and norm_name(i["name"]) == norm_name(info["name"])), None)
+        if match:
+            match.update(entry)
+            print(f"EXPECTED IPO now announced: {entry['name']} ({entry['segment']}, {st})")
+        else:
+            data["ipos"].append(entry)
         known.add(slug)
         added += 1
         print(f"NEW IPO added: {entry['name']} ({entry['segment']}, {st})")
@@ -268,7 +318,7 @@ def add_new_ipos(data, today_iso):
 def refresh_dates(data):
     """Keep bidding, listing dates and status in step with Alphave for every IPO not yet listed."""
     for ipo in data["ipos"]:
-        if ipo.get("status") == "listed":
+        if ipo.get("status") in ("listed", "expected"):
             continue
         slug = ipo.get("slug") or slugify(ipo["name"])
         page = fetch(ALPHAVE_DETAIL_PAGE.format(slug=slug))
@@ -318,12 +368,13 @@ def main():
     today_iso = datetime.now(IST).date().isoformat()
 
     add_new_ipos(data, today_iso)
+    add_expected(data)
     refresh_dates(data)
     update_statuses(data, today_iso)
 
     for ipo in data["ipos"]:
-        if ipo.get("status") == "listed":
-            continue  # GMP and subscription are final once listed
+        if ipo.get("status") in ("listed", "expected"):
+            continue  # GMP and subscription are final once listed; expected issues have no figures yet
         slug = ipo.get("slug") or slugify(ipo["name"])
 
         # Primary source: Alphave, with timestamped GMP and day-wise subscription tables
