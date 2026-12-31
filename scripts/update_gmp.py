@@ -140,15 +140,6 @@ def extract_gmp_fallback(page, text):
     return float(m.group(1)) if m else None
 
 
-def extract_subs_fallback(text):
-    out = {}
-    for key, rx in (("total", SUB_TOTAL_RE), ("qib", QIB_RE), ("nii", NII_RE), ("retail", RETAIL_RE), ("ind", IND_RE)):
-        m = rx.search(text)
-        if m and 0 < float(m.group(1)) < 2000:
-            out[key] = float(m.group(1))
-    return out
-
-
 def parse_history(page):
     """Alphave's GMP history: every change with its exact time, newest first."""
     i = page.find('class="id-gmph-t"')
@@ -438,16 +429,36 @@ def fill_sectors(data):
     print(f"Sectors added: {filled}")
 
 
+def parse_day(day, month, year):
+    """'28', 'Dec', '2026' -> '2026-12-28'. Accepts short and full month names."""
+    for fmt in ("%d %b %Y", "%d %B %Y"):
+        try:
+            return datetime.strptime(f"{day} {month} {year}", fmt).date().isoformat()
+        except ValueError:
+            continue
+    return None
+
+
 def bid_dates_from_page(page, name):
     """Bidding open and close dates stated on a company page, if any."""
     if not is_same_ipo(name, page):
         return None, None
     text = page_text(re.sub(r"<title>.*?</title>", " ", page, flags=re.S))
-    open_m = re.search(r"(?:IPO open|opens on|opens|open date|bid start|bidding start|bidding opens|open)[^0-9]{0,25}(\d{1,2} \w{3}(?: \d{4})?)", text, re.I)
-    close_m = re.search(r"(?:IPO close|closes on|closes|close date|bid end|bidding end|bidding closes|close)[^0-9]{0,25}(\d{1,2} \w{3}(?: \d{4})?)", text, re.I)
+    # Most pages state the range as "28 Dec 2026 - 30 Dec 2026" or "28-Dec-2026 to 30-Dec-2026"
+    rng = re.search(
+        r"(\d{1,2})[ -]([A-Za-z]{3,9})[ -](\d{4})\s*(?:-|–|to)\s*(\d{1,2})[ -]([A-Za-z]{3,9})[ -](\d{4})", text
+    )
+    if rng:
+        opened = parse_day(rng.group(1), rng.group(2), rng.group(3))
+        closed = parse_day(rng.group(4), rng.group(5), rng.group(6))
+        if opened and closed:
+            return opened, closed
+    # Otherwise, labelled dates such as "Issue open date 28 Dec 2026"
     year = datetime.now(IST).year
-    return (iso_from(open_m.group(1), year) if open_m else None,
-            iso_from(close_m.group(1), year) if close_m else None)
+    open_m = re.search(r"(?:issue open date|ipo open date|open date|opening date|bid start|bidding start)[^0-9]{0,25}(\d{1,2}[ -]\w{3}(?:[ -]\d{4})?)", text, re.I)
+    close_m = re.search(r"(?:issue close date|ipo close date|close date|closing date|bid end|bidding end)[^0-9]{0,25}(\d{1,2}[ -]\w{3}(?:[ -]\d{4})?)", text, re.I)
+    return (iso_from(open_m.group(1).replace("-", " "), year) if open_m else None,
+            iso_from(close_m.group(1).replace("-", " "), year) if close_m else None)
 
 
 def fill_missing_bid_dates(data):
@@ -499,7 +510,7 @@ def add_expected(data):
                 "name": row["name"], "slug": slugify(row["name"]), "segment": row["segment"], "sector": row.get("sector"), "about": None,
                 "status": "expected", "priceLow": None, "priceHigh": None, "lot": None,
                 "bidOpen": None, "bidClose": None, "listing": None, "allotment": None,
-                "subs": {}, "gmp": None, "gmpUpdated": None, "gmpHistory": [],
+                "subs": {}, "gmpUpdated": None, "gmp": None, "gmpHistory": [],
             })
             seen.add(key)
             added += 1
