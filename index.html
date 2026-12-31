@@ -53,6 +53,10 @@
   .mhead { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
   .mhead h3 { margin:0; font-size:18px; }
   .close { background:none; border:none; font-size:24px; cursor:pointer; color:var(--muted); line-height:1; }
+  .about { background:var(--bg); border-radius:10px; padding:12px 14px; margin:12px 0 0; }
+  .about .k { font-size:12px; color:var(--muted); }
+  .about .v { font-size:15px; font-weight:650; margin-top:2px; }
+  .about p { margin:6px 0 0; font-size:14px; line-height:1.5; }
   .mstats { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:14px 0; }
   .mstat { background:var(--bg); border-radius:10px; padding:10px 12px; }
   .mstat .k { font-size:12px; color:var(--muted); }
@@ -108,7 +112,7 @@
         <tbody id="rows"></tbody>
       </table>
     </div>
-    <div class="foot">Click any IPO to see its GMP graph. GMP (grey market premium) is an unofficial figure quoted by third parties. It is not the listing price. Times show when our updater last read each figure.</div>
+    <div class="foot">Click any IPO to see its company details and GMP graph. GMP (grey market premium) is an unofficial figure quoted by third parties. It is not the listing price. Times show when our updater last read each figure.</div>
   </div>
 </div>
 
@@ -118,6 +122,7 @@
       <h3 id="mTitle"></h3>
       <button class="close" id="mClose" aria-label="Close">×</button>
     </div>
+    <div id="mAbout"></div>
     <div class="mstats" id="mStats"></div>
     <div class="chart" id="mChart"></div>
     <div class="xnote" id="mNote"></div>
@@ -273,7 +278,11 @@ function chartSVG(hist) {
 function openHistory(name) {
   const ipo = (data.ipos || []).find(i => i.name === name);
   if (!ipo) return;
-  $("mTitle").textContent = `${ipo.name} · GMP history`;
+  $("mTitle").textContent = `${ipo.name} · details`;
+  $("mAbout").innerHTML = `<div class="about">
+    <div class="k">Sector</div><div class="v">${ipo.sector || "Not available yet"}</div>
+    ${ipo.about ? `<p>${ipo.about}</p>` : ""}
+  </div>`;
   const hist = ipo.gmpHistory || [];
   if (!hist.length) {
     $("mStats").innerHTML = "";
