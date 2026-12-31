@@ -61,6 +61,8 @@ COMPANY_SOURCES = [
     "https://hdfcsky.com/ipo/{slug}-ipo",
     "https://rupeezy.in/ipo/{slug}-ipo",
 ]
+# Dhan's daily subscription pages publish the sHNI and bHNI split. The latest day comes first.
+DHAN_DAY_PAGES = ["https://dhan.co/blog/ipo/{slug}-ipo-day-3/", "https://dhan.co/blog/ipo/{slug}-ipo-day-2/", "https://dhan.co/blog/ipo/{slug}-ipo-day-1/"]
 # Sector labels: pages that state the sector directly (Upstox, Bajaj Finserv, ValueResearch-style wording)
 SECTOR_SOURCES = [
     "https://upstox.com/ipo/{slug}-ipo/",
@@ -201,12 +203,14 @@ def extract_hni_split(text):
 
 
 def fill_hni_split(ipo, alphave_page):
-    """Collect sHNI and bHNI from Alphave and the company pages, then keep the first figure found in priority order."""
+    """Collect sHNI and bHNI from Dhan's daily pages, Alphave and the company pages, keeping the first figure found in priority order."""
     slug = ipo.get("slug") or slugify(ipo["name"])
     found = {"snii": [], "bnii": []}
-    sources = ([alphave_page] if alphave_page else []) + [fetch(t.format(slug=slug)) for t in COMPANY_SOURCES]
+    sources = [fetch(t.format(slug=slug)) for t in DHAN_DAY_PAGES]
+    sources += ([alphave_page] if alphave_page else [])
+    sources += [fetch(t.format(slug=slug)) for t in COMPANY_SOURCES]
     for page in sources:
-        if not page:
+        if not page or not is_same_ipo(ipo["name"], page):
             continue
         split = extract_hni_split(page_text(page))
         for key in ("snii", "bnii"):
