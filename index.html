@@ -69,6 +69,7 @@
   .fill { height:100%; border-radius:999px; background:linear-gradient(90deg,#34d399,#059669); }
   .fill.q { background:linear-gradient(90deg,#60a5fa,#2563eb); }
   .fill.n { background:linear-gradient(90deg,#fbbf24,#d97706); }
+  .fill.b { background:linear-gradient(90deg,#f472b6,#db2777); }
   .fill.r { background:linear-gradient(90deg,#c084fc,#7c3aed); }
   .brow b { text-align:right; font-weight:700; }
   .time { font-size:12px; color:var(--muted); white-space:nowrap; }
@@ -208,7 +209,7 @@ function gmpBadge(gmp, pct) {
 function row(i) {
   if (i.status === "expected") {
     return `<tr class="clickable" data-name="${i.name.replace(/"/g, "&quot;")}">
-      <td><div class="co">${i.name}</div><div class="sub">${i.segment === "SME" ? "SME" : "Mainboard"} · NSE/BSE</div></td>
+      <td><div class="co">${i.name}</div><div style="margin-top:4px">${segPill(i.segment)}</div></td>
       <td><span class="pill p-exp">● Expected</span></td>
       <td class="r">TBA<div class="sub">Dates not announced</div></td>
       <td class="r">TBA</td>
@@ -235,8 +236,12 @@ function row(i) {
     : gmpBadge(i.gmp, gmpPct);
 
   const s = i.subs || {};
+  const split = s.snii != null || s.bnii != null;
+  const hniBars = split
+    ? `${bar("sHNI", s.snii, "n")}${bar("bHNI", s.bnii, "b")}`
+    : bar("NII", s.nii, "n");
   const subsCell = s.total != null
-    ? `<div class="bars">${bar("Total", s.total, "")}${bar("QIB", s.qib, "q")}${bar("sHNI", s.nii, "n")}${bar(isSme ? "IND" : "Retail", isSme ? (s.ind ?? s.retail) : s.retail, "r")}</div>`
+    ? `<div class="bars">${bar("Total", s.total, "")}${bar("QIB", s.qib, "q")}${hniBars}${bar(isSme ? "IND" : "Retail", isSme ? (s.ind ?? s.retail) : s.retail, "r")}</div>`
     : `<span class="na">Not open yet</span>`;
 
   const opens = i.status === "upcoming" && !i.bidOpen ? "TBA" : dateShort(i.bidOpen);
@@ -328,7 +333,6 @@ function chartSVG(hist) {
     <text x="${W - m.r}" y="${H - 14}" text-anchor="end" font-size="11" fill="#64748b">${last} (now)</text>`;
 
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
-    <defs><linearGradient id="gfill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#34d399" stop-opacity=".35"/><stop offset="100%" stop-color="#34d399" stop-opacity="0"/></linearGradient></defs>
     ${grid}${zero}
     <path d="${d}" fill="none" stroke="#059669" stroke-width="2.4" stroke-linejoin="round"/>
     ${dots}${xLabels}
