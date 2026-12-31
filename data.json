@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T10:26:02+05:30",
+  "updated": "2026-12-31T10:35:20+05:30",
   "source_note": "Seeded from public IPO trackers on 30 Dec 2026. Sources disagree on some subscription and listing figures; verify before use. GMP is unofficial.",
   "ipos": [
     {
@@ -21,7 +21,7 @@
       },
       "gmp": 50.0,
       "gmpUpdated": "2026-12-31T04:10:00+00:00",
-      "subsUpdated": "2026-12-31T10:26:02+05:30",
+      "subsUpdated": "2026-12-31T10:35:20+05:30",
       "gmpHistory": [
         {
           "t": "2026-12-21T13:36:40+00:00",
@@ -71,7 +71,9 @@
           "t": "2026-12-31T04:10:04+00:00",
           "gmp": 50.0
         }
-      ]
+      ],
+      "sector": "Engineering services · technology (SME)",
+      "about": "Conceptia Technologies is a Bengaluru engineering technology company. It sells design software, ship and mechanical engineering services and skilled technical staff."
     },
     {
       "name": "Shriram Food Industry",
@@ -91,8 +93,8 @@
         "total": 12.511
       },
       "gmp": 0.0,
-      "gmpUpdated": "2026-12-31T03:45:00+00:00",
-      "subsUpdated": "2026-12-31T10:26:02+05:30",
+      "gmpUpdated": "2026-12-31T05:00:00+00:00",
+      "subsUpdated": "2026-12-31T10:35:20+05:30",
       "gmpHistory": [
         {
           "t": "2026-12-22T13:36:51+00:00",
@@ -126,7 +128,9 @@
           "t": "2026-12-30T10:11:37+00:00",
           "gmp": 57.0
         }
-      ]
+      ],
+      "sector": "Food processing · rice",
+      "about": "Shriram Food Industry processes and exports non-basmati rice, including parboiled, white and broken rice and rice bran. It sells business to business, mainly to international buyers."
     },
     {
       "name": "Transline Technologies",
@@ -147,7 +151,7 @@
       },
       "gmp": 1.75,
       "gmpUpdated": "2026-12-31T04:10:00+00:00",
-      "subsUpdated": "2026-12-31T10:26:02+05:30",
+      "subsUpdated": "2026-12-31T10:35:20+05:30",
       "gmpHistory": [
         {
           "t": "2026-12-15T13:37:09+00:00",
@@ -229,7 +233,9 @@
           "t": "2026-12-31T04:10:04+00:00",
           "gmp": 1.75
         }
-      ]
+      ],
+      "sector": "Technology · surveillance and biometrics",
+      "about": "Transline Technologies designs and runs video surveillance, biometric identity and AI software systems. Most of its revenue comes from government and public sector contracts."
     },
     {
       "name": "Oswal Cables",
@@ -250,7 +256,7 @@
       },
       "gmp": 1.0,
       "gmpUpdated": "2026-12-31T04:10:00+00:00",
-      "subsUpdated": "2026-12-31T10:26:02+05:30",
+      "subsUpdated": "2026-12-31T10:35:20+05:30",
       "gmpHistory": [
         {
           "t": "2026-12-22T13:36:56+00:00",
@@ -308,7 +314,9 @@
           "t": "2026-12-31T04:10:04+00:00",
           "gmp": 1.0
         }
-      ]
+      ],
+      "sector": "Electrical equipment · cables and conductors",
+      "about": "Oswal Cables makes aluminium and copper conductors, power cables and building wires, founded in 1971 in Jaipur. Most of its sales go to power transmission and distribution."
     },
     {
       "name": "Supreet Chemicals",
