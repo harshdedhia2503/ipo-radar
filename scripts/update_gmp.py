@@ -50,6 +50,15 @@ COMPANY_INFO = {
     },
 }
 
+# Companies that have filed papers but are missing from the Expected source. Add more here.
+MANUAL_EXPECTED = [
+    {
+        "name": "Nexa Defence (I)", "segment": "SME",
+        "sector": "Aerospace and defence · ground support equipment",
+        "about": "Nexa Defence designs and makes ground support equipment, test rigs and test benches for aerospace and defence customers, from two plants in Panvel, Maharashtra. Its DRHP was filed with NSE SME on 22 Sep 2026; dates and price band are not announced yet.",
+    },
+]
+
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36",
     "Accept": "text/html,application/xhtml+xml",
@@ -174,14 +183,25 @@ def merge_history(existing, new_points):
 
 
 def iso_from(text, default_year=None):
-    """'28 Dec 2026' -> '2026-12-28'. A date with no year uses default_year."""
+    """'28 Dec 2026' -> '2026-12-28'. A date with no year is read in the year that puts it nearest today (so 4 Jan in December means next year)."""
     text = text.strip()
-    if not re.search(r"\d{4}$", text) and default_year:
-        text = f"{text} {default_year}"
+    if re.search(r"\d{4}$", text):
+        try:
+            return datetime.strptime(text, "%d %b %Y").date().isoformat()
+        except ValueError:
+            return None
+    if not default_year:
+        return None
     try:
-        return datetime.strptime(text, "%d %b %Y").date().isoformat()
+        day = datetime.strptime(f"{text} {default_year}", "%d %b %Y").date()
     except ValueError:
         return None
+    today = datetime.now(IST).date()
+    if (today - day).days > 180:
+        day = day.replace(year=day.year + 1)
+    elif (day - today).days > 180:
+        day = day.replace(year=day.year - 1)
+    return day.isoformat()
 
 
 def parse_detail_page(page, slug):
@@ -204,7 +224,8 @@ def parse_detail_page(page, slug):
     dates = re.search(
         r"Bidding dates[^0-9]{0,20}(\d{1,2} \w{3}(?: \d{4})?)\s*[–-]\s*(\d{1,2} \w{3}(?: \d{4})?)", text
     )
-    listing = re.search(r"Listing date[^0-9]{0,40}(\d{1,2} \w{3}(?: \d{4})?)", text)
+    listing = re.search(r"Listing(?: date)?[^0-9]{0,30}(\d{1,2} \w{3}(?: \d{4})?)", text)
+    allot = re.search(r"Allotment(?: date)?[^0-9]{0,30}(\d{1,2} \w{3}(?: \d{4})?)", text)
 
     if not band:
         return None  # price not announced yet
@@ -218,6 +239,7 @@ def parse_detail_page(page, slug):
         "bidOpen": iso_from(dates.group(1), year) if dates else None,
         "bidClose": iso_from(dates.group(2), year) if dates else None,
         "listing": iso_from(listing.group(1), year) if listing else None,
+        "allotment": iso_from(allot.group(1), year) if allot else None,
     }
 
 
@@ -271,6 +293,18 @@ def add_expected(data):
     """Add companies that have filed papers but have no dates yet, as 'expected'."""
     seen = {norm_name(i["name"]) for i in data["ipos"]}
     added = 0
+    for row in MANUAL_EXPECTED:
+        key = norm_name(row["name"])
+        if key and key not in seen:
+            data["ipos"].append({
+                "name": row["name"], "slug": slugify(row["name"]), "segment": row["segment"],
+                "sector": row["sector"], "about": row["about"],
+                "status": "expected", "priceLow": None, "priceHigh": None, "lot": None,
+                "bidOpen": None, "bidClose": None, "listing": None, "allotment": None,
+                "subs": {}, "gmp": None, "gmpUpdated": None, "gmpHistory": [],
+            })
+            seen.add(key)
+            added += 1
     for url in EXPECTED_PAGES:
         page = fetch(url)
         if not page:
@@ -282,7 +316,7 @@ def add_expected(data):
             data["ipos"].append({
                 "name": row["name"], "slug": slugify(row["name"]), "segment": row["segment"], "sector": row.get("sector"), "about": None,
                 "status": "expected", "priceLow": None, "priceHigh": None, "lot": None,
-                "bidOpen": None, "bidClose": None, "listing": None,
+                "bidOpen": None, "bidClose": None, "listing": None, "allotment": None,
                 "subs": {}, "gmp": None, "gmpUpdated": None, "gmpHistory": [],
             })
             seen.add(key)
@@ -318,6 +352,7 @@ def add_new_ipos(data, today_iso):
             "bidOpen": info["bidOpen"],
             "bidClose": info["bidClose"],
             "listing": info["listing"],
+            "allotment": info["allotment"],
             "subs": {},
             "gmp": None,
             "gmpUpdated": None,
@@ -338,7 +373,7 @@ def add_new_ipos(data, today_iso):
 
 
 def refresh_dates(data):
-    """Keep bidding, listing dates and status in step with Alphave for every IPO not yet listed."""
+    """Keep bidding, listing and allotment dates and status in step with Alphave for every IPO not yet listed."""
     for ipo in data["ipos"]:
         if ipo.get("status") in ("listed", "expected"):
             continue
@@ -347,7 +382,7 @@ def refresh_dates(data):
         info = parse_detail_page(page, slug) if page else None
         if not info:
             continue
-        for key in ("bidOpen", "bidClose", "listing"):
+        for key in ("bidOpen", "bidClose", "listing", "allotment"):
             if info[key] and info[key] != ipo.get(key):
                 print(f"{ipo['name']}: {key} set to {info[key]} from Alphave")
                 ipo[key] = info[key]
@@ -394,6 +429,10 @@ def main():
         if info:
             ipo["sector"] = info["sector"]
             ipo["about"] = info["about"]
+        if ipo.get("status") == "expected":
+            # Expected companies have no announced dates or prices. Clear any dates left over from earlier runs.
+            for key in ("bidOpen", "bidClose", "listing", "allotment", "priceLow", "priceHigh", "lot"):
+                ipo[key] = None
 
     add_new_ipos(data, today_iso)
     add_expected(data)
