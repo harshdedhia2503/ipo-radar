@@ -27,9 +27,28 @@ ALPHAVE_DETAIL_PAGE = "https://www.alphave.in/ipo/{slug}"
 # Alphave's lists of open and upcoming issues, used to find new IPOs automatically
 ALPHAVE_LIST_PAGES = ["https://www.alphave.in/ipo?tab=open", "https://www.alphave.in/ipo?tab=upcoming"]
 MAX_NEW_PER_RUN = 25
-# Companies that have filed papers but have no dates yet
 EXPECTED_PAGES = ["https://ipogyani.com/upcoming-ipo"] + [f"https://ipogyani.com/upcoming-ipo?page={n}" for n in range(1, 13)]
 STALE_AFTER_HOURS = 2  # if Alphave's figure is older than this, look for a newer timestamped figure
+
+# Company description and sector, shown when an IPO is opened on the dashboard. Add more companies here.
+COMPANY_INFO = {
+    "Oswal Cables": {
+        "sector": "Electrical equipment · cables and conductors",
+        "about": "Oswal Cables makes aluminium and copper conductors, power cables and building wires, founded in 1971 in Jaipur. Most of its sales go to power transmission and distribution.",
+    },
+    "Transline Technologies": {
+        "sector": "Technology · surveillance and biometrics",
+        "about": "Transline Technologies designs and runs video surveillance, biometric identity and AI software systems. Most of its revenue comes from government and public sector contracts.",
+    },
+    "Shriram Food Industry": {
+        "sector": "Food processing · rice",
+        "about": "Shriram Food Industry processes and exports non-basmati rice, including parboiled, white and broken rice and rice bran. It sells business to business, mainly to international buyers.",
+    },
+    "Conceptia Technologies": {
+        "sector": "Engineering services · technology (SME)",
+        "about": "Conceptia Technologies is a Bengaluru engineering technology company. It sells design software, ship and mechanical engineering services and skilled technical staff.",
+    },
+}
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36",
@@ -234,7 +253,7 @@ def norm_name(name):
 
 
 def parse_expected_table(page):
-    """Rows of the 'Expected Soon' table: company name and segment."""
+    """Rows of the 'Expected Soon' table: company name, sector and segment."""
     out = []
     for row in re.findall(r"<tr[^>]*>(.*?)</tr>", page, re.S):
         cells = [re.sub(r"<[^>]+>|<!-- -->", "", c).strip() for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", row, re.S)]
@@ -243,7 +262,8 @@ def parse_expected_table(page):
         name, exchange = htmllib.unescape(cells[0]), cells[2].lower()
         if not name or name.lower() == "company" or exchange not in ("mainboard", "sme"):
             continue
-        out.append({"name": name, "segment": "SME" if exchange == "sme" else "MAINBOARD"})
+        sector = htmllib.unescape(cells[1]) if len(cells) > 1 else ""
+        out.append({"name": name, "segment": "SME" if exchange == "sme" else "MAINBOARD", "sector": sector})
     return out
 
 
@@ -260,7 +280,7 @@ def add_expected(data):
             if not key or key in seen:
                 continue
             data["ipos"].append({
-                "name": row["name"], "slug": slugify(row["name"]), "segment": row["segment"],
+                "name": row["name"], "slug": slugify(row["name"]), "segment": row["segment"], "sector": row.get("sector"), "about": None,
                 "status": "expected", "priceLow": None, "priceHigh": None, "lot": None,
                 "bidOpen": None, "bidClose": None, "listing": None,
                 "subs": {}, "gmp": None, "gmpUpdated": None, "gmpHistory": [],
@@ -305,6 +325,8 @@ def add_new_ipos(data, today_iso):
         }
         match = next((i for i in data["ipos"] if i.get("status") == "expected" and norm_name(i["name"]) == norm_name(info["name"])), None)
         if match:
+            entry["sector"] = match.get("sector")
+            entry["about"] = match.get("about")
             match.update(entry)
             print(f"EXPECTED IPO now announced: {entry['name']} ({entry['segment']}, {st})")
         else:
@@ -366,6 +388,12 @@ def main():
     now = datetime.now(IST).isoformat(timespec="seconds")
     now_utc = to_utc_iso(now)
     today_iso = datetime.now(IST).date().isoformat()
+
+    for ipo in data["ipos"]:
+        info = COMPANY_INFO.get(ipo["name"])
+        if info:
+            ipo["sector"] = info["sector"]
+            ipo["about"] = info["about"]
 
     add_new_ipos(data, today_iso)
     add_expected(data)
