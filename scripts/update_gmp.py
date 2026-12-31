@@ -192,13 +192,17 @@ def parse_subscription(page):
 
 
 def latest_day_value(text, label_re):
-    """The latest day's figure for one category. Tables list Day 1, Day 2, ... then Total, so take the value before Total."""
+    """The latest day's figure for one category. Tables list Day 1, Day 2, ... then Total, so take the value before Total.
+    A figure counts only if it has an 'x' or a decimal point, so amounts such as ₹10 lakh or 16,19,150 shares are skipped."""
     m = label_re.search(text)
     if not m:
         return None
-    window = text[m.end():m.end() + 120]
+    window = text[m.end():m.end() + 140]
     window = HNI_LABEL_SPLIT_RE.split(window)[0]  # stop at the next category
-    values = [float(v) for v in re.findall(NUM + r"\s*(?:x|×)", window) if 0 < float(v) < 2000]
+    values = []
+    for num, times in re.findall(r"(\d+(?:\.\d+)?)(?!\s*lakh)\s*(x|×)?", window, re.I):
+        if (times or "." in num) and 0 < float(num) < 2000:
+            values.append(float(num))
     if not values:
         return None
     return values[-2] if len(values) >= 2 else values[0]
@@ -226,7 +230,13 @@ def fill_hni_split(ipo, alphave_page):
     for page in sources:
         if not page or not is_same_ipo(ipo["name"], page):
             continue
-        split = extract_hni_split(page_text(page))
+        text_now = page_text(page)
+        split = extract_hni_split(text_now)
+        if not split and SNII_LABEL_RE.search(text_now) is None:
+            print(f"  {ipo['name']}: a page loaded but has no sNII/bNII label")
+        elif not split:
+            near = SNII_LABEL_RE.search(text_now)
+            print(f"  {ipo['name']}: sNII label found but no figure read; text: {text_now[near.start():near.start() + 140]}")
         for key in ("snii", "bnii"):
             if key in split:
                 found[key].append(split[key])
@@ -684,81 +694,4 @@ def main():
     sector_map = build_sector_map()
     for ipo in data["ipos"]:
         if not ipo.get("sector") and norm_name(ipo["name"]) in sector_map:
-            ipo["sector"] = sector_map[norm_name(ipo["name"])]
-
-    add_new_ipos(data, today_iso)
-    add_expected(data)
-    fill_descriptions(data)
-    fill_sectors(data)
-    refresh_dates(data)
-    fill_missing_bid_dates(data)
-    update_statuses(data, today_iso)
-
-    for ipo in data["ipos"]:
-        if ipo.get("status") == "expected":
-            continue  # expected issues have no figures yet
-        is_listed = ipo.get("status") == "listed"
-        if is_listed and ipo.get("gmpHistory"):
-            continue  # listed figures are final and their history is already recorded
-        slug = ipo.get("slug") or slugify(ipo["name"])
-
-        # Primary source: Alphave, with timestamped GMP and day-wise subscription tables
-        alphave_page = fetch(ALPHAVE_GMP_PAGE.format(slug=slug))
-        new_points = parse_history(alphave_page) if alphave_page else []
-        alphave_subs = parse_subscription(alphave_page) if alphave_page else None
-
-        if is_listed:
-            # Listed: keep the final GMP and subscription as they are, but record the history once
-            ipo["gmpHistory"] = merge_history(ipo.get("gmpHistory", []), new_points)
-            print(f"{ipo['name']}: listed, GMP history {len(ipo['gmpHistory'])} points")
-            continue
-
-        if new_points:
-            latest = new_points[0]  # the table lists newest first
-            ipo["gmp"] = latest["gmp"]
-            # Use the time Alphave confirmed the current value; fall back to its last change
-            confirmed = parse_gmp_asof(alphave_page) or to_utc_iso(latest["t"])
-            ipo["gmpUpdated"] = confirmed
-            print(f"{ipo['name']}: GMP {ipo['gmp']} from Alphave, confirmed at {confirmed}")
-            age_hours = (datetime.fromisoformat(now_utc) - datetime.fromisoformat(confirmed)).total_seconds() / 3600
-            if ipo.get("status") in ("live", "upcoming") and age_hours > STALE_AFTER_HOURS:
-                best = fallback_gmp(ipo, slug, confirmed)
-                if best:
-                    ipo["gmp"] = round(best[0], 2)
-                    ipo["gmpUpdated"] = best[2]
-                    print(f"{ipo['name']}: newer GMP {ipo['gmp']} from {best[1]}, confirmed at {best[2]}")
-                else:
-                    print(f"{ipo['name']}: Alphave figure is {age_hours:.1f}h old and no newer timestamped figure was found")
-        elif ipo.get("status") in ("live", "upcoming"):
-            best = fallback_gmp(ipo, slug, "")
-            if best:
-                ipo["gmp"] = round(best[0], 2)
-                ipo["gmpUpdated"] = best[2]
-                print(f"{ipo['name']}: GMP {ipo['gmp']} from {best[1]}, confirmed at {best[2]}")
-            else:
-                print(f"{ipo['name']}: no GMP found, keeping previous value")
-        else:
-            print(f"{ipo['name']}: no new GMP history on Alphave, keeping previous value")
-
-        if alphave_subs or ipo.get("status") == "live":
-            split = fill_hni_split(ipo, alphave_page)
-            if alphave_subs:
-                ipo["subs"] = {**(ipo.get("subs") or {}), **alphave_subs, **split}
-                ipo["subsUpdated"] = now
-                print(f"{ipo['name']}: subscription {ipo['subs']}")
-            elif split:
-                ipo["subs"] = {**(ipo.get("subs") or {}), **split}
-                ipo["subsUpdated"] = now
-                print(f"{ipo['name']}: subscription split {split}")
-        else:
-            print(f"{ipo['name']}: no subscription table on Alphave, keeping previous value")
-
-        ipo["gmpHistory"] = merge_history(ipo.get("gmpHistory", []), new_points)
-        print(f"{ipo['name']}: GMP history {len(ipo['gmpHistory'])} points")
-
-    data["updated"] = now
-    DATA_FILE.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-
-
-if __name__ == "__main__":
-    main()
+            ipo["sector"] =
