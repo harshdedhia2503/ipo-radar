@@ -438,6 +438,39 @@ def fill_sectors(data):
     print(f"Sectors added: {filled}")
 
 
+def bid_dates_from_page(page, name):
+    """Bidding open and close dates stated on a company page, if any."""
+    if not is_same_ipo(name, page):
+        return None, None
+    text = page_text(re.sub(r"<title>.*?</title>", " ", page, flags=re.S))
+    open_m = re.search(r"(?:IPO open|opens on|opens|open date|bid start|bidding start|bidding opens|open)[^0-9]{0,25}(\d{1,2} \w{3}(?: \d{4})?)", text, re.I)
+    close_m = re.search(r"(?:IPO close|closes on|closes|close date|bid end|bidding end|bidding closes|close)[^0-9]{0,25}(\d{1,2} \w{3}(?: \d{4})?)", text, re.I)
+    year = datetime.now(IST).year
+    return (iso_from(open_m.group(1), year) if open_m else None,
+            iso_from(close_m.group(1), year) if close_m else None)
+
+
+def fill_missing_bid_dates(data):
+    """For IPOs whose Alphave page gave no bidding dates, take them from the company pages."""
+    filled = 0
+    for ipo in data["ipos"]:
+        if ipo.get("status") == "expected" or (ipo.get("bidOpen") and ipo.get("bidClose")):
+            continue
+        slug = ipo.get("slug") or slugify(ipo["name"])
+        for template in COMPANY_SOURCES + SECTOR_SOURCES:
+            page = fetch(template.format(slug=slug))
+            if not page:
+                continue
+            opened, closed = bid_dates_from_page(page, ipo["name"])
+            if opened and closed:
+                ipo["bidOpen"] = ipo.get("bidOpen") or opened
+                ipo["bidClose"] = ipo.get("bidClose") or closed
+                filled += 1
+                print(f"{ipo['name']}: bidding dates {ipo['bidOpen']} to {ipo['bidClose']} from {template.split('/')[2]}")
+                break
+    print(f"Bidding dates filled for {filled} companies")
+
+
 def add_expected(data):
     """Add companies that have filed papers but have no dates yet, as 'expected'."""
     seen = {norm_name(i["name"]) for i in data["ipos"]}
@@ -596,17 +629,27 @@ def main():
     fill_descriptions(data)
     fill_sectors(data)
     refresh_dates(data)
+    fill_missing_bid_dates(data)
     update_statuses(data, today_iso)
 
     for ipo in data["ipos"]:
-        if ipo.get("status") in ("listed", "expected"):
-            continue  # GMP and subscription are final once listed; expected issues have no figures yet
+        if ipo.get("status") == "expected":
+            continue  # expected issues have no figures yet
+        is_listed = ipo.get("status") == "listed"
+        if is_listed and ipo.get("gmpHistory"):
+            continue  # listed figures are final and their history is already recorded
         slug = ipo.get("slug") or slugify(ipo["name"])
 
         # Primary source: Alphave, with timestamped GMP and day-wise subscription tables
         alphave_page = fetch(ALPHAVE_GMP_PAGE.format(slug=slug))
         new_points = parse_history(alphave_page) if alphave_page else []
         alphave_subs = parse_subscription(alphave_page) if alphave_page else None
+
+        if is_listed:
+            # Listed: keep the final GMP and subscription as they are, but record the history once
+            ipo["gmpHistory"] = merge_history(ipo.get("gmpHistory", []), new_points)
+            print(f"{ipo['name']}: listed, GMP history {len(ipo['gmpHistory'])} points")
+            continue
 
         if new_points:
             latest = new_points[0]  # the table lists newest first
