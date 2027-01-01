@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T09:21:48+05:30",
+  "updated": "2027-01-01T09:42:54+05:30",
   "source_note": "Seeded from public IPO trackers on 30 Dec 2026. Sources disagree on some subscription and listing figures; verify before use. GMP is unofficial.",
   "ipos": [
     {
@@ -21,7 +21,7 @@
       },
       "gmp": 51.0,
       "gmpUpdated": "2027-01-01T03:45:00+00:00",
-      "subsUpdated": "2027-01-01T09:21:48+05:30",
+      "subsUpdated": "2027-01-01T09:42:54+05:30",
       "gmpHistory": [
         {
           "t": "2026-12-21T13:36:40+00:00",
@@ -101,7 +101,7 @@
       },
       "gmp": 0.0,
       "gmpUpdated": "2027-01-01T03:45:00+00:00",
-      "subsUpdated": "2027-01-01T09:21:48+05:30",
+      "subsUpdated": "2027-01-01T09:42:54+05:30",
       "gmpHistory": [
         {
           "t": "2026-12-22T13:36:51+00:00",
@@ -138,7 +138,9 @@
       ],
       "sector": "Food processing · rice",
       "about": "Shriram Food Industry processes and exports non-basmati rice, including parboiled, white and broken rice and rice bran. It sells business to business, mainly to international buyers.",
-      "allotment": "2026-12-31"
+      "allotment": "2026-12-31",
+      "registrar": "MUFG",
+      "registrarUrl": "https://linkintime.co.in/Initial_Resp_Up.html"
     },
     {
       "name": "Transline Technologies",
@@ -161,7 +163,7 @@
       },
       "gmp": 1.75,
       "gmpUpdated": "2027-01-01T03:45:00+00:00",
-      "subsUpdated": "2027-01-01T09:21:48+05:30",
+      "subsUpdated": "2027-01-01T09:42:54+05:30",
       "gmpHistory": [
         {
           "t": "2026-12-15T13:37:09+00:00",
@@ -246,7 +248,9 @@
       ],
       "sector": "Technology · surveillance and biometrics",
       "about": "Transline Technologies designs and runs video surveillance, biometric identity and AI software systems. Most of its revenue comes from government and public sector contracts.",
-      "allotment": "2026-12-31"
+      "allotment": "2026-12-31",
+      "registrar": "Bigshare",
+      "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html"
     },
     {
       "name": "Oswal Cables",
@@ -269,7 +273,7 @@
       },
       "gmp": 2.0,
       "gmpUpdated": "2027-01-01T03:45:00+00:00",
-      "subsUpdated": "2027-01-01T09:21:48+05:30",
+      "subsUpdated": "2027-01-01T09:42:54+05:30",
       "gmpHistory": [
         {
           "t": "2026-12-22T13:36:56+00:00",
@@ -334,7 +338,9 @@
       ],
       "sector": "Electrical equipment · cables and conductors",
       "about": "Oswal Cables makes aluminium and copper conductors, power cables and building wires, founded in 1971 in Jaipur. Most of its sales go to power transmission and distribution.",
-      "allotment": "2026-12-31"
+      "allotment": "2026-12-31",
+      "registrar": "MUFG",
+      "registrarUrl": "https://linkintime.co.in/Initial_Resp_Up.html"
     },
     {
       "name": "Supreet Chemicals",
@@ -459,7 +465,8 @@
         "www.angelone.in",
         "hdfcsky.com",
         "rupeezy.in"
-      ]
+      ],
+      "listPrice": 153.0
     },
     {
       "name": "Krishna Buildspace",
@@ -540,7 +547,8 @@
         "www.angelone.in",
         "hdfcsky.com",
         "rupeezy.in"
-      ]
+      ],
+      "listPrice": 138.99
     },
     {
       "name": "Sagar Defence Engineering",
@@ -681,7 +689,8 @@
         "rupeezy.in"
       ],
       "sectorChecked": true,
-      "sector": "Defence"
+      "sector": "Defence",
+      "listPrice": 105.0
     },
     {
       "name": "NDR InvIT Trust",
@@ -715,7 +724,8 @@
         "rupeezy.in"
       ],
       "sectorChecked": true,
-      "sector": "Infrastructure"
+      "sector": "Infrastructure",
+      "listPrice": 143.53
     },
     {
       "name": "Maharaja Polyfab",
@@ -752,7 +762,8 @@
         "rupeezy.in"
       ],
       "sectorChecked": true,
-      "sector": "Packaging"
+      "sector": "Packaging",
+      "listPrice": 84.0
     },
     {
       "name": "Ecofuel Systems India",
@@ -823,7 +834,8 @@
         "rupeezy.in"
       ],
       "sectorChecked": true,
-      "sector": "Travel Services"
+      "sector": "Travel Services",
+      "listPrice": 72.0
     },
     {
       "name": "Carlsberg India",
@@ -1085,7 +1097,7 @@
         "nii": null,
         "retail": null
       },
-      "listPrice": null,
+      "listPrice": 807.4,
       "gmp": 303,
       "gmpUpdated": "2026-12-28T10:00:00+05:30",
       "sector": "Gems, Jewellery And Watches",
@@ -1262,7 +1274,7 @@
       },
       "gmp": null,
       "gmpUpdated": null,
-      "listPrice": null,
+      "listPrice": 80.0,
       "allotment": "2026-12-23",
       "aboutChecked": true,
       "about": "About Apar Advertisers Limited Apar Advertisers Limited is an Indian advertising service provider primarily engaged in Out-of-Home (OOH) advertising. Apar Advertisers follows an 11-step operational process, beginning with client consultation and site availability assessment, followed by campaign planning, proposal finalisation, design and compliance checks, obtaining necessary approvals, installation, display monitoring, billing, payment processing and client retention.",
@@ -1308,7 +1320,7 @@
       },
       "gmp": null,
       "gmpUpdated": null,
-      "listPrice": null,
+      "listPrice": 100.08,
       "allotment": "2026-12-18",
       "aboutChecked": true,
       "about": "About Paptech Corp Limited Paptech Corp Limited operates in the paper and paper products industry, with a focus on the processing and wholesale supply of paper reels and paper sheets. Paptech Corp operates through two key business verticals: processing and wholesale trading.",
@@ -1319,7 +1331,9 @@
       ],
       "sectorChecked": true,
       "sector": "Paper & Paper Products",
-      "gmpHistory": []
+      "gmpHistory": [],
+      "registrar": "MUFG",
+      "registrarUrl": "https://linkintime.co.in/Initial_Resp_Up.html"
     },
     {
       "name": "Meta Tech Ventures",
@@ -1337,7 +1351,7 @@
       },
       "gmp": null,
       "gmpUpdated": null,
-      "listPrice": null,
+      "listPrice": 61.6,
       "allotment": "2026-12-18",
       "aboutChecked": true,
       "about": "About Meta Tech Ventures Limited Meta Tech Ventures Limited is a technology-driven company operating across the education technology (EdTech) and communication technology sectors. It was subsequently renamed Meta Tech Ventures Private Limited in November 2025 and converted into a public limited company in February 2026.",
@@ -5490,19 +5504,21 @@
       "slug": "nexa-defence-i",
       "segment": "SME",
       "sector": "Aerospace and defence · ground support equipment",
-      "about": "Nexa Defence designs and makes ground support equipment, test rigs and test benches for aerospace and defence customers, from two plants in Panvel, Maharashtra. Its DRHP was filed with NSE SME on 22 Sep 2026; dates and price band are not announced yet.",
-      "status": "expected",
-      "priceLow": null,
-      "priceHigh": null,
-      "lot": null,
-      "bidOpen": null,
-      "bidClose": null,
-      "listing": null,
-      "allotment": null,
+      "about": "Nexa Defence designs and makes ground support equipment, test rigs and test benches for aerospace and defence customers, from two plants in Panvel and Belavali, Maharashtra. The ₹42.05 crore issue is entirely fresh capital, and it lists on NSE SME.",
+      "status": "upcoming",
+      "priceLow": 119,
+      "priceHigh": 125,
+      "lot": 1000,
+      "bidOpen": "2027-01-07",
+      "bidClose": "2027-01-11",
+      "listing": "2027-01-14",
+      "allotment": "2027-01-12",
       "subs": {},
       "gmp": null,
       "gmpUpdated": null,
-      "gmpHistory": []
+      "gmpHistory": [],
+      "registrar": "Bigshare",
+      "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html"
     }
   ]
 }
