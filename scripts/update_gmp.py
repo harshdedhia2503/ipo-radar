@@ -283,7 +283,7 @@ REGISTRARS = [
     ("MAS Services", r"mas\s+services|masserv", "https://www.masserv.com/"),
     ("Cameo Corporate", r"cameo\s+corporate|cameo", "https://cameoindia.com/"),
     ("Maashitla Securities", r"maashitla", "https://www.maashitla.com/"),
-    ("Purva Sharegistry", r"purva\s+share\w*", "https://www.purvashare.com/"),
+    ("Purva Sharegistry", r"purva\s+share\w*", "https://www.purvashare.com/investor-service/ipo-query"),
     ("Alankit Assignments", r"alankit", "https://www.alankit.com/"),
     ("Beetal Financial", r"beetal", "https://www.beetalfinancial.com/"),
     ("Sharepro Services", r"sharepro", "https://www.shareproservices.com/"),
@@ -324,6 +324,22 @@ def find_registrar(ipo, slug, pages):
     return None, None
 
 
+def registrar_check_due(ipo, now_utc):
+    """Look again for a registrar if none is known yet, at most every 6 hours."""
+    last = ipo.get("registrarCheckedAt")
+    if not last:
+        return True
+    return (datetime.fromisoformat(now_utc) - datetime.fromisoformat(last)).total_seconds() > 6 * 3600
+
+
+# Chittorgarh detail pages for IPOs that its current lists do not show
+CHITTOR_EXTRA_PAGES = {
+    "conceptiatechnologies": "https://www.chittorgarh.com/ipo/conceptia-technologies-ipo/3330/",
+    "maharajapolyfab": "https://www.chittorgarh.com/ipo/maharaja-polyfab-ipo/3263/",
+    "utazzoservices": "https://www.chittorgarh.com/ipo/utazzo-services-ipo/3147/",
+}
+
+
 def chittor_detail_urls():
     """IPO name key -> Chittorgarh detail page, read from Chittorgarh's mainboard and SME lists."""
     found = {}
@@ -334,6 +350,7 @@ def chittor_detail_urls():
         for slug, ipo_id in CHITTOR_LINK_RE.findall(page):
             key = norm_name(re.sub(r"-ipo$", "", slug))
             found.setdefault(key, f"https://www.chittorgarh.com/ipo/{slug}/{ipo_id}/")
+    found.update(CHITTOR_EXTRA_PAGES)
     print(f"Chittorgarh detail pages found: {len(found)}")
     return found
 
@@ -816,13 +833,13 @@ def main():
         alphave_page = fetch(ALPHAVE_GMP_PAGE.format(slug=slug))
 
         # Allotment registrar, needed for the status link. Checked once per IPO, for listed ones too.
-        if not ipo.get("registrarChecked"):
+        if not ipo.get("registrarUrl") and registrar_check_due(ipo, now_utc):
             pages = [alphave_page] + [fetch(t.format(slug=slug)) for t in COMPANY_SOURCES]
             detail_url = chittor_urls.get(norm_name(slug))
             if detail_url:
                 pages.append(fetch(detail_url))
             name, url = find_registrar(ipo, slug, pages)
-            ipo["registrarChecked"] = True
+            ipo["registrarCheckedAt"] = now_utc
             if name:
                 ipo["registrar"] = name
                 ipo["registrarUrl"] = url
