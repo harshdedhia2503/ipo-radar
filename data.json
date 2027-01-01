@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T09:53:19+05:30",
+  "updated": "2027-01-01T09:57:39+05:30",
   "source_note": "Seeded from public IPO trackers on 30 Dec 2026. Sources disagree on some subscription and listing figures; verify before use. GMP is unofficial.",
   "ipos": [
     {
@@ -21,7 +21,7 @@
       },
       "gmp": 51.0,
       "gmpUpdated": "2027-01-01T03:45:00+00:00",
-      "subsUpdated": "2027-01-01T09:53:19+05:30",
+      "subsUpdated": "2027-01-01T09:57:39+05:30",
       "gmpHistory": [
         {
           "t": "2026-12-21T13:36:40+00:00",
@@ -78,7 +78,8 @@
       ],
       "sector": "Engineering services · technology (SME)",
       "about": "Conceptia Technologies is a Bengaluru engineering technology company. It sells design software, ship and mechanical engineering services and skilled technical staff.",
-      "allotment": "2026-12-31"
+      "allotment": "2026-12-31",
+      "registrarChecked": true
     },
     {
       "name": "Shriram Food Industry",
@@ -101,7 +102,7 @@
       },
       "gmp": 0.0,
       "gmpUpdated": "2027-01-01T03:45:00+00:00",
-      "subsUpdated": "2027-01-01T09:53:19+05:30",
+      "subsUpdated": "2027-01-01T09:57:39+05:30",
       "gmpHistory": [
         {
           "t": "2026-12-22T13:36:51+00:00",
@@ -140,7 +141,8 @@
       "about": "Shriram Food Industry processes and exports non-basmati rice, including parboiled, white and broken rice and rice bran. It sells business to business, mainly to international buyers.",
       "allotment": "2026-12-31",
       "registrar": "MUFG",
-      "registrarUrl": "https://linkintime.co.in/Initial_Resp_Up.html"
+      "registrarUrl": "https://linkintime.co.in/Initial_Resp_Up.html",
+      "registrarChecked": true
     },
     {
       "name": "Transline Technologies",
@@ -163,7 +165,7 @@
       },
       "gmp": 1.75,
       "gmpUpdated": "2027-01-01T03:45:00+00:00",
-      "subsUpdated": "2027-01-01T09:53:19+05:30",
+      "subsUpdated": "2027-01-01T09:57:39+05:30",
       "gmpHistory": [
         {
           "t": "2026-12-15T13:37:09+00:00",
@@ -250,7 +252,8 @@
       "about": "Transline Technologies designs and runs video surveillance, biometric identity and AI software systems. Most of its revenue comes from government and public sector contracts.",
       "allotment": "2026-12-31",
       "registrar": "Bigshare",
-      "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html"
+      "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
+      "registrarChecked": true
     },
     {
       "name": "Oswal Cables",
@@ -273,7 +276,7 @@
       },
       "gmp": 2.0,
       "gmpUpdated": "2027-01-01T03:45:00+00:00",
-      "subsUpdated": "2027-01-01T09:53:19+05:30",
+      "subsUpdated": "2027-01-01T09:57:39+05:30",
       "gmpHistory": [
         {
           "t": "2026-12-22T13:36:56+00:00",
@@ -340,7 +343,8 @@
       "about": "Oswal Cables makes aluminium and copper conductors, power cables and building wires, founded in 1971 in Jaipur. Most of its sales go to power transmission and distribution.",
       "allotment": "2026-12-31",
       "registrar": "MUFG",
-      "registrarUrl": "https://linkintime.co.in/Initial_Resp_Up.html"
+      "registrarUrl": "https://linkintime.co.in/Initial_Resp_Up.html",
+      "registrarChecked": true
     },
     {
       "name": "Supreet Chemicals",
@@ -466,7 +470,10 @@
         "hdfcsky.com",
         "rupeezy.in"
       ],
-      "listPrice": 153.0
+      "listPrice": 153.0,
+      "registrarChecked": true,
+      "registrar": "MUFG",
+      "registrarUrl": "https://linkintime.co.in/Initial_Resp_Up.html"
     },
     {
       "name": "Krishna Buildspace",
@@ -548,7 +555,10 @@
         "hdfcsky.com",
         "rupeezy.in"
       ],
-      "listPrice": 138.99
+      "listPrice": 138.99,
+      "registrarChecked": true,
+      "registrar": "MUFG",
+      "registrarUrl": "https://linkintime.co.in/Initial_Resp_Up.html"
     },
     {
       "name": "Sagar Defence Engineering",
@@ -690,7 +700,10 @@
       ],
       "sectorChecked": true,
       "sector": "Defence",
-      "listPrice": 105.0
+      "listPrice": 105.0,
+      "registrarChecked": true,
+      "registrar": "MUFG",
+      "registrarUrl": "https://linkintime.co.in/Initial_Resp_Up.html"
     },
     {
       "name": "NDR InvIT Trust",
@@ -725,7 +738,10 @@
       ],
       "sectorChecked": true,
       "sector": "Infrastructure",
-      "listPrice": 143.53
+      "listPrice": 143.53,
+      "registrarChecked": true,
+      "registrar": "MUFG",
+      "registrarUrl": "https://linkintime.co.in/Initial_Resp_Up.html"
     },
     {
       "name": "Maharaja Polyfab",
@@ -763,7 +779,8 @@
       ],
       "sectorChecked": true,
       "sector": "Packaging",
-      "listPrice": 84.0
+      "listPrice": 84.0,
+      "registrarChecked": true
     },
     {
       "name": "Ecofuel Systems India",
@@ -797,7 +814,10 @@
         "www.angelone.in"
       ],
       "sectorChecked": true,
-      "sector": "Auto Ancillary"
+      "sector": "Auto Ancillary",
+      "registrarChecked": true,
+      "registrar": "MUFG",
+      "registrarUrl": "https://linkintime.co.in/Initial_Resp_Up.html"
     },
     {
       "name": "Neptune Holidays",
@@ -835,7 +855,10 @@
       ],
       "sectorChecked": true,
       "sector": "Travel Services",
-      "listPrice": 72.0
+      "listPrice": 72.0,
+      "registrarChecked": true,
+      "registrar": "Bigshare",
+      "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html"
     },
     {
       "name": "Carlsberg India",
@@ -1001,7 +1024,10 @@
           "t": "2026-12-22T11:40:30+00:00",
           "gmp": 98.0
         }
-      ]
+      ],
+      "registrarChecked": true,
+      "registrar": "MUFG",
+      "registrarUrl": "https://linkintime.co.in/Initial_Resp_Up.html"
     },
     {
       "name": "Ujin Pharma",
@@ -1078,7 +1104,10 @@
           "t": "2026-12-22T02:30:16+00:00",
           "gmp": 7.0
         }
-      ]
+      ],
+      "registrarChecked": true,
+      "registrar": "KFin",
+      "registrarUrl": "https://ipostatus.kfintech.com/"
     },
     {
       "name": "Anjali Labtech",
@@ -1219,7 +1248,10 @@
           "t": "2026-12-28T04:10:05+00:00",
           "gmp": 258.0
         }
-      ]
+      ],
+      "registrarChecked": true,
+      "registrar": "MUFG",
+      "registrarUrl": "https://linkintime.co.in/Initial_Resp_Up.html"
     },
     {
       "name": "Utazzo Services",
@@ -1256,7 +1288,8 @@
         "rupeezy.in"
       ],
       "sectorChecked": true,
-      "sector": "Travel Services"
+      "sector": "Travel Services",
+      "registrarChecked": true
     },
     {
       "name": "Apar Advertisers",
@@ -1302,7 +1335,10 @@
           "t": "2026-12-22T02:30:15+00:00",
           "gmp": 0.0
         }
-      ]
+      ],
+      "registrarChecked": true,
+      "registrar": "Bigshare",
+      "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html"
     },
     {
       "name": "Paptech Corp",
@@ -1333,7 +1369,8 @@
       "sector": "Paper & Paper Products",
       "gmpHistory": [],
       "registrar": "MUFG",
-      "registrarUrl": "https://linkintime.co.in/Initial_Resp_Up.html"
+      "registrarUrl": "https://linkintime.co.in/Initial_Resp_Up.html",
+      "registrarChecked": true
     },
     {
       "name": "Meta Tech Ventures",
@@ -1374,7 +1411,10 @@
           "t": "2026-12-19T10:50:13+00:00",
           "gmp": 4.0
         }
-      ]
+      ],
+      "registrarChecked": true,
+      "registrar": "KFin",
+      "registrarUrl": "https://ipostatus.kfintech.com/"
     },
     {
       "name": "PlaySimple Games Ltd.",
@@ -5518,7 +5558,8 @@
       "gmpUpdated": null,
       "gmpHistory": [],
       "registrar": "Bigshare",
-      "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html"
+      "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
+      "registrarChecked": true
     }
   ]
 }
