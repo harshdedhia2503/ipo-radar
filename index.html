@@ -264,7 +264,7 @@ function row(i) {
     : "";
 
   return `<tr class="clickable" data-name="${i.name.replace(/"/g, "&quot;")}">
-    <td><div class="co">${i.name}</div><div style="margin-top:4px">${segPill(i.segment)}</div></td>
+    <td><div class="co">${i.name}</div><div style="margin-top:4px">${segPill(i.segment)}</div>${i.issueSize ? `<div class="sub">Issue ₹${Number(i.issueSize).toLocaleString("en-IN", { maximumFractionDigits: 2 })} Cr</div>` : ""}</td>
     <td>${statusPill(i.status)}</td>
     <td class="r">${opens}<div class="sub">${i.status === "upcoming" && !i.bidOpen ? "TBA" : closes}</div></td>
     <td class="r">${i.allotment ? dateShort(i.allotment) : (i.status === "listed" ? "—" : "TBA")}${statusLink}</td>
