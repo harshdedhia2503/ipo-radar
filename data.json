@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T14:04:41+05:30",
+  "updated": "2027-01-01T14:13:22+05:30",
   "source_note": "Seeded from public IPO trackers on 30 Dec 2026. Sources disagree on some subscription and listing figures; verify before use. GMP is unofficial.",
   "ipos": [
     {
@@ -21,7 +21,7 @@
       },
       "gmp": 51.0,
       "gmpUpdated": "2027-01-01T07:30:00+00:00",
-      "subsUpdated": "2027-01-01T14:04:41+05:30",
+      "subsUpdated": "2027-01-01T14:13:22+05:30",
       "gmpHistory": [
         {
           "t": "2026-12-21T13:36:40+00:00",
@@ -82,7 +82,9 @@
       "registrarChecked": true,
       "registrarCheckedAt": "2027-01-01T04:52:30+00:00",
       "registrar": "Link Intime",
-      "registrarUrl": "https://linkintime.co.in/Initial_Resp_Up.html"
+      "registrarUrl": "https://linkintime.co.in/Initial_Resp_Up.html",
+      "issueSize": 21.07,
+      "issueSizeCheckedAt": "2027-01-01T08:43:22+00:00"
     },
     {
       "name": "Shriram Food Industry",
@@ -105,7 +107,7 @@
       },
       "gmp": 0.0,
       "gmpUpdated": "2027-01-01T07:30:00+00:00",
-      "subsUpdated": "2027-01-01T14:04:41+05:30",
+      "subsUpdated": "2027-01-01T14:13:22+05:30",
       "gmpHistory": [
         {
           "t": "2026-12-22T13:36:51+00:00",
@@ -170,7 +172,7 @@
       },
       "gmp": 1.5,
       "gmpUpdated": "2027-01-01T07:55:00+00:00",
-      "subsUpdated": "2027-01-01T14:04:41+05:30",
+      "subsUpdated": "2027-01-01T14:13:22+05:30",
       "gmpHistory": [
         {
           "t": "2026-12-15T13:37:09+00:00",
@@ -287,7 +289,7 @@
       },
       "gmp": 2.0,
       "gmpUpdated": "2027-01-01T07:30:00+00:00",
-      "subsUpdated": "2027-01-01T14:04:41+05:30",
+      "subsUpdated": "2027-01-01T14:13:22+05:30",
       "gmpHistory": [
         {
           "t": "2026-12-22T13:36:56+00:00",
@@ -804,7 +806,9 @@
       "registrarChecked": true,
       "registrarCheckedAt": "2027-01-01T04:52:30+00:00",
       "registrar": "Purva Sharegistry",
-      "registrarUrl": "https://www.purvashare.com/investor-service/ipo-query"
+      "registrarUrl": "https://www.purvashare.com/investor-service/ipo-query",
+      "issueSize": 47.48,
+      "issueSizeCheckedAt": "2027-01-01T08:43:22+00:00"
     },
     {
       "name": "Ecofuel Systems India",
@@ -1326,7 +1330,9 @@
       "registrarChecked": true,
       "registrarCheckedAt": "2027-01-01T04:52:30+00:00",
       "registrar": "MAS Services",
-      "registrarUrl": "https://www.masserv.com/"
+      "registrarUrl": "https://www.masserv.com/",
+      "issueSize": 17.49,
+      "issueSizeCheckedAt": "2027-01-01T08:43:22+00:00"
     },
     {
       "name": "Apar Advertisers",
