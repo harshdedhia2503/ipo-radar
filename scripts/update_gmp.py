@@ -472,7 +472,8 @@ DAY_TOTAL_RE = re.compile(r"\bTotal\b", re.I)
 
 
 def parse_alphave_days(page):
-    """Every bidding day on Alphave's page: Day number, QIB, NII, Retail and Total."""
+    """Every bidding day on Alphave's page: Day number, QIB, NII, Retail and Total.
+    Uses the same cell layout as the overall subscription figures, which is known to match the live page."""
     i = page.find("Subscription history")
     if i < 0:
         return []
@@ -485,17 +486,20 @@ def parse_alphave_days(page):
     days = []
     for row in re.findall(r"<tr>(.*?)</tr>", table, re.S)[1:]:
         cells = [re.sub(r"<[^>]+>|<!-- -->", "", c).strip() for c in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)]
+        if len(cells) != len(headers):
+            continue
         day_m = re.search(r"Day\s*(\d)", " ".join(cells), re.I)
         if not day_m:
             continue
-        values = [float(v) for c in cells for v in re.findall(r"(\d+(?:\.\d+)?)\s*×", c)]
-        names = [h for h in headers if h in ("qib", "nii", "retail", "total")]
-        if len(values) < len(names):
-            continue
         entry = {"day": int(day_m.group(1)), "source": "Alphave"}
-        for name_, value in zip(names, values[-len(names):]):
-            entry[name_] = value
-        days.append(entry)
+        for head, cell in zip(headers, cells):
+            if head not in ("qib", "nii", "retail", "total"):
+                continue
+            m = re.search(r"(\d+(?:\.\d+)?)", cell)
+            if m:
+                entry[head] = float(m.group(1))
+        if "total" in entry:
+            days.append(entry)
     return days
 
 
