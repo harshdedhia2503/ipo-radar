@@ -615,12 +615,14 @@ def parse_day_table(page, source):
 
 
 def days_need_refresh(ipo, now_utc):
-    """Re-read day-wise figures if there are none, if any day is missing its QIB, or once a day while bidding is live."""
+    """Re-read day-wise figures on every run while any day is missing its QIB (or no days exist).
+    Once complete, re-read at most once a day while bidding is live."""
     days = ipo.get("subsDays") or []
-    incomplete = not days or any("qib" not in d for d in days)
-    if not incomplete and ipo.get("status") != "live":
-        return False
-    return check_due(ipo, "subsDaysCheckedAt", now_utc) if not incomplete else check_due(ipo, "subsDaysCheckedAt", now_utc)
+    if not days or any("qib" not in d for d in days):
+        return True
+    if ipo.get("status") == "live":
+        return check_due(ipo, "subsDaysCheckedAt", now_utc)
+    return False
 
 
 def subscription_days(ipo, slug, alphave_page):
