@@ -1151,98 +1151,101 @@ def main():
     update_statuses(data, today_iso)
 
     for ipo in data["ipos"]:
-        if ipo.get("status") == "expected":
-            continue  # expected issues have no figures yet
-        is_listed = ipo.get("status") == "listed"
-        slug = ipo.get("slug") or slugify(ipo["name"])
+        try:
+            if ipo.get("status") == "expected":
+                continue  # expected issues have no figures yet
+            is_listed = ipo.get("status") == "listed"
+            slug = ipo.get("slug") or slugify(ipo["name"])
 
-        # Primary source: Alphave, with timestamped GMP and day-wise subscription tables
-        alphave_page = fetch(ALPHAVE_GMP_PAGE.format(slug=slug))
-        if ipo.get("issueSize") is None and check_due(ipo, "issueSizeCheckedAt", now_utc):
-            size, source_name = find_issue_size(ipo, slug, alphave_page)
-            if size is not None:
-                ipo["issueSize"] = size
-                print(f"{ipo['name']}: issue size Rs {size} Cr from {source_name}")
-            ipo["issueSizeCheckedAt"] = now_utc
+            # Primary source: Alphave, with timestamped GMP and day-wise subscription tables
+            alphave_page = fetch(ALPHAVE_GMP_PAGE.format(slug=slug))
+            if ipo.get("issueSize") is None and check_due(ipo, "issueSizeCheckedAt", now_utc):
+                size, source_name = find_issue_size(ipo, slug, alphave_page)
+                if size is not None:
+                    ipo["issueSize"] = size
+                    print(f"{ipo['name']}: issue size Rs {size} Cr from {source_name}")
+                ipo["issueSizeCheckedAt"] = now_utc
 
-        # Allotment registrar, needed for the status link. Checked once per IPO, for listed ones too.
-        if not ipo.get("registrarUrl") and registrar_check_due(ipo, now_utc):
-            pages = [alphave_page] + [fetch(t.format(slug=slug)) for t in COMPANY_SOURCES]
-            detail_url = chittor_urls.get(norm_name(slug))
-            if detail_url:
-                pages.append(fetch(detail_url))
-            name, url = find_registrar(ipo, slug, pages)
-            ipo["registrarCheckedAt"] = now_utc
-            if name:
-                ipo["registrar"] = name
-                ipo["registrarUrl"] = url
-                print(f"{ipo['name']}: registrar {name}")
+            # Allotment registrar, needed for the status link. Checked once per IPO, for listed ones too.
+            if not ipo.get("registrarUrl") and registrar_check_due(ipo, now_utc):
+                pages = [alphave_page] + [fetch(t.format(slug=slug)) for t in COMPANY_SOURCES]
+                detail_url = chittor_urls.get(norm_name(slug))
+                if detail_url:
+                    pages.append(fetch(detail_url))
+                name, url = find_registrar(ipo, slug, pages)
+                ipo["registrarCheckedAt"] = now_utc
+                if name:
+                    ipo["registrar"] = name
+                    ipo["registrarUrl"] = url
+                    print(f"{ipo['name']}: registrar {name}")
 
-        if is_listed and ipo.get("gmpHistory") and not days_need_refresh(ipo, now_utc):
-            continue  # listed figures, history and day-wise subscription are already recorded
-        new_points = parse_history(alphave_page) if alphave_page else []
-        alphave_subs = parse_subscription(alphave_page) if alphave_page else None
+            if is_listed and ipo.get("gmpHistory") and not days_need_refresh(ipo, now_utc):
+                continue  # listed figures, history and day-wise subscription are already recorded
+            new_points = parse_history(alphave_page) if alphave_page else []
+            alphave_subs = parse_subscription(alphave_page) if alphave_page else None
 
-        if is_listed:
-            # Listed: keep the final GMP and subscription as they are, but record the history and day-wise table once
-            ipo["gmpHistory"] = merge_history(ipo.get("gmpHistory", []), new_points)
+            if is_listed:
+                # Listed: keep the final GMP and subscription as they are, but record the history and day-wise table once
+                ipo["gmpHistory"] = merge_history(ipo.get("gmpHistory", []), new_points)
+                if days_need_refresh(ipo, now_utc):
+                    ipo["subsDaysCheckedAt"] = now_utc
+                    day_rows = subscription_days(ipo, slug, alphave_page)
+                    if day_rows:
+                        ipo["subsDays"] = day_rows
+                        print(f"{ipo['name']}: day-wise subscription from {len(day_rows)} days")
+                print(f"{ipo['name']}: listed, GMP history {len(ipo['gmpHistory'])} points")
+                continue
+
+            if new_points:
+                latest = new_points[0]  # the table lists newest first
+                ipo["gmp"] = latest["gmp"]
+                # Use the time Alphave confirmed the current value; fall back to its last change
+                confirmed = parse_gmp_asof(alphave_page) or to_utc_iso(latest["t"])
+                ipo["gmpUpdated"] = confirmed
+                print(f"{ipo['name']}: GMP {ipo['gmp']} from Alphave, confirmed at {confirmed}")
+                age_hours = (datetime.fromisoformat(now_utc) - datetime.fromisoformat(confirmed)).total_seconds() / 3600
+                if ipo.get("status") in ("live", "upcoming") and age_hours > STALE_AFTER_HOURS:
+                    best = fallback_gmp(ipo, slug, confirmed)
+                    if best:
+                        ipo["gmp"] = round(best[0], 2)
+                        ipo["gmpUpdated"] = best[2]
+                        print(f"{ipo['name']}: newer GMP {ipo['gmp']} from {best[1]}, confirmed at {best[2]}")
+                    else:
+                        print(f"{ipo['name']}: Alphave figure is {age_hours:.1f}h old and no newer timestamped figure was found")
+            elif ipo.get("status") in ("live", "upcoming"):
+                best = fallback_gmp(ipo, slug, "")
+                if best:
+                    ipo["gmp"] = round(best[0], 2)
+                    ipo["gmpUpdated"] = best[2]
+                    print(f"{ipo['name']}: GMP {ipo['gmp']} from {best[1]}, confirmed at {best[2]}")
+                else:
+                    print(f"{ipo['name']}: no GMP found, keeping previous value")
+            else:
+                print(f"{ipo['name']}: no new GMP history on Alphave, keeping previous value")
+
             if days_need_refresh(ipo, now_utc):
                 ipo["subsDaysCheckedAt"] = now_utc
                 day_rows = subscription_days(ipo, slug, alphave_page)
                 if day_rows:
                     ipo["subsDays"] = day_rows
                     print(f"{ipo['name']}: day-wise subscription from {len(day_rows)} days")
-            print(f"{ipo['name']}: listed, GMP history {len(ipo['gmpHistory'])} points")
-            continue
-
-        if new_points:
-            latest = new_points[0]  # the table lists newest first
-            ipo["gmp"] = latest["gmp"]
-            # Use the time Alphave confirmed the current value; fall back to its last change
-            confirmed = parse_gmp_asof(alphave_page) or to_utc_iso(latest["t"])
-            ipo["gmpUpdated"] = confirmed
-            print(f"{ipo['name']}: GMP {ipo['gmp']} from Alphave, confirmed at {confirmed}")
-            age_hours = (datetime.fromisoformat(now_utc) - datetime.fromisoformat(confirmed)).total_seconds() / 3600
-            if ipo.get("status") in ("live", "upcoming") and age_hours > STALE_AFTER_HOURS:
-                best = fallback_gmp(ipo, slug, confirmed)
-                if best:
-                    ipo["gmp"] = round(best[0], 2)
-                    ipo["gmpUpdated"] = best[2]
-                    print(f"{ipo['name']}: newer GMP {ipo['gmp']} from {best[1]}, confirmed at {best[2]}")
-                else:
-                    print(f"{ipo['name']}: Alphave figure is {age_hours:.1f}h old and no newer timestamped figure was found")
-        elif ipo.get("status") in ("live", "upcoming"):
-            best = fallback_gmp(ipo, slug, "")
-            if best:
-                ipo["gmp"] = round(best[0], 2)
-                ipo["gmpUpdated"] = best[2]
-                print(f"{ipo['name']}: GMP {ipo['gmp']} from {best[1]}, confirmed at {best[2]}")
+            if alphave_subs or ipo.get("status") == "live":
+                split = fill_hni_split(ipo, alphave_page)
+                if alphave_subs:
+                    ipo["subs"] = {**(ipo.get("subs") or {}), **alphave_subs, **split}
+                    ipo["subsUpdated"] = now
+                    print(f"{ipo['name']}: subscription {ipo['subs']}")
+                elif split:
+                    ipo["subs"] = {**(ipo.get("subs") or {}), **split}
+                    ipo["subsUpdated"] = now
+                    print(f"{ipo['name']}: subscription split {split}")
             else:
-                print(f"{ipo['name']}: no GMP found, keeping previous value")
-        else:
-            print(f"{ipo['name']}: no new GMP history on Alphave, keeping previous value")
+                print(f"{ipo['name']}: no subscription table on Alphave, keeping previous value")
 
-        if days_need_refresh(ipo, now_utc):
-            ipo["subsDaysCheckedAt"] = now_utc
-            day_rows = subscription_days(ipo, slug, alphave_page)
-            if day_rows:
-                ipo["subsDays"] = day_rows
-                print(f"{ipo['name']}: day-wise subscription from {len(day_rows)} days")
-        if alphave_subs or ipo.get("status") == "live":
-            split = fill_hni_split(ipo, alphave_page)
-            if alphave_subs:
-                ipo["subs"] = {**(ipo.get("subs") or {}), **alphave_subs, **split}
-                ipo["subsUpdated"] = now
-                print(f"{ipo['name']}: subscription {ipo['subs']}")
-            elif split:
-                ipo["subs"] = {**(ipo.get("subs") or {}), **split}
-                ipo["subsUpdated"] = now
-                print(f"{ipo['name']}: subscription split {split}")
-        else:
-            print(f"{ipo['name']}: no subscription table on Alphave, keeping previous value")
-
-        ipo["gmpHistory"] = merge_history(ipo.get("gmpHistory", []), new_points)
-        print(f"{ipo['name']}: GMP history {len(ipo['gmpHistory'])} points")
+            ipo["gmpHistory"] = merge_history(ipo.get("gmpHistory", []), new_points)
+            print(f"{ipo['name']}: GMP history {len(ipo['gmpHistory'])} points")
+        except Exception as error:
+            print(f"{ipo['name']}: error, kept its previous figures: {error}")
 
     data["updated"] = now
     DATA_FILE.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
