@@ -614,6 +614,15 @@ def parse_day_table(page, source):
     return days
 
 
+def days_need_refresh(ipo, now_utc):
+    """Re-read day-wise figures if there are none, if any day is missing its QIB, or once a day while bidding is live."""
+    days = ipo.get("subsDays") or []
+    incomplete = not days or any("qib" not in d for d in days)
+    if not incomplete and ipo.get("status") != "live":
+        return False
+    return check_due(ipo, "subsDaysCheckedAt", now_utc) if not incomplete else check_due(ipo, "subsDaysCheckedAt", now_utc)
+
+
 def subscription_days(ipo, slug, alphave_page):
     """Day-wise subscription for one IPO. Each figure is taken from the first source that states it for that day."""
     sources = []
@@ -1163,7 +1172,7 @@ def main():
                 ipo["registrarUrl"] = url
                 print(f"{ipo['name']}: registrar {name}")
 
-        if is_listed and ipo.get("gmpHistory") and ipo.get("subsDays"):
+        if is_listed and ipo.get("gmpHistory") and not days_need_refresh(ipo, now_utc):
             continue  # listed figures, history and day-wise subscription are already recorded
         new_points = parse_history(alphave_page) if alphave_page else []
         alphave_subs = parse_subscription(alphave_page) if alphave_page else None
@@ -1171,7 +1180,8 @@ def main():
         if is_listed:
             # Listed: keep the final GMP and subscription as they are, but record the history and day-wise table once
             ipo["gmpHistory"] = merge_history(ipo.get("gmpHistory", []), new_points)
-            if not ipo.get("subsDays"):
+            if days_need_refresh(ipo, now_utc):
+                ipo["subsDaysCheckedAt"] = now_utc
                 day_rows = subscription_days(ipo, slug, alphave_page)
                 if day_rows:
                     ipo["subsDays"] = day_rows
@@ -1206,7 +1216,8 @@ def main():
         else:
             print(f"{ipo['name']}: no new GMP history on Alphave, keeping previous value")
 
-        if ipo.get("status") == "live" or (ipo.get("status") == "closed" and not ipo.get("subsDays")):
+        if days_need_refresh(ipo, now_utc):
+            ipo["subsDaysCheckedAt"] = now_utc
             day_rows = subscription_days(ipo, slug, alphave_page)
             if day_rows:
                 ipo["subsDays"] = day_rows
