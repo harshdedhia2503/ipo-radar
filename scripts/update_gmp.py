@@ -484,14 +484,14 @@ def parse_alphave_days(page):
     table = page[start:end]
     headers = [re.sub(r"<[^>]+>", "", h).strip().lower() for h in re.findall(r"<th[^>]*>(.*?)</th>", table, re.S)]
     days = []
-    for row in re.findall(r"<tr>(.*?)</tr>", table, re.S)[1:]:
+    rows = re.findall(r"<tr>(.*?)</tr>", table, re.S)[1:]
+    for position, row in enumerate(rows, start=1):
         cells = [re.sub(r"<[^>]+>|<!-- -->", "", c).strip() for c in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)]
         if len(cells) != len(headers):
             continue
         day_m = re.search(r"Day\s*(\d)", " ".join(cells), re.I)
-        if not day_m:
-            continue
-        entry = {"day": int(day_m.group(1)), "source": "Alphave"}
+        day_number = int(day_m.group(1)) if day_m else position  # rows are listed day by day
+        entry = {"day": day_number, "source": "Alphave"}
         for head, cell in zip(headers, cells):
             if head not in ("qib", "nii", "retail", "total"):
                 continue
