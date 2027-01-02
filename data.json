@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T09:21:06+05:30",
+  "updated": "2027-01-02T10:01:35+05:30",
   "source_note": "Seeded from public IPO trackers on 30 Dec 2026. Sources disagree on some subscription and listing figures; verify before use. GMP is unofficial.",
   "ipos": [
     {
@@ -21,7 +21,7 @@
       },
       "gmp": 51.0,
       "gmpUpdated": "2027-01-01T15:50:00+00:00",
-      "subsUpdated": "2027-01-02T09:21:06+05:30",
+      "subsUpdated": "2027-01-02T10:01:35+05:30",
       "gmpHistory": [
         {
           "t": "2026-12-21T13:36:40+00:00",
@@ -159,7 +159,7 @@
       },
       "gmp": 0.0,
       "gmpUpdated": "2027-01-01T15:50:00+00:00",
-      "subsUpdated": "2027-01-02T09:21:06+05:30",
+      "subsUpdated": "2027-01-02T10:01:35+05:30",
       "gmpHistory": [
         {
           "t": "2026-12-22T13:36:51+00:00",
@@ -260,7 +260,7 @@
       },
       "gmp": 1.5,
       "gmpUpdated": "2027-01-01T15:50:00+00:00",
-      "subsUpdated": "2027-01-02T09:21:06+05:30",
+      "subsUpdated": "2027-01-02T10:01:35+05:30",
       "gmpHistory": [
         {
           "t": "2026-12-15T13:37:09+00:00",
@@ -411,7 +411,7 @@
       },
       "gmp": 2.0,
       "gmpUpdated": "2027-01-01T15:50:00+00:00",
-      "subsUpdated": "2027-01-02T09:21:06+05:30",
+      "subsUpdated": "2027-01-02T10:01:35+05:30",
       "gmpHistory": [
         {
           "t": "2026-12-22T13:36:56+00:00",
@@ -654,7 +654,33 @@
       "financialsSources": {
         "pe": "Angel One"
       },
-      "financialsCheckedAt": "2027-01-01T09:10:22+00:00"
+      "financialsCheckedAt": "2027-01-01T09:10:22+00:00",
+      "subsDays": [
+        {
+          "day": 1,
+          "source": "Alphave",
+          "qib": 1.335,
+          "nii": 0.637,
+          "retail": 0.478,
+          "total": 0.757
+        },
+        {
+          "day": 2,
+          "source": "Alphave",
+          "qib": 1.919,
+          "nii": 4.388,
+          "retail": 1.907,
+          "total": 2.442
+        },
+        {
+          "day": 3,
+          "source": "Alphave",
+          "qib": 27.38,
+          "nii": 118.516,
+          "retail": 18.939,
+          "total": 42.688
+        }
+      ]
     },
     {
       "name": "Krishna Buildspace",
@@ -749,7 +775,33 @@
       "financialsSources": {
         "pe": "Angel One"
       },
-      "financialsCheckedAt": "2027-01-01T09:10:22+00:00"
+      "financialsCheckedAt": "2027-01-01T09:10:22+00:00",
+      "subsDays": [
+        {
+          "day": 1,
+          "source": "Alphave",
+          "qib": 0.743,
+          "nii": 0.273,
+          "retail": 0.513,
+          "total": 0.527
+        },
+        {
+          "day": 2,
+          "source": "Alphave",
+          "qib": 1.004,
+          "nii": 0.606,
+          "retail": 1.182,
+          "total": 1.008
+        },
+        {
+          "day": 3,
+          "source": "Alphave",
+          "qib": 1.904,
+          "nii": 10.032,
+          "retail": 7.648,
+          "total": 6.518
+        }
+      ]
     },
     {
       "name": "Sagar Defence Engineering",
@@ -906,7 +958,33 @@
         "revenue": "Angel One",
         "pe": "Angel One"
       },
-      "financialsCheckedAt": "2027-01-01T09:10:22+00:00"
+      "financialsCheckedAt": "2027-01-01T09:10:22+00:00",
+      "subsDays": [
+        {
+          "day": 1,
+          "source": "Alphave",
+          "qib": 0.0,
+          "nii": 0.098,
+          "retail": 0.401,
+          "total": 0.1
+        },
+        {
+          "day": 2,
+          "source": "Alphave",
+          "qib": 0.001,
+          "nii": 0.295,
+          "retail": 0.945,
+          "total": 0.252
+        },
+        {
+          "day": 3,
+          "source": "Alphave",
+          "qib": 1.396,
+          "nii": 1.727,
+          "retail": 2.814,
+          "total": 1.742
+        }
+      ]
     },
     {
       "name": "NDR InvIT Trust",
@@ -1094,7 +1172,33 @@
       "financialsSources": {
         "pe": "Angel One"
       },
-      "financialsCheckedAt": "2027-01-01T09:10:22+00:00"
+      "financialsCheckedAt": "2027-01-01T09:10:22+00:00",
+      "subsDays": [
+        {
+          "day": 3,
+          "source": "Alphave",
+          "qib": 2.464,
+          "nii": 2.975,
+          "retail": 0.244,
+          "total": 1.111
+        },
+        {
+          "day": 4,
+          "source": "Alphave",
+          "qib": 2.464,
+          "nii": 2.975,
+          "retail": 0.244,
+          "total": 1.111
+        },
+        {
+          "day": 5,
+          "source": "Alphave",
+          "qib": 2.464,
+          "nii": 2.975,
+          "retail": 0.244,
+          "total": 1.111
+        }
+      ]
     },
     {
       "name": "Carlsberg India",
@@ -1273,7 +1377,49 @@
       "financialsSources": {
         "pe": "Angel One"
       },
-      "financialsCheckedAt": "2027-01-01T09:10:22+00:00"
+      "financialsCheckedAt": "2027-01-01T09:10:22+00:00",
+      "subsDays": [
+        {
+          "day": 1,
+          "source": "Alphave",
+          "qib": 0.222,
+          "nii": 1.458,
+          "retail": 0.853,
+          "total": 0.803
+        },
+        {
+          "day": 2,
+          "source": "Alphave",
+          "qib": 0.283,
+          "nii": 5.442,
+          "retail": 2.148,
+          "total": 2.321
+        },
+        {
+          "day": 3,
+          "source": "Alphave",
+          "qib": 0.283,
+          "nii": 5.442,
+          "retail": 2.148,
+          "total": 2.321
+        },
+        {
+          "day": 4,
+          "source": "Alphave",
+          "qib": 0.283,
+          "nii": 5.442,
+          "retail": 2.148,
+          "total": 2.321
+        },
+        {
+          "day": 5,
+          "source": "Alphave",
+          "qib": 178.0,
+          "nii": 46.576,
+          "retail": 7.843,
+          "total": 64.759
+        }
+      ]
     },
     {
       "name": "Ujin Pharma",
@@ -1363,7 +1509,49 @@
       "financialsSources": {
         "pe": "IIFL"
       },
-      "financialsCheckedAt": "2027-01-01T09:10:22+00:00"
+      "financialsCheckedAt": "2027-01-01T09:10:22+00:00",
+      "subsDays": [
+        {
+          "day": 1,
+          "source": "Alphave",
+          "qib": 0.174,
+          "nii": 1.313,
+          "retail": 0.196,
+          "total": 0.429
+        },
+        {
+          "day": 2,
+          "source": "Alphave",
+          "qib": 2.759,
+          "nii": 1.851,
+          "retail": 0.459,
+          "total": 1.414
+        },
+        {
+          "day": 3,
+          "source": "Alphave",
+          "qib": 2.759,
+          "nii": 1.851,
+          "retail": 0.459,
+          "total": 1.414
+        },
+        {
+          "day": 4,
+          "source": "Alphave",
+          "qib": 2.759,
+          "nii": 1.851,
+          "retail": 0.459,
+          "total": 1.414
+        },
+        {
+          "day": 5,
+          "source": "Alphave",
+          "qib": 14.382,
+          "nii": 16.354,
+          "retail": 4.157,
+          "total": 9.692
+        }
+      ]
     },
     {
       "name": "Anjali Labtech",
@@ -1517,7 +1705,49 @@
       "financialsSources": {
         "pe": "Angel One"
       },
-      "financialsCheckedAt": "2027-01-01T09:10:22+00:00"
+      "financialsCheckedAt": "2027-01-01T09:10:22+00:00",
+      "subsDays": [
+        {
+          "day": 1,
+          "source": "Alphave",
+          "qib": 0.008,
+          "nii": 6.691,
+          "retail": 2.95,
+          "total": 2.911
+        },
+        {
+          "day": 2,
+          "source": "Alphave",
+          "qib": 0.008,
+          "nii": 6.691,
+          "retail": 2.95,
+          "total": 2.911
+        },
+        {
+          "day": 3,
+          "source": "Alphave",
+          "qib": 0.008,
+          "nii": 6.691,
+          "retail": 2.95,
+          "total": 2.911
+        },
+        {
+          "day": 4,
+          "source": "Alphave",
+          "qib": 0.217,
+          "nii": 43.439,
+          "retail": 11.351,
+          "total": 15.046
+        },
+        {
+          "day": 5,
+          "source": "Alphave",
+          "qib": 226.582,
+          "nii": 121.032,
+          "retail": 25.199,
+          "total": 103.273
+        }
+      ]
     },
     {
       "name": "Utazzo Services",
@@ -1631,7 +1861,49 @@
         "pe": "IIFL",
         "pat": "Kotak Neo"
       },
-      "financialsCheckedAt": "2027-01-01T09:10:22+00:00"
+      "financialsCheckedAt": "2027-01-01T09:10:22+00:00",
+      "subsDays": [
+        {
+          "day": 1,
+          "source": "Alphave",
+          "qib": 1.683,
+          "nii": 1.234,
+          "retail": 1.667,
+          "total": 1.554
+        },
+        {
+          "day": 2,
+          "source": "Alphave",
+          "qib": 1.683,
+          "nii": 3.681,
+          "retail": 3.284,
+          "total": 2.968
+        },
+        {
+          "day": 3,
+          "source": "Alphave",
+          "qib": 4.926,
+          "nii": 11.845,
+          "retail": 10.617,
+          "total": 9.444
+        },
+        {
+          "day": 4,
+          "source": "Alphave",
+          "qib": 4.926,
+          "nii": 11.845,
+          "retail": 10.575,
+          "total": 9.425
+        },
+        {
+          "day": 5,
+          "source": "Alphave",
+          "qib": 4.926,
+          "nii": 11.845,
+          "retail": 10.575,
+          "total": 9.425
+        }
+      ]
     },
     {
       "name": "Paptech Corp",
@@ -1675,7 +1947,41 @@
         "pe": "Angel One",
         "pat": "Kotak Neo"
       },
-      "financialsCheckedAt": "2027-01-01T09:10:22+00:00"
+      "financialsCheckedAt": "2027-01-01T09:10:22+00:00",
+      "subsDays": [
+        {
+          "day": 1,
+          "source": "Alphave",
+          "qib": 1.057,
+          "nii": 1.009,
+          "retail": 0.138,
+          "total": 0.641
+        },
+        {
+          "day": 2,
+          "source": "Alphave",
+          "qib": 1.057,
+          "nii": 1.55,
+          "retail": 0.158,
+          "total": 0.909
+        },
+        {
+          "day": 3,
+          "source": "Alphave",
+          "qib": 1.057,
+          "nii": 1.863,
+          "retail": 0.331,
+          "total": 1.132
+        },
+        {
+          "day": 4,
+          "source": "Alphave",
+          "qib": 1.057,
+          "nii": 1.863,
+          "retail": 0.331,
+          "total": 1.132
+        }
+      ]
     },
     {
       "name": "Meta Tech Ventures",
