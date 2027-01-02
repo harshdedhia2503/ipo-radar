@@ -565,11 +565,74 @@ def parse_hdfc_text_days(page):
     return days
 
 
+IPOGYANI_SUB_PAGES = [
+    "https://ipogyani.com/ipo/{slug}/subscription",
+    "https://ipogyani.com/ipo/{slug}-ipo/subscription",
+]
+
+
+def column_key(header):
+    """Which figure a table column holds, e.g. 'QIB (Ex Anchor)' -> qib. Sub-categories such as bNII and sNII are not NII."""
+    h = header.strip().lower()
+    if "qib" in h:
+        return "qib"
+    if re.fullmatch(r"nii(\s*\(.*\))?", h):
+        return "nii"
+    if "retail" in h or "individual" in h or h == "rii":
+        return "retail"
+    if "total" in h:
+        return "total"
+    return None
+
+
+def parse_day_table(page, source):
+    """Day rows from any table on a subscription page, with each column matched by its heading."""
+    days = []
+    for table in re.findall(r"<table.*?</table>", page, re.S):
+        headers = [re.sub(r"<[^>]+>|<!-- -->", "", h).strip() for h in re.findall(r"<th[^>]*>(.*?)</th>", table, re.S)]
+        if not headers:
+            continue
+        keys = [column_key(h) for h in headers]
+        for row in re.findall(r"<tr[^>]*>(.*?)</tr>", table, re.S)[1:]:
+            cells = [re.sub(r"<[^>]+>|<!-- -->", "", c).strip() for c in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)]
+            if len(cells) != len(headers):
+                continue
+            day_m = re.search(r"Day\s*(\d)", " ".join(cells), re.I)
+            if not day_m and cells[0].isdigit() and len(cells[0]) == 1:
+                day_m = re.match(r"(\d)", cells[0])
+            if not day_m:
+                continue
+            entry = {"day": int(day_m.group(1)), "source": source}
+            for key, cell in zip(keys, cells):
+                if key is None:
+                    continue
+                m = re.search(r"(\d+(?:\.\d+)?)", cell)
+                if m:
+                    entry[key] = float(m.group(1))
+            if "total" in entry:
+                days.append(entry)
+    return days
+
+
 def subscription_days(ipo, slug, alphave_page):
     """Day-wise subscription for one IPO. Each figure is taken from the first source that states it for that day."""
     sources = []
     if alphave_page:
         sources.append(parse_alphave_days(alphave_page))
+    for template in IPOGYANI_SUB_PAGES:
+        page = fetch(template.format(slug=slug))
+        if page and is_same_ipo(ipo["name"], page):
+            rows = parse_day_table(page, "ipogyani")
+            if rows:
+                sources.append(rows)
+    chittor_detail = chittor_urls_cache.get(norm_name(slug))
+    if chittor_detail:
+        chittor_sub = re.sub(r"/ipo/", "/ipo_subscription/", chittor_detail)
+        page = fetch(chittor_sub)
+        if page and is_same_ipo(ipo["name"], page):
+            rows = parse_day_table(page, "Chittorgarh")
+            if rows:
+                sources.append(rows)
     for template in HDFC_DAY_ARTICLES:
         page = fetch(template.format(slug=slug))
         if page and is_same_ipo(ipo["name"], page):
@@ -584,6 +647,8 @@ def subscription_days(ipo, slug, alphave_page):
                 if entry:
                     sources.append([entry])
                 break
+    summary = ", ".join(f"{x[0]['source']} {len(x)} days" for x in sources if x) or "no source"
+    print(f"  {ipo['name']}: day-wise sources: {summary}")
     merged = {}
     for source_days in sources:
         for entry in source_days:
